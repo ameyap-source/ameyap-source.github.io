@@ -481,7 +481,7 @@ document.addEventListener('submit',async function(e){
   var x=(window.__leadExtra&&window.__leadExtra())||{}; for(var k in x) d.set(k,x[k]);
   b.disabled=true; b.textContent='Sending\u2026'; m.textContent='';
   try{
-    await fetch('__SIGNUP_ENDPOINT__',{method:'POST',mode:'no-cors',body:d});
+    await fetch('https://script.google.com/macros/s/AKfycbzH0tOC-m5jJmc1zWk7s2zopGD5drxgHaLRNd2rZVjPu2Zq9EhpnYoIjiJy5FMc8Jjx2Q/exec',{method:'POST',mode:'no-cors',body:d});
     f.classList.add('sent');
     m.textContent='Thanks, '+String(d.get('name')||'').trim().split(' ')[0]+'. '+(f.dataset.thanks||'I\u2019ll be in touch personally.');
   }catch(err){
