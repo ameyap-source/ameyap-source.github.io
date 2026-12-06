@@ -40,6 +40,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset
 .screen{display:none}.screen.on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+.lead-form{margin-top:18px;text-align:left}
+.lead-form .lf-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.lead-form .lf-grid.three{grid-template-columns:1fr 1fr 1fr}.lead-form .lf-grid.two{grid-template-columns:1fr 1fr}}
+.lead-form label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500;color:var(--mute,#5b6b62)}
+.lead-form input,.lead-form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line,#cfd8cf);border-radius:10px;padding:11px 13px;min-height:46px;box-sizing:border-box;width:100%}
+.lead-form textarea{min-height:92px;resize:vertical}
+.lead-form input:focus,.lead-form textarea:focus{outline:3px solid var(--pen,var(--red,#b9483c));outline-offset:1px;border-color:transparent}
+.lead-form .lf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead-form button[type=submit]{margin-top:14px}
+.lead-form .lf-note{font-size:14px;color:var(--mute,#5b6b62);margin:10px 0 0}
+.lead-form .lf-msg{margin:12px 0 0;font-weight:600}
+.lead-form.sent .lf-fields{display:none}
+.lead-form.sent .lf-msg{margin:0}
+</style>
 </head>
 <body>
 <style>
@@ -232,6 +248,24 @@ details p{margin:8px 0 0;color:var(--mute)}
   </div>
 
   <div class="sec">
+    <div class="panel" style="padding:22px">
+      <h2>Get a second opinion on your loops</h2>
+      <p style="margin:8px 0 0">Leave your details. I’ll go through your seven answers and write back with what I would close first.</p>
+      <form class="lead-form" data-tab="WhizQuiz" data-thanks="Your result is with me. I’ll reply from ameya@iaba.org.in."><div class="lf-fields">
+  <div class="lf-grid three">
+   <label>Name<input name="name" required autocomplete="name" maxlength="120"></label>
+   <label>Organisation<input name="org" required autocomplete="organization" maxlength="160"></label>
+   <label>Work email<input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+  </div>
+  <input class="lf-hp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Send my result to Ameya</button>
+  <p class="lf-note">Used only so I can reply to you. No newsletter, and never shared.</p>
+ </div>
+ <p class="lf-msg" role="status" aria-live="polite"></p></form>
+    </div>
+  </div>
+
+  <div class="sec">
     <div class="cta">
       <h2 id="ctaH">Find out what this is really costing you.</h2>
       <p style="margin:0 auto;color:var(--mute)">Thirty minutes with Ameya, on your real programme.</p>
@@ -421,7 +455,7 @@ function finish(){show('result');
  $('steps').innerHTML=[['Today',W.n[0]],['This week',W.n[1]],['This month',W.n[2]]].map(s=>`<div class="step"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
  const oth=order.slice(1).filter(o=>o.s<2);$('otherSec').style.display=oth.length?'':'none';
  $('others').innerHTML=oth.map(o=>`<details><summary>${A[o.k].a} · ${o.s==0?'blind spot':'lazy'}</summary><p><b>Today:</b> ${A[o.k].n[0]}</p><p><b>Cost if left:</b> ${A[o.k].c[1]}</p></details>`).join('');
- window.__r={idx,lv,open,weak:W.a,lazy:lazy.length};drawTrace()}
+ window.__r={idx,lv,open,weak:W.a,lazy:lazy.length};window.__leadExtra=()=>({designation:desig,track:TR[track].l,index:idx,level:lv[2],weakest:W.a});drawTrace()}
 
 function drawDial(idx){const cx=100,cy=104,r=82,p=a=>[cx+r*Math.cos(Math.PI*(1-a)),cy-r*Math.sin(Math.PI*(1-a))],arc=(a0,a1,c)=>{const[a,b]=[p(a0),p(a1)];return `<path d="M${a[0]} ${a[1]} A${r} ${r} 0 0 1 ${b[0]} ${b[1]}" stroke="${c}" stroke-width="14" fill="none"/>`};
  let s=[[0,.3,'var(--pen)'],[.3,.5,'var(--amb)'],[.5,.7,'var(--gridM)'],[.7,.9,'color-mix(in srgb,var(--sp) 55%,var(--gridM))'],[.9,1,'var(--sp)']].map(z=>arc(z[0]+.005,z[1]-.005,z[2])).join('');
@@ -436,6 +470,25 @@ $('burn').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace
 $('copy').onclick=async()=>{const r=window.__r;if(!r)return;const t=`My Leader's Project Maturity Index: ${r.idx}/100 (${r.lv[2]}). Open loops: ${r.open} of 7, lazy loops: ${r.lazy}. Weakest area: ${r.weak}. Take the 90-second Open Loop Test.`;
  try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy blocked here'}setTimeout(()=>$('copy').textContent='Copy my result',1800)};
 }
+</script>
+
+<script>
+document.addEventListener('submit',async function(e){
+  var f=e.target.closest&&e.target.closest('form.lead-form'); if(!f) return;
+  e.preventDefault(); if(!f.reportValidity()) return;
+  var b=f.querySelector('button[type=submit]'), m=f.querySelector('.lf-msg'), label=b.textContent;
+  var d=new URLSearchParams(new FormData(f)); d.set('tab',f.dataset.tab); d.set('page',location.href.split('?')[0]);
+  var x=(window.__leadExtra&&window.__leadExtra())||{}; for(var k in x) d.set(k,x[k]);
+  b.disabled=true; b.textContent='Sending\u2026'; m.textContent='';
+  try{
+    await fetch('__SIGNUP_ENDPOINT__',{method:'POST',mode:'no-cors',body:d});
+    f.classList.add('sent');
+    m.textContent='Thanks, '+String(d.get('name')||'').trim().split(' ')[0]+'. '+(f.dataset.thanks||'I\u2019ll be in touch personally.');
+  }catch(err){
+    b.disabled=false; b.textContent=label;
+    m.textContent='That didn\u2019t go through. Check your connection and try again, or email ameya@iaba.org.in.';
+  }
+});
 </script>
 </body>
 </html>

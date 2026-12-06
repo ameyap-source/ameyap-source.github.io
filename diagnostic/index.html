@@ -49,6 +49,22 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+.lead-form{margin-top:18px;text-align:left}
+.lead-form .lf-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.lead-form .lf-grid.three{grid-template-columns:1fr 1fr 1fr}.lead-form .lf-grid.two{grid-template-columns:1fr 1fr}}
+.lead-form label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500;color:var(--mute,#5b6b62)}
+.lead-form input,.lead-form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line,#cfd8cf);border-radius:10px;padding:11px 13px;min-height:46px;box-sizing:border-box;width:100%}
+.lead-form textarea{min-height:92px;resize:vertical}
+.lead-form input:focus,.lead-form textarea:focus{outline:3px solid var(--pen,var(--red,#b9483c));outline-offset:1px;border-color:transparent}
+.lead-form .lf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead-form button[type=submit]{margin-top:14px}
+.lead-form .lf-note{font-size:14px;color:var(--mute,#5b6b62);margin:10px 0 0}
+.lead-form .lf-msg{margin:12px 0 0;font-weight:600}
+.lead-form.sent .lf-fields{display:none}
+.lead-form.sent .lf-msg{margin:0}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -88,7 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   <p class="kicker">60 seconds, 6 taps</p>
   <h1>Where is your startup leaking?</h1>
   <p class="lede" id="lede">Six quick questions about your week. Watch the pipe fill as you answer. You get the one leak that's quietly costing you deals, and a fix you can start on today.</p>
-  <div class="start-row"><button class="btn" id="start">Find my leak →</button><span>No sign-up. Nothing stored.</span></div>
+  <div class="start-row"><button class="btn" id="start">Find my leak →</button><span>No sign-up needed.</span></div>
   <div class="who"><span class="mono">AP</span><span><b>Ameya Paratkar</b>, 15+ years building and selling B2B software at 6sense, Whizible and Bloomfire. <a href="../">More about me</a></span></div>
 </section>
 
@@ -309,11 +325,23 @@ function result(){
  <div class="card"><p class="cardkick">The one idea to remember</p><p class="idea">${r.idea}</p></div>
  <div class="card"><h3>${T('Fix it before your flight home','Your three moves')}</h3><div class="steps">${r.steps.map((s,n)=>`<button class="step" data-step="${n}" aria-pressed="false"><span class="box">${n+1}</span><span><em>${s[0]}</em>${s[1]}</span></button>`).join('')}</div><p class="commit" id="commit">Tap a step when you’ve done it.</p></div>
  <div class="card kit"><h3>${r.kit[0]}</h3><pre id="kitText">${r.kit[1]}</pre><button class="chip" id="copyKit">Copy to my notes</button></div>
+ <div class="card"><h3>Want me to look at this leak with you?</h3><p style="margin:6px 0 0">Leave your details and I’ll read your result and write back personally.</p><form class="lead-form" data-tab="Diagnostic" data-thanks="Your result is with me. I’ll reply from ameya@iaba.org.in."><div class="lf-fields">
+  <div class="lf-grid one">
+   <label>Name<input name="name" required autocomplete="name" maxlength="120"></label>
+   <label>Organisation<input name="org" required autocomplete="organization" maxlength="160"></label>
+   <label>Work email<input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+  </div>
+  <input class="lf-hp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Send my result to Ameya</button>
+  <p class="lf-note">Used only so I can reply to you. No newsletter, and never shared.</p>
+ </div>
+ <p class="lf-msg" role="status" aria-live="polite"></p></form></div>
  <div class="card cta"><h3>${T('I’m Ameya, and I’m at GITEX this week.','I’m Ameya. Want a second pair of eyes on this leak?')}</h3><p>${T('Show me this screen and I’ll give you 15 minutes on your leak, from someone who has built and sold B2B software for 15+ years.','Send me your result and I’ll give you 15 minutes on your leak, from someone who has built and sold B2B software for 15+ years.')}</p>
   <div class="stack"><a class="btn" href="${mail}">Email me my result</a><a class="btn ghost" href="https://www.linkedin.com/in/ameyaparatkar" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
   <p class="small">ameya@iaba.org.in</p></div>
  <div class="row"><a class="chip" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Send to my co-founder</a><button class="chip" id="again">Take it again</button><a class="chip" href="../">More about Ameya</a></div>
  <p class="small">Why “leak”? I trained as an instrumentation engineer. Every company is a loop of signal, decision and feedback, and most have one place where it doesn’t close.</p>`;
+ window.__leadExtra=()=>({leak:r.name,also:second?R[PARTS[second[1]].id].name:'',version:EV?'GITEX':'Web'});
  $('result').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -329,6 +357,25 @@ $('result').addEventListener('click',async e=>{
  if(e.target.id==='again'){i=0;ans.fill(null);$('result').hidden=true;$('legend').hidden=true;$('quiz').hidden=false;show();window.scrollTo({top:0})}});
 updatePipe(-1,-1);
 }
+</script>
+
+<script>
+document.addEventListener('submit',async function(e){
+  var f=e.target.closest&&e.target.closest('form.lead-form'); if(!f) return;
+  e.preventDefault(); if(!f.reportValidity()) return;
+  var b=f.querySelector('button[type=submit]'), m=f.querySelector('.lf-msg'), label=b.textContent;
+  var d=new URLSearchParams(new FormData(f)); d.set('tab',f.dataset.tab); d.set('page',location.href.split('?')[0]);
+  var x=(window.__leadExtra&&window.__leadExtra())||{}; for(var k in x) d.set(k,x[k]);
+  b.disabled=true; b.textContent='Sending\u2026'; m.textContent='';
+  try{
+    await fetch('__SIGNUP_ENDPOINT__',{method:'POST',mode:'no-cors',body:d});
+    f.classList.add('sent');
+    m.textContent='Thanks, '+String(d.get('name')||'').trim().split(' ')[0]+'. '+(f.dataset.thanks||'I\u2019ll be in touch personally.');
+  }catch(err){
+    b.disabled=false; b.textContent=label;
+    m.textContent='That didn\u2019t go through. Check your connection and try again, or email ameya@iaba.org.in.';
+  }
+});
 </script>
 </body>
 </html>

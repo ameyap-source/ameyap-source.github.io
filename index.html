@@ -262,6 +262,22 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drip{animation:none}}
 </style>
+
+<style>
+.lead-form{margin-top:18px;text-align:left}
+.lead-form .lf-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.lead-form .lf-grid.three{grid-template-columns:1fr 1fr 1fr}.lead-form .lf-grid.two{grid-template-columns:1fr 1fr}}
+.lead-form label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500;color:var(--mute,#5b6b62)}
+.lead-form input,.lead-form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line,#cfd8cf);border-radius:10px;padding:11px 13px;min-height:46px;box-sizing:border-box;width:100%}
+.lead-form textarea{min-height:92px;resize:vertical}
+.lead-form input:focus,.lead-form textarea:focus{outline:3px solid var(--pen,var(--red,#b9483c));outline-offset:1px;border-color:transparent}
+.lead-form .lf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead-form button[type=submit]{margin-top:14px}
+.lead-form .lf-note{font-size:14px;color:var(--mute,#5b6b62);margin:10px 0 0}
+.lead-form .lf-msg{margin:12px 0 0;font-weight:600}
+.lead-form.sent .lf-fields{display:none}
+.lead-form.sent .lf-msg{margin:0}
+</style>
 </head>
 <body>
 <nav aria-label="Main">
@@ -379,7 +395,7 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
       <div class="panel dpanel">
         <svg class="tpipe" viewBox="0 0 400 104" role="img" aria-label="A five-section pipe: your week, pitch, follow-up, closing, building. Water flows through the first two and drips out at follow-up."><rect x="0" y="22" width="16" height="14" fill="var(--ink)"/><rect x="384" y="22" width="16" height="14" fill="var(--ink)"/><rect x="17.0" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="19.0" y="16" width="64.4" height="26" rx="5" fill="var(--water)"/><text x="51.2" y="100" text-anchor="middle" class="plbl">Your week</text><rect x="91.4" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="93.4" y="16" width="64.4" height="26" rx="5" fill="var(--water)"/><rect x="85.4" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="125.6" y="100" text-anchor="middle" class="plbl">Pitch</text><rect x="165.8" y="14" width="68.4" height="30" rx="7" fill="var(--tint)" stroke="var(--pen)" stroke-width="2"/><rect x="167.8" y="16" width="35.4" height="26" rx="5" fill="var(--water)"/><rect x="159.8" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="200.0" y="100" text-anchor="middle" class="plbl hit">Follow-up</text><rect x="240.2" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="234.2" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="274.4" y="100" text-anchor="middle" class="plbl">Closing</text><rect x="314.6" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="308.6" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="348.8" y="100" text-anchor="middle" class="plbl">Building</text><path class="drip" d="M200.0 47C197.6 54.2 194.0 56.6 194.0 60.2a6 6 0 0 0 12 0C206.0 56.6 202.4 54.2 200.0 47z" fill="var(--pen)"/></svg>
         <a class="btn solid" href="diagnostic/">Find my leak in 60 seconds</a>
-        <p class="small">No sign-up. Nothing stored. Built for pre-Series A founders.</p>
+        <p class="small">No sign-up needed. Built for pre-Series A founders.</p>
       </div>
       <div>
         <h3>The five leaks it finds</h3>
@@ -497,6 +513,21 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
           <a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">LinkedIn</a>
           <a class="btn" href="diagnostic/">Take the founder diagnostic</a>
         </div>
+        <form class="lead-form" data-tab="Website" data-thanks="I read every note myself and will reply from ameya@iaba.org.in.">
+ <p style="margin:0 0 12px;font-weight:600">Or leave your details and the loop you want closed.</p>
+ <div class="lf-fields">
+  <div class="lf-grid three">
+   <label>Name<input name="name" required autocomplete="name" maxlength="120"></label>
+   <label>Organisation<input name="org" required autocomplete="organization" maxlength="160"></label>
+   <label>Work email<input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+  </div>
+  <label style="margin-top:12px">What should we talk about? (optional)<textarea name="message" maxlength="500"></textarea></label>
+  <input class="lf-hp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn solid" type="submit">Send to Ameya</button>
+  <p class="lf-note">Used only so I can reply to you. No newsletter, and never shared.</p>
+ </div>
+ <p class="lf-msg" role="status" aria-live="polite"></p>
+</form>
         <p class="small where">Pune, India. Working on IST (UTC+5:30) with teams in the US, Europe and Southeast Asia.</p>
       </div>
     </div>
@@ -674,6 +705,25 @@ svg.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)cards
 svg.addEventListener('mouseover',e=>{const t=e.target.closest('[data-i]');if(t)mark(+t.dataset.i)});
 const bro=new ResizeObserver(draw);bro.observe(fig);
 }
+</script>
+
+<script>
+document.addEventListener('submit',async function(e){
+  var f=e.target.closest&&e.target.closest('form.lead-form'); if(!f) return;
+  e.preventDefault(); if(!f.reportValidity()) return;
+  var b=f.querySelector('button[type=submit]'), m=f.querySelector('.lf-msg'), label=b.textContent;
+  var d=new URLSearchParams(new FormData(f)); d.set('tab',f.dataset.tab); d.set('page',location.href.split('?')[0]);
+  var x=(window.__leadExtra&&window.__leadExtra())||{}; for(var k in x) d.set(k,x[k]);
+  b.disabled=true; b.textContent='Sending\u2026'; m.textContent='';
+  try{
+    await fetch('__SIGNUP_ENDPOINT__',{method:'POST',mode:'no-cors',body:d});
+    f.classList.add('sent');
+    m.textContent='Thanks, '+String(d.get('name')||'').trim().split(' ')[0]+'. '+(f.dataset.thanks||'I\u2019ll be in touch personally.');
+  }catch(err){
+    b.disabled=false; b.textContent=label;
+    m.textContent='That didn\u2019t go through. Check your connection and try again, or email ameya@iaba.org.in.';
+  }
+});
 </script>
 </body>
 </html>
