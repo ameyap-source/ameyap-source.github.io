@@ -1,13 +1,679 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ameya Paratkar</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27none%27 stroke=%27%23b9483c%27 stroke-width=%274%27/%3E%3Ccircle cx=%2716%27 cy=%275%27 r=%274%27 fill=%27%231c2a23%27/%3E%3C/svg%3E">
+<link rel="canonical" href="https://ameyap-source.github.io/">
+<meta property="og:url" content="https://ameyap-source.github.io/">
+<meta property="og:image" content="https://ameyap-source.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Ameya Paratkar</title>
+<meta name="description" content="Ameya Paratkar: instrumentation engineer turned enterprise AI product leader. 15+ years closing the loop between the signal a business has and the decisions it makes. 6sense, Bloomfire, Whizible, TEDxPune.">
+<meta property="og:title" content="Ameya Paratkar: enterprises don't lack signal, they lack closed loops">
+<meta property="og:description" content="Enterprise AI product leader, former seller, TEDxPune licensee since 2017. Pune, working globally.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ameya Paratkar","jobTitle":"Enterprise AI product leader","address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/ameyaparatkar"],"knowsAbout":["Enterprise AI products","Product management","Go-to-market","Revenue intelligence","Knowledge management","Control systems"]}
+</script>
+<style>
+/* VOICE  a founder-grade personal site: confident, exact, calm
+   IDEA   a strip-chart recorder: soft chart paper, a red pen trace, a setpoint line, instrument readouts
+   PICTURE a live control loop on scrolling chart paper; the visitor's cursor is the disturbance
+   COLOUR one soft sage-paper ground across every section, quiet ink, a muted terracotta pen, a calm green setpoint
+   TYPE   Barlow only. Six styles, nothing else: display, heading, statement, body, body-strong, small
+   LAYOUT laptop: thesis + readout panel over a full-width trace; phone: title, trace, controls */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f1,#111815);
+--panel:light-dark(#fafbf8,#161f1a);
+--ink:light-dark(#1c2a23,#e1eae3);
+--mute:light-dark(#5b6b62,#9aab9f);
+--line:light-dark(#dbe3da,#253129);
+--grid:light-dark(#e2eadf,#18231d);
+--gridM:light-dark(#c5d5c4,#24362b);
+--pen:light-dark(#b9483c,#ec8a7c);
+--sp:light-dark(#3d7f5c,#77c99b);
+--water:light-dark(#6b9bc8,#5b8cc0);
+--tint:light-dark(#f7ebe6,#261a17);
+--f:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+/* type scale: the only sizes on the page */
+--display:600 clamp(42px,6vw,80px)/1.05 var(--f);
+--heading:600 clamp(32px,4vw,48px)/1.1 var(--f);
+--statement:600 clamp(21px,2vw,26px)/1.25 var(--f);
+--body:400 17px/1.6 var(--f);
+--strong:600 17px/1.6 var(--f);
+--small:500 15px/1.45 var(--f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p,li,td,blockquote{font:var(--body);color:var(--ink)}
+b,strong{font-weight:600}
+p{margin:0 0 1em;max-width:66ch}
+h1,h2,h3{margin:0;color:var(--ink);text-wrap:balance}
+h1{font:var(--display);letter-spacing:-.02em;max-width:14ch}
+h2{font:var(--heading);letter-spacing:-.02em;max-width:22ch}
+h3{font:var(--statement);letter-spacing:-.01em}
+.statement{font:var(--statement);letter-spacing:-.01em;color:var(--ink)}
+.small,.lab,.m{font:var(--small);color:var(--mute)}
+.lab+h1,.lab+h2{margin-top:12px}
+.intro{margin-top:16px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+section.band{border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;font:var(--strong);text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--pen)}
+.btn.solid:hover{background:var(--pen);border-color:var(--pen);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.mark{font:var(--strong);text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{font:var(--small);text-decoration:none;color:var(--mute);padding:6px 0}
+nav .links a:hover{color:var(--pen)}
+nav .links a.go{color:var(--pen)}
+/* hero */
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.status{display:inline-flex;align-items:center;gap:10px}
+.lede{margin-top:22px;max-width:60ch}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--sp);box-shadow:0 0 0 4px color-mix(in srgb,var(--sp) 22%,transparent)}
+.panel{padding:18px}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.read b{display:block;font:var(--statement);font-variant-numeric:tabular-nums;white-space:nowrap}
+.read.sp b{color:var(--sp)}
+.read.pv b{color:var(--pen)}
+.state{font:var(--strong);margin:0 0 12px}
+#toggle{width:100%;justify-content:center}
+#toggle[aria-pressed=false]{background:var(--pen);border-color:var(--pen);color:#fff}
+.paper{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--gridM);border-bottom:1px solid var(--gridM)}
+.fig{position:relative;height:clamp(240px,34vh,360px);cursor:crosshair;touch-action:pan-y}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{display:flex;flex-wrap:wrap;gap:6px 28px;padding:14px max(5vw,16px) clamp(40px,5vw,72px);max-width:1240px;margin:0 auto}
+.cap span{font:var(--small);color:var(--mute)}
+.key{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:26px;height:0;border-top:3px solid var(--pen)}
+.key i.d{border-top:2px dashed var(--sp)}
+/* thesis */
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1.5px solid var(--ink)}
+.st{padding:20px 22px 22px 0}
+.st+.st{padding-left:22px;border-left:1px solid var(--line)}
+.st .n{display:block;font:var(--statement);color:var(--pen)}
+.st h3{margin:8px 0 8px}
+.st .br{font:var(--small);color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin:0}
+.ret{height:46px;margin-top:4px}
+.ret svg{width:100%;height:100%;display:block}
+.beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px}
+.beliefs blockquote,.note blockquote{margin:0;font:var(--statement);letter-spacing:-.01em}
+.beliefs p{margin-top:12px}
+/* loops */
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);padding:40px 0;border-top:1px solid var(--line)}
+.case:first-of-type{margin-top:36px}
+.big{font:var(--heading);letter-spacing:-.02em;color:var(--pen);white-space:nowrap}
+.who h3{margin:12px 0 4px}
+.quote{margin-top:18px;font:var(--statement);letter-spacing:-.01em;max-width:22ch}
+table.rec{width:100%;border-collapse:collapse}
+.rec th{text-align:left;vertical-align:top;font:var(--small);color:var(--mute);width:8.5em;padding:14px 16px 12px 0;border-bottom:1px solid var(--line)}
+.rec td{padding:12px 0;border-bottom:1px solid var(--line)}
+.rec tr:last-child td{font:var(--strong)}
+/* record */
+.trace{margin-top:36px;border-left:2px solid var(--pen);display:grid}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;padding:18px 0 18px 22px;border-bottom:1px solid var(--line);position:relative}
+.row::before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--pen)}
+.row.now::before{background:var(--pen)}
+.row .y{font:var(--strong);white-space:nowrap}
+.row h3{margin-bottom:4px}
+.row p{margin:0}
+.bul{margin:10px 0 0;padding-left:1.1em}
+.bul li{margin:4px 0}
+.bul li::marker{color:var(--pen)}
+.row a{font:var(--strong);text-decoration-color:var(--pen);text-decoration-thickness:2px;text-underline-offset:3px}
+.row a:hover{color:var(--pen)}
+.sectors{margin-top:28px}
+/* chairs, builds, ideas */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:36px}
+.card{padding:22px}
+.card h3{margin:10px 0 10px}
+.card p{margin:0}
+.card h3 a{text-decoration-color:var(--pen);text-underline-offset:4px}
+.glyph{width:40px;height:40px;display:block}
+.glyph *{fill:none;stroke:var(--pen);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:36px;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.facts b{display:block;overflow-wrap:anywhere;font:var(--statement);color:var(--pen)}
+.facts span{font:var(--small);color:var(--mute)}
+.notes{margin-top:36px;display:grid}
+.note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,4vw,56px);padding:26px 0;border-top:1px solid var(--line)}
+.note p{margin:0}
+/* contact */
+.ask{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:32px}
+.ask ul{list-style:none;padding:0;margin:0}
+.ask li{position:relative;padding:14px 0 14px 22px;border-top:1px solid var(--line);font:var(--body)}
+.ask li::before{content:"";position:absolute;left:3px;top:calc(14px + .62em);width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pen)}
+.mode{padding:16px 0;border-top:1px solid var(--line)}
+.mode b{display:block;font:var(--statement);letter-spacing:-.01em}
+.mode span{font:var(--body);color:var(--ink)}
+.where{margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.cta p{margin:0;font:var(--statement);letter-spacing:-.01em;max-width:34ch}
+.cta .ctas{margin:0}
+.fnote h3{margin-top:8px}
+.fnote .bul{margin:0}
+.fnote .bul li{margin:0 0 10px}
+/* gitex band */
+.gitex{background:var(--tint);border-top:1px solid color-mix(in srgb,var(--pen) 30%,var(--line));border-bottom:1px solid color-mix(in srgb,var(--pen) 30%,var(--line));padding:14px max(5vw,16px)}
+.gitex-top{border-top:0}
+.gx{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.gx p{margin:0;flex:1 1 380px;max-width:none}
+.gx b{color:var(--pen)}
+.gbtn{flex:none;position:relative}
+.gbtn::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--pen);opacity:0;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.08)}}
+.cup{width:44px;height:44px;flex:none}
+.cup path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cup .mug{stroke:var(--ink);stroke-width:3}
+.cup .steam{stroke:var(--pen);stroke-width:2.5;animation:steam 2.4s ease-in-out infinite;opacity:0}
+.cup .s2{animation-delay:.5s}.cup .s3{animation-delay:1s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+@media(max-width:600px){.gbtn{width:100%;justify-content:center}.gx p{flex-basis:calc(100% - 64px)}}
+@media(prefers-reduced-motion:reduce){.gbtn::after,.cup .steam{animation:none}.cup .steam{opacity:.8}}
+/* tedxpune */
+.tsub{margin:44px 0 14px}
+.tsub a{text-decoration-color:var(--pen);text-decoration-thickness:2px;text-underline-offset:4px}
+.tsub a:hover{color:var(--pen)}
+.bcap{margin:0 0 8px}
+.bfig{position:relative;height:190px}
+.bfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.talks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.talk{display:flex;background:transparent;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 18px;text-align:center;text-decoration:none;color:var(--ink);border-left:1px solid var(--line);transition:background .2s}
+.talk:first-child{border-left:0}
+.talk .tn{font:var(--small);color:var(--mute)}
+.talk b{font:var(--strong);line-height:1.3}
+.talk .tw{font:var(--small);color:var(--pen)}
+.talk:hover,.talk.on,.talk:focus-visible{background:var(--panel)}
+.talk:hover b,.talk.on b{color:var(--pen)}
+.bsvg-h{transition:stroke .2s,stroke-width .2s}
+.bsvg-n{transition:fill .2s,r .2s}
+@media(max-width:760px){.talks{grid-template-columns:repeat(2,minmax(0,1fr))}.talk{border-left:0;border-top:1px solid var(--line);align-items:flex-start;text-align:left;padding:14px 4px}.talk:nth-child(-n+2){border-top:0}.talk:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}.bfig{height:150px}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:36px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats b{display:block;font:var(--heading);letter-spacing:-.02em;color:var(--pen);white-space:nowrap}
+.stats span{display:block;margin-top:6px;font:var(--small);color:var(--mute)}
+h3.sub{margin:44px 0 0}
+#tedxpune .loop{margin-top:18px}
+.card .lab{display:block}
+.card p a{font:var(--strong);text-decoration-color:var(--pen);text-underline-offset:3px}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:var(--strong)}
+#tedxpune .note{margin-top:36px}
+.elsewhere{margin:20px 0 0}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer span{font:var(--small);color:var(--mute)}
+/* founder diagnostic */
+.diag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:36px;align-items:stretch}
+.dpanel{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
+.tpipe{display:block;width:100%;height:auto;margin-bottom:20px}
+.plbl{font:var(--small);fill:var(--mute)}
+.plbl.hit{fill:var(--pen)}
+.drip{transform-box:fill-box;transform-origin:center top;animation:drip 1.6s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(16px) scale(1);opacity:0}}
+.dpanel .btn{width:100%;justify-content:center}
+.dpanel .small{margin:12px 0 0}
+.diag h3{margin:0 0 10px}
+.leaks,.gets{list-style:none;padding:0;margin:0 0 28px}
+.leaks li{padding:10px 0;border-top:1px solid var(--line)}
+.gets{margin:0}
+.gets li{position:relative;padding-left:22px;margin:6px 0}
+.gets li::before{content:"";position:absolute;left:3px;top:.62em;width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pen)}
+.tx{text-decoration-color:var(--pen);text-underline-offset:3px}
+.tx:hover{color:var(--pen)}
+footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
+@media(max-width:900px){
+.top{grid-template-columns:minmax(0,1fr)}
+.loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st:nth-child(3){padding-left:0;border-left:0}
+.st:nth-child(n+3){border-top:1px solid var(--line)}
+.ret{display:none}
+.beliefs,.grid3{grid-template-columns:minmax(0,1fr)}
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case,.split,.ask,.note,.diag{grid-template-columns:minmax(0,1fr)}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.loop,.grid4,.facts{grid-template-columns:minmax(0,1fr)}
+.stats b{white-space:normal}
+.st,.st+.st{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+.row{grid-template-columns:minmax(0,1fr);gap:4px}
+.rec th{width:7em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drip{animation:none}}
+</style>
 </head>
-<body style="font-family: sans-serif; max-width: 700px; margin: 60px auto; padding: 0 20px;">
-  <h1>Ameya Paratkar</h1>
-  <p>Product Manager · AI products · Pune, India</p>
-  <p>Website coming soon.</p>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Ameya Paratkar</a>
+    <div class="links">
+      <a href="#thesis">Thesis</a><a href="#loops">Loops</a><a class="go" href="#diagnostic">Founder diagnostic</a><a href="#record">Record</a><a href="#building">Building</a><a href="#notes">Field notes</a><a href="#contact">Contact</a><a href="#tedxpune">TEDxPune</a>
+    </div>
+  </div>
+</nav>
+
+<aside class="gitex gitex-top" aria-label="Meet Ameya at GITEX Global 2026">
+  <div class="wrap gx">
+    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path class="steam s1" d="M24 22c-4-5 4-8 0-14"/><path class="steam s2" d="M32 22c-4-5 4-8 0-14"/><path class="steam s3" d="M40 22c-4-5 4-8 0-14"/><path class="mug" d="M14 28h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path class="mug" d="M48 32h3a6 6 0 0 1 0 12h-4"/><path class="mug" d="M10 58h44"/></svg>
+    <p><b>In Dubai for GITEX Global, 7 to 11 December.</b> BFSI leaders, the coffee is on me. Let's talk AI adoption, signals and the loops that won't close.</p>
+    <a class="btn solid gbtn" href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" rel="noopener">Meet me at GITEX Global 2026</a>
+  </div>
+</aside>
+
+<header class="band hero" id="top">
+  <div class="wrap top">
+    <div>
+      <span class="status lab"><span class="dot" aria-hidden="true"></span>Independent. Open to consequential problems.</span>
+      <h1>Enterprises don't lack signal. They lack closed loops.</h1>
+      <p class="lede">I'm Ameya Paratkar. I trained as an instrumentation and control engineer, and for more than fifteen years I have used that training on enterprise software: find the signal a business already has, put it in front of the person who decides, and make sure the result feeds back. At 6sense and Bloomfire, that meant AI products for thousands of revenue and knowledge teams.</p>
+      <div class="ctas">
+        <a class="btn solid" href="diagnostic/">Find your startup’s leak in 60 seconds</a>
+        <a class="btn" href="#loops">See the loops I closed</a>
+      </div>
+    </div>
+    <aside class="panel" aria-label="Live loop readout">
+      <div class="reads">
+        <div class="read sp"><span class="lab">Setpoint</span><b id="rSP">55%</b></div>
+        <div class="read pv"><span class="lab">Measured</span><b id="rPV">55%</b></div>
+        <div class="read"><span class="lab">Error</span><b id="rER">0.0</b></div>
+      </div>
+      <p class="state" id="rST" aria-live="polite">On setpoint</p>
+      <button class="btn" id="toggle" aria-pressed="true" type="button">Open the loop</button>
+    </aside>
+  </div>
+  <div class="paper">
+    <div class="fig" id="fig"><canvas id="trace" aria-label="A live chart-recorder trace. The red pen follows a green dashed setpoint; moving the pointer over it adds a disturbance."></canvas></div>
+  </div>
+  <div class="cap">
+    <span class="key"><i></i>What the business measures</span>
+    <span class="key"><i class="d"></i>What it intended</span>
+    <span>Move across the paper to push it off course. Closed, it finds its way back. Open it to see how most enterprise software behaves.</span>
+  </div>
+</header>
+
+<section class="band" id="thesis">
+  <div class="wrap">
+    <span class="lab">The thesis</span>
+    <h2>Every product I have shipped closes the same four-part loop.</h2>
+    <div class="loop">
+      <div class="st"><span class="n">1</span><h3>Sensor</h3><p>Capture what is actually happening in the business, not what someone remembered to log.</p><p class="br">Breaks when the data lives in reports nobody opens.</p></div>
+      <div class="st"><span class="n">2</span><h3>Signal</h3><p>Separate what matters today from what was merely recorded.</p><p class="br">Breaks when everything is an alert, so nothing is.</p></div>
+      <div class="st"><span class="n">3</span><h3>Decision</h3><p>Deliver it where and when a person acts: the inbox, Slack, Teams, the CRM.</p><p class="br">Breaks when the answer sits in a portal nobody visits.</p></div>
+      <div class="st"><span class="n">4</span><h3>Feedback</h3><p>Learn from what they did with it, and change the system, not the user.</p><p class="br">Breaks when teams ship, celebrate and never measure use.</p></div>
+    </div>
+    <div class="ret" aria-hidden="true"><svg viewBox="0 0 1000 46" preserveAspectRatio="none"><path d="M875 4 V30 H125 V8" fill="none" stroke="var(--pen)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M117 14 L125 4 L133 14" fill="none" stroke="var(--pen)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="beliefs">
+      <div><blockquote>Most AI copilots are open loops.</blockquote><p>They answer, but nothing they learn from the answer reaches the next one. Accuracy is a launch metric. Loop gain is the business metric.</p></div>
+      <div><blockquote>Adoption is a control problem, not a training problem.</blockquote><p>When usage drifts, more enablement sessions rarely fix it. Moving the signal closer to the moment of decision usually does.</p></div>
+      <div><blockquote>The best interface is the one already open.</blockquote><p>People live in five tools. A product that waits to be visited competes with all five. One that arrives inside them does not.</p></div>
+    </div>
+    <div class="cta"><p>Is your startup running an open loop? Find the leak in 60 seconds.</p><div class="ctas"><a class="btn solid" href="diagnostic/">Find my leak</a><a class="btn" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="loops">
+  <div class="wrap">
+    <span class="lab">Proof of work</span>
+    <h2>Three loops I closed, and what moved.</h2>
+
+    <article class="case">
+      <div class="who"><div class="big">+34%</div><h3>Bloomfire</h3><span class="m">Senior Product Manager, AI. 2025 to 2026</span></div>
+      <table class="rec"><tbody>
+        <tr><th>Setpoint</th><td>Make a company's knowledge answerable in conversation, wherever its people work.</td></tr>
+        <tr><th>Disturbance</th><td>Synapse, the AI layer, ran on retrieval alone. It had no multimodal reasoning, no real conversation, and it lived inside one portal.</td></tr>
+        <tr><th>Controller</th><td>Built multi-agent, multimodal reasoning into Synapse. Then set the integration strategy (outcomes, OEM priority, legal and commercial scope, launch advocacy) and ran delivery into Slack, Microsoft Teams and Salesforce, plus embedded experiences inside customers' own web apps at US utilities, banks and credit unions.</td></tr>
+        <tr><th>Result</th><td>34% adoption lift across BFSI customers within six months of the integrations shipping.</td></tr>
+      </tbody></table>
+    </article>
+
+    <article class="case">
+      <div class="who"><div class="big">15,000+</div><h3>6sense</h3><span class="m">Product Manager, Revenue AI. 2021 to 2025</span><p class="quote">“A Christmas gift that comes daily.”</p><span class="m">How customers described the alerts</span></div>
+      <table class="rec"><tbody>
+        <tr><th>Setpoint</th><td>Two more meetings on every BDR's calendar each week, on top of what they already booked.</td></tr>
+        <tr><th>Disturbance</th><td>After the Slintel acquisition, the platform held rich intent and contact data, but reps did not live in the platform.</td></tr>
+        <tr><th>Controller</th><td>Founding member for AI signals, product integrations and platform notifications in Revenue AI for Sales. Designed hyper-personalised daily alerts: the people and accounts to work today, each with a next best action, delivered to the rep's inbox.</td></tr>
+        <tr><th>Result</th><td>AI features in the hands of 15,000+ sales reps, and AI signals built into ABM campaigns as a core 6sense offering.</td></tr>
+      </tbody></table>
+    </article>
+
+    <article class="case">
+      <div class="who"><div class="big">+32%</div><h3>Whizible</h3><span class="m">Product strategy and business. 2019 to 2021</span></div>
+      <table class="rec"><tbody>
+        <tr><th>Setpoint</th><td>Delivery leaders in services firms get fast answers from their own project and resource data.</td></tr>
+        <tr><th>Disturbance</th><td>The answers existed, in reports nobody opened.</td></tr>
+        <tr><th>Controller</th><td>Validated the problem in client vision workshops with three GCC clients, then piloted an NLP chatbot and AI-driven workflow on Whizible's work-performance data. Launched with healthcare and banking customers.</td></tr>
+        <tr><th>Result</th><td>32% adoption lift and 100% retention on key accounts.</td></tr>
+      </tbody></table>
+    </article>
+    <div class="cta"><p>Want a loop like these closed in your product?</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="diagnostic">
+  <div class="wrap">
+    <span class="lab">Founder diagnostic</span>
+    <h2>Where is your startup leaking?</h2>
+    <p class="intro">Six taps, sixty seconds, no sign-up. Answer six questions about your actual week, watch the pipe fill, and find the one leak quietly costing you deals. Then fix it with three moves.</p>
+    <div class="diag">
+      <div class="panel dpanel">
+        <svg class="tpipe" viewBox="0 0 400 104" role="img" aria-label="A five-section pipe: your week, pitch, follow-up, closing, building. Water flows through the first two and drips out at follow-up."><rect x="0" y="22" width="16" height="14" fill="var(--ink)"/><rect x="384" y="22" width="16" height="14" fill="var(--ink)"/><rect x="17.0" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="19.0" y="16" width="64.4" height="26" rx="5" fill="var(--water)"/><text x="51.2" y="100" text-anchor="middle" class="plbl">Your week</text><rect x="91.4" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="93.4" y="16" width="64.4" height="26" rx="5" fill="var(--water)"/><rect x="85.4" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="125.6" y="100" text-anchor="middle" class="plbl">Pitch</text><rect x="165.8" y="14" width="68.4" height="30" rx="7" fill="var(--tint)" stroke="var(--pen)" stroke-width="2"/><rect x="167.8" y="16" width="35.4" height="26" rx="5" fill="var(--water)"/><rect x="159.8" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="200.0" y="100" text-anchor="middle" class="plbl hit">Follow-up</text><rect x="240.2" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="234.2" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="274.4" y="100" text-anchor="middle" class="plbl">Closing</text><rect x="314.6" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="308.6" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="348.8" y="100" text-anchor="middle" class="plbl">Building</text><path class="drip" d="M200.0 47C197.6 54.2 194.0 56.6 194.0 60.2a6 6 0 0 0 12 0C206.0 56.6 202.4 54.2 200.0 47z" fill="var(--pen)"/></svg>
+        <a class="btn solid" href="diagnostic/">Find my leak in 60 seconds</a>
+        <p class="small">No sign-up. Nothing stored. Built for pre-Series A founders.</p>
+      </div>
+      <div>
+        <h3>The five leaks it finds</h3>
+        <ul class="leaks">
+          <li><b>Busy Week, Thin Pipeline.</b> Full days, very little of them spent selling.</li>
+          <li><b>The Fuzzy Pitch.</b> People nod, but can't repeat what you do.</li>
+          <li><b>The Demo Graveyard.</b> Great demos, then silence.</li>
+          <li><b>The Founder Bottleneck.</b> Every deal still needs you in the room.</li>
+          <li><b>Building on Guesses.</b> The loudest customer sets the roadmap.</li>
+        </ul>
+        <h3>What you walk away with</h3>
+        <ul class="gets">
+          <li>Your leak, named, with your own answers mirrored back</li>
+          <li>One idea worth remembering</li>
+          <li>Three moves: today, this week, this month</li>
+          <li>A copy-ready template for the fix</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta"><p>Rather talk your leak through with me?</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+  </div>
+</section>
+
+<aside class="gitex gitex-mid" aria-label="Meet Ameya at GITEX Global 2026">
+  <div class="wrap gx">
+    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path class="steam s1" d="M24 22c-4-5 4-8 0-14"/><path class="steam s2" d="M32 22c-4-5 4-8 0-14"/><path class="steam s3" d="M40 22c-4-5 4-8 0-14"/><path class="mug" d="M14 28h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path class="mug" d="M48 32h3a6 6 0 0 1 0 12h-4"/><path class="mug" d="M10 58h44"/></svg>
+    <p><b>In Dubai for GITEX Global, 7 to 11 December.</b> BFSI leaders, the coffee is on me. Let's talk AI adoption, signals and the loops that won't close.</p>
+    <a class="btn solid gbtn" href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" rel="noopener">Meet me at GITEX Global 2026</a>
+  </div>
+</aside>
+
+<section class="band" id="record">
+  <div class="wrap">
+    <span class="lab">The full recording</span>
+    <h2>15+ years, one trace.</h2>
+    <div class="trace">
+      <div class="row now"><span class="y">2026 on</span><div><h3>Independent</h3><p>Product and go-to-market leadership for software teams, run from Pune through Indo ASEAN Business Advisory, an empanelled vendor with Infosys Pune.</p>
+        <ul class="bul">
+          <li>Built <a href="https://www.upstride.solutions" rel="noopener">Upstride</a>: timesheets your team will actually fill in, for a dollar a head.</li>
+          <li>Fractional CPO for <a href="https://www.whizible.com" rel="noopener">Whizible</a>.</li>
+          <li>Fractional CPO for <a href="https://www.devnco.co" rel="noopener">Devnco</a>.</li>
+          <li>HoD of The Department of Sales community.</li>
+        </ul></div></div>
+      <div class="row"><span class="y">2025 to 2026</span><div><h3>Bloomfire</h3><p>Senior Product Manager, AI. Next-generation Ask AI for enterprise knowledge management.</p></div></div>
+      <div class="row"><span class="y">2021 to 2025</span><div><h3>6sense</h3><p>Product Manager. AI signals, integrations and notifications for Revenue AI for Sales.</p></div></div>
+      <div class="row"><span class="y">2019 to 2021</span><div><h3>Whizible</h3><p>Sold as a BDR and AE while scaling the business from zero to ten, then led product strategy. Built SCRUM for Sales, a working rhythm for revenue teams.</p></div></div>
+      <div class="row"><span class="y">2017 on</span><div><h3><a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a></h3><p>Licensee and organiser. Nine years of convening the city's ideas.</p>
+        <ul class="bul"><li>Built <a href="https://play.google.com/store/apps/details?id=com.tedxpune.community&amp;pcampaignid=web_share" rel="noopener">Tribe</a>, the community app that keeps <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> attendees connected after the event.</li></ul></div></div>
+      <div class="row"><span class="y">Earlier</span><div><h3>Engineer, builder, seller</h3><p>Instrumentation and control engineering. Developer in Salesforce and bespoke SaaS. Product development at PPS Energy Solutions; business development at Ethosh Digital; Product Manager at TechNex Technologies on HarvestGrid, a platform digitising the agricultural value chain.</p></div></div>
+    </div>
+    <p class="sectors">Products shipped to Fortune 100 and Fortune 500 enterprises across banking and financial services, IT services, healthcare, education technology and manufacturing.</p>
+    <div class="cta"><p>Want the story behind any of these chapters?</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="chairs">
+  <div class="wrap">
+    <span class="lab">Why the combination matters</span>
+    <h2>I have sat in every chair around the revenue loop.</h2>
+    <div class="grid4">
+      <div class="card"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16"/><path d="M22 22 L32 14"/><path d="M8 22h4M32 22h4M22 8v4"/></svg><h3>Engineer</h3><p>Trained to measure, filter and correct. I still think in sensors, noise and loop gain, and I can read the code.</p></div>
+      <div class="card"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 34 L16 24 L24 30 L38 12"/><path d="M30 12h8v8"/></svg><h3>Seller</h3><p>Carried the number as a BDR and AE. I know what a rep's day costs, so I design for the calendar, not the demo.</p></div>
+      <div class="card"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="9" width="30" height="22" rx="3"/><path d="M15 37h14M22 31v6M13 20l5 4 9-8"/></svg><h3>Product leader</h3><p>Took AI from zero to one twice inside venture-scale SaaS, from discovery framework to integrations to adoption.</p></div>
+      <div class="card"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="15" r="6"/><circle cx="10" cy="30" r="4"/><circle cx="34" cy="30" r="4"/><path d="M14 36c2-5 5-7 8-7s6 2 8 7"/></svg><h3>Convener</h3><p>Nine years running <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a>, curating its speakers, and moderating at ProductTank Pune. I know how to get a room to change its mind.</p></div>
+    </div>
+    <div class="cta"><p>Need someone who has sat in every chair?</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="building">
+  <div class="wrap">
+    <span class="lab">Still shipping</span>
+    <h2>I still build with my own hands.</h2>
+    <p class="intro">A product leader who cannot ship a prototype in a weekend now negotiates with reality second-hand. These were built with Lovable and Claude Code, and they are in use.</p>
+    <div class="grid3">
+      <div class="card"><span class="lab">Live on Android</span><h3><a href="https://play.google.com/store/apps/details?id=com.tedxpune.community&amp;pcampaignid=web_share" rel="noopener">TEDxPune Tribe</a></h3><p>A community app that keeps <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a>'s attendees talking and building long after the event ends. Plus the <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> website.</p></div>
+      <div class="card"><span class="lab">Micro-SaaS, live</span><h3><a href="https://www.upstride.solutions" rel="noopener">upstride</a></h3><p>Project, timesheet and resource management for small and mid-sized teams: approvals, skills and leave tied to planning, HRMS sync, planned-versus-actual reports. Priced at $1 per user per month. The enterprise PSA loop I worked on at Whizible, rebuilt alone for teams that enterprise tools price out.</p></div>
+      <div class="card"><span class="lab">AI tools for revenue teams</span><h3>Skills for BDRs</h3><p>An ICP qualifier with a structured scorecard, email writers, and a coaching program for Indian BDRs selling technology into the US, benchmarked on San Francisco Series B teams.</p></div>
+    </div>
+    <div class="cta"><p>Have something worth building? Let’s build it.</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="notes">
+  <div class="wrap">
+    <span class="lab">Field notes</span>
+    <h2>What the work taught me, usually the hard way.</h2>
+    <p class="intro">Three loops I left open, and how we closed them. When humans are in the loop, humans make mistakes. That is not the failure. Not feeding the mistake back into the product is.</p>
+    <div class="notes">
+      <div class="note fnote"><div><span class="lab">6sense, 2021 to 2025</span><h3>Open loop: great signal, no receiver.</h3></div><ul class="bul"><li>After the Slintel merger, V1 shipped with some of the best signals in sales intelligence, poured straight into the old dashboards. We were proud. Adoption didn’t budge.</li><li>The diagnosis was humbling: we had built a firehose and called it insight. Show a rep everything and you’ve told them nothing.</li><li>So the dashboard learned to ask “who’s looking?” BDRs got neglected accounts, slipping traction and the next action. AEs got deal velocity: value, age, meetings, people and the case studies in play.</li><li>Reps knew the CRM was stale before we did, so we gave them a happy path to flag bad records straight to their admins. The humans became the sensor.</li><li>We stopped skimming feedback forms, got on the calls, took every one apart line by line, and shipped the low-effort, high-impact fixes first. Adoption came back. Lesson: the team owns the excitement, the customer owns the verdict. Invite them early.</li></ul></div>
+      <div class="note fnote"><div><span class="lab">Bloomfire, 2025 to 2026</span><h3>Open loop: perfect answers, arriving after everyone left.</h3></div><ul class="bul"><li>We gave our agentic AI, later named Synapse, multimodal reasoning and a thinking mode. Serious muscle.</li><li>Then nearly every prospect opened with the same question: “Does it work in Slack, Teams, Salesforce?” It didn’t. Banks and fintechs wanted it inside their own portals. Couldn’t do that either.</li><li>We were tuning for accuracy. Customers were tuning for speed. A good answer in seconds beat a perfect one in two minutes, every time.</li><li>So we flipped the order: integrations and embedding first, accuracy improved step by step after. Adoption across BFSI customers rose 34% within six months.</li><li>Lesson: conversational AI doesn’t replace the expert in the loop. It gets them to the right shelf faster, and lets them do the rest.</li></ul></div>
+      <div class="note fnote"><div><span class="lab">Whizible, 2019 to 2021</span><h3>Open loop: records in, decisions never out.</h3></div><ul class="bul"><li>I sold it, built it and iterated it, years before LLMs, armed with deep PMI and project-management know-how.</li><li>We built a superb system of record: one version of the truth. Decision-makers still had to read it all, weigh the options and decide alone. We’d added hours to the very people we meant to save time for.</li><li>And the timesheet, the thing meant to measure time, was quietly eating it.</li><li>We rebuilt it as a system of intelligence: dashboards that point to a decision, chatbots where the questions happen, and time reporting inside the tools people already use, in under three minutes.</li><li>Voluntary time declaration, rewarded for efficiency: leaders hit their profitable-delivery goals, employees filled timesheets and went home on time, and the client’s EBITDA rose about 12%. Lesson: study the jobs to be done, and the majority of the people actually doing them.</li></ul></div>
+    </div>
+    <div class="cta"><p>Learned something the hard way too? Let’s trade notes.</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <span class="lab">Where I am useful</span>
+    <h2>Bring me the loop that won't close.</h2>
+    <div class="ask">
+      <ul>
+        <li>Your AI feature shipped, the demo was great, and usage is flat.</li>
+        <li>Your data is rich, your signals are accurate, and your reps still ignore them.</li>
+        <li>Your knowledge is written down, and nobody can find it when it counts.</li>
+        <li>You build in India or ASEAN, sell to the US, and product and go-to-market are drifting apart.</li>
+      </ul>
+      <div>
+        <div class="mode"><b>Lead</b><span>Senior or principal product leadership for enterprise AI, fully remote, any time zone.</span></div>
+        <div class="mode"><b>Diagnose</b><span>A focused adoption audit: where your loop breaks, what to change first, and how we will know it worked.</span></div>
+        <div class="mode"><b>Bridge</b><span>Product and go-to-market advisory for teams building in India and ASEAN for global buyers.</span></div>
+        <div class="ctas">
+          <a class="btn solid" href="mailto:ameya@iaba.org.in">Email ameya@iaba.org.in</a>
+          <a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">LinkedIn</a>
+          <a class="btn" href="diagnostic/">Take the founder diagnostic</a>
+        </div>
+        <p class="small where">Pune, India. Working on IST (UTC+5:30) with teams in the US, Europe and Southeast Asia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tedxpune">
+  <div class="wrap">
+    <span class="lab"><a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a>, nine years</span>
+    <h2>Nine years building Pune's idea stage, with a team nobody pays.</h2>
+    <p class="intro">I walked into <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> at the Grand Hyatt as an attendee and asked, that same year, whether they needed volunteers. Today I help run one of the largest standard-licence TEDx events in Pune, and one of the oldest in India. Every person on the team, me included, gives their time for free.</p>
+    <div class="stats">
+      <div><b>15,000+</b><span>People in the <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> community</span></div>
+      <div><b>30</b><span>Volunteers on the team, none paid</span></div>
+      <div><b>8 to 10</b><span>Speakers curated for each main stage</span></div>
+      <div><b>~10 yrs</b><span>Partnership with The Origin Workspaces, home of <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a></span></div>
+    </div>
+    <h3 class="sub">From the audience to running the room</h3>
+    <div class="loop">
+      <div class="st"><span class="n">1</span><h3>Attendee</h3><p>Sat in the audience at the Grand Hyatt, and asked to join the team that same year.</p></div>
+      <div class="st"><span class="n">2</span><h3>Volunteer</h3><p>An essay, an interview, in-person meetings. Then daily Facebook posts, arranging chairs, coordinating speakers: whatever came, delivered as committed.</p></div>
+      <div class="st"><span class="n">3</span><h3>Co-organiser</h3><p>Spotted by Ashwin Naik and fellow licensees. Built new teams, set up the coordination mechanism and took on partnerships.</p></div>
+      <div class="st"><span class="n">4</span><h3>Licensee and curator</h3><p>Partnerships, community and curation, with Salons through the year building momentum for the main stage.</p></div>
+    </div>
+    <div class="grid4">
+      <div class="card"><span class="lab">Sponsorships and partnerships</span><h3>Value without bending a rule</h3><p>Cash and in-kind partners, each with deliverables agreed with their leadership and delivered by the team, inside TEDx's strict brand rules. Infosys and The Origin Workspaces have given us the space to work, debate, critique and become friends for close to a decade.</p></div>
+      <div class="card"><span class="lab">Speaker curation</span><h3>No nominations, ever</h3><p>An in-house team hunts for speakers: theme first, then ideas, then the people who can carry them, then the work of drawing the idea out. I set the curatorial lens with Ashwin Naik, Dipti Divekar and Vandana Saxena; Jill Sheldaker and Nancy Katiyal joined for 2026.</p></div>
+      <div class="card"><span class="lab">Team building</span><h3>Momentum without a salary</h3><p>Thirty volunteers, no pay, real deadlines. Logic and storytelling keep energy and creativity high. Attendees regularly tell us our volunteers are the best-informed they meet at any event.</p></div>
+      <div class="card"><span class="lab">Community and tech</span><h3>A stage that keeps talking</h3><p>15,000+ people across WhatsApp, email, LinkedIn and Instagram, with Salons and meetups between main events. I built the <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> website and the <a href="https://play.google.com/store/apps/details?id=com.tedxpune.community&amp;pcampaignid=web_share" rel="noopener">Tribe</a> community app so the conversation continues after the lights go down.</p></div>
+    </div>
+    <h3 class="sub tsub">Partners I brought in and nurtured</h3>
+    <ul class="chips"><li>Infosys</li><li>Barclays</li><li>Cummins</li><li>Datamato</li><li>Devnco</li><li>Apisdor</li><li>DailyObjects</li><li>Dunzo</li><li>True Elements</li><li>Colombian Brew</li><li>The Origin Workspaces</li><li>Marigold Banquets N Conventions</li></ul>
+    <h3 class="sub tsub">Eight talks, eight bridges: the 2026 stage, <a href="https://www.tedxpune.com" rel="noopener">Invisible Bridges</a></h3>
+    <p class="small bcap">Every speaker below was curated by our team. Pick a hanger and watch the talk.</p>
+    <div class="bridge">
+      <div class="bfig" id="bfig"><svg id="bsvg" role="img" aria-label="A suspension bridge with eight hangers, one for each TEDxPune 2026 speaker"></svg></div>
+      <nav class="talks" aria-label="TEDxPune 2026 talks on YouTube"><a class="talk" href="https://www.youtube.com/watch?v=JJpkdC5Ha2I" rel="noopener" data-i="0"><span class="tn">1</span><b>Dr Kohinoor Darda</b><span class="tw">Watch the talk ↗</span></a><a class="talk" href="https://www.youtube.com/watch?v=dnVagrXFiM8" rel="noopener" data-i="1"><span class="tn">2</span><b>Dr Ria Deshpande</b><span class="tw">Watch the talk ↗</span></a><a class="talk" href="https://www.youtube.com/watch?v=w65jgI4Wgq0" rel="noopener" data-i="2"><span class="tn">3</span><b>Harshvardhan Kadam</b><span class="tw">Watch the talk ↗</span></a><a class="talk" href="https://www.youtube.com/watch?v=KzbuYg_W6L0" rel="noopener" data-i="3"><span class="tn">4</span><b>Satyan Mishra</b><span class="tw">Watch the talk ↗</span></a><a class="talk" href="https://www.youtube.com/watch?v=HFWCXHrCC1I" rel="noopener" data-i="4"><span class="tn">5</span><b>Udayan Kanade</b><span class="tw">Watch the talk ↗</span></a><a class="talk" href="https://www.youtube.com/watch?v=T77rcOfqSxw" rel="noopener" data-i="5"><span class="tn">6</span><b>Dr Himanshu Kulkarni</b><span class="tw">Watch the talk ↗</span></a><a class="talk" href="https://www.youtube.com/watch?v=bWOxieSkR8U" rel="noopener" data-i="6"><span class="tn">7</span><b>Dr Yogesh Wadadekar</b><span class="tw">Watch the talk ↗</span></a><a class="talk" href="https://www.youtube.com/watch?v=JaLv1foyc54" rel="noopener" data-i="7"><span class="tn">8</span><b>Raviraj Joshi</b><span class="tw">Watch the talk ↗</span></a></nav>
+    </div>
+    <div class="note">
+      <blockquote>Communities decay quietly.</blockquote>
+      <p>A 15,000-strong list looks healthy until you notice who stopped replying. This year we picked up the phone: outbound calls rebuilt relationships that email and social had quietly lost. The lesson carries straight into product: adoption you don't measure is adoption you're losing.</p>
+    </div>
+    <p class="small elsewhere">Also on stage: moderated a session on security thinking in product management at ProductTank Pune, and spoke at PMI Pune.</p>
+    <div class="cta"><p>Want to partner with <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a>, or build a community like it?</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+  </div>
+</section>
+
+<aside class="gitex gitex-end" aria-label="Meet Ameya at GITEX Global 2026">
+  <div class="wrap gx">
+    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path class="steam s1" d="M24 22c-4-5 4-8 0-14"/><path class="steam s2" d="M32 22c-4-5 4-8 0-14"/><path class="steam s3" d="M40 22c-4-5 4-8 0-14"/><path class="mug" d="M14 28h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path class="mug" d="M48 32h3a6 6 0 0 1 0 12h-4"/><path class="mug" d="M10 58h44"/></svg>
+    <p><b>In Dubai for GITEX Global, 7 to 11 December.</b> BFSI leaders, the coffee is on me. Let's talk AI adoption, signals and the loops that won't close.</p>
+    <a class="btn solid gbtn" href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" rel="noopener">Meet me at GITEX Global 2026</a>
+  </div>
+</aside>
+
+<footer>
+  <div class="wrap">
+    <span>Ameya Paratkar, Pune</span>
+    <span><a href="mailto:ameya@iaba.org.in">ameya@iaba.org.in</a> and <a href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">linkedin.com/in/ameyaparatkar</a></span>
+    <span><a href="diagnostic/">Founder diagnostic: where is your startup leaking?</a></span>
+    <span><a href="whizquiz/" rel="noopener">WhizQuiz: the Open Loop Test for project leaders</a></span>
+    <span><a href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" rel="noopener">Meet me at GITEX Global 2026</a></span>
+    <span>Designed and built with Claude. The trace above is live.</span>
+  </div>
+</footer>
+
+<script>
+{
+const fig=document.getElementById('fig'),cv=document.getElementById('trace'),ctx=cv.getContext('2d');
+const btn=document.getElementById('toggle'),rSP=document.getElementById('rSP'),rPV=document.getElementById('rPV'),rER=document.getElementById('rER'),rST=document.getElementById('rST');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STEP=2,SPS=[.55,.32,.7,.45,.62];
+let W=0,H=0,dpr=1,N=0,col={},closed=true,t=0,running=false,visible=true;
+let y=.55,I=0,d=0,r=.55,f=.55,spi=0;
+let raw=[],flt=[],spt=[];
+const seed={s:42};
+const rnd=()=>(seed.s=seed.s*16807%2147483647)/2147483647;
+const gauss=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return (u-2)/1.15};
+function colors(){const c=getComputedStyle(document.body);const g=n=>c.getPropertyValue(n).trim();
+  const probe=document.createElement('span');document.body.appendChild(probe);
+  const res=n=>{probe.style.color='var('+n+')';return getComputedStyle(probe).color};
+  col={grid:res('--grid'),gridM:res('--gridM'),pen:res('--pen'),sp:res('--sp'),mute:res('--mute'),bg:res('--bg')};probe.remove();}
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  N=Math.ceil(W*.86/STEP);while(raw.length<N){raw.unshift(y);flt.unshift(f);spt.unshift(r)}while(raw.length>N){raw.shift();flt.shift();spt.shift()}}
+function step(){
+  t++;
+  if(t%420===0){spi=(spi+1)%SPS.length;r=SPS[spi]}
+  if(rnd()<.006)d+=(rnd()-.5)*.35;
+  d*=closed?.997:.999;
+  const e=r-f;
+  let u=r;
+  if(closed){I=Math.max(-.6,Math.min(.6,I+.012*e));u=r+1.8*e+I}else{I*=.98}
+  y+=(u-d-y)/22;
+  let m=y+gauss()*.022;if(rnd()<.01)m+=(rnd()-.5)*.12;
+  f+=.18*(m-f);
+  raw.push(m);flt.push(f);spt.push(r);
+  if(raw.length>N){raw.shift();flt.shift();spt.shift()}
+}
+const Y=v=>{const pad=22;return H-pad-Math.max(-.05,Math.min(1.05,v))*(H-2*pad)};
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const off=(t*STEP)%20;
+  ctx.lineWidth=1;
+  for(let x=W-off;x>-20;x-=20){const major=Math.round((W-off-x)/20)%5===0;ctx.strokeStyle=major?col.gridM:col.grid;ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);ctx.stroke()}
+  for(let yy=H;yy>0;yy-=20){const major=Math.round((H-yy)/20)%5===0;ctx.strokeStyle=major?col.gridM:col.grid;ctx.beginPath();ctx.moveTo(0,yy+.5);ctx.lineTo(W,yy+.5);ctx.stroke()}
+  const x0=W*.86-raw.length*STEP;
+  ctx.setLineDash([7,6]);ctx.strokeStyle=col.sp;ctx.lineWidth=2;ctx.beginPath();
+  spt.forEach((v,i)=>{const x=x0+i*STEP;i?ctx.lineTo(x,Y(v)):ctx.moveTo(x,Y(v))});ctx.lineTo(W,Y(r));ctx.stroke();ctx.setLineDash([]);
+  if(closed){ctx.globalAlpha=.28;ctx.strokeStyle=col.mute;ctx.lineWidth=1;ctx.beginPath();raw.forEach((v,i)=>{const x=x0+i*STEP;i?ctx.lineTo(x,Y(v)):ctx.moveTo(x,Y(v))});ctx.stroke();ctx.globalAlpha=1}
+  const src=closed?flt:raw;
+  ctx.strokeStyle=col.pen;ctx.lineWidth=2.4;ctx.lineJoin='round';ctx.beginPath();
+  src.forEach((v,i)=>{const x=x0+i*STEP;i?ctx.lineTo(x,Y(v)):ctx.moveTo(x,Y(v))});ctx.stroke();
+  const hx=x0+(src.length-1)*STEP,hy=Y(src[src.length-1]);
+  ctx.strokeStyle=col.mute;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(hx,0);ctx.lineTo(hx,H);ctx.stroke();
+  ctx.fillStyle=col.pen;ctx.beginPath();ctx.arc(hx,hy,5,0,7);ctx.fill();
+}
+function readout(){
+  const pv=closed?f:raw[raw.length-1],e=(r-pv)*100;
+  rSP.textContent=Math.round(r*100)+'%';rPV.textContent=Math.round(pv*100)+'%';rER.textContent=(e>0?'+':'')+e.toFixed(1);
+  const ok=Math.abs(e)<3;
+  rST.textContent=closed?(ok?'On setpoint':'Disturbed, correcting'):(ok?'Open loop, lucky for now':'Open loop, drifting');
+}
+function frame(){if(!running)return;step();step();draw();if(t%10===0)readout();requestAnimationFrame(frame)}
+function start(){if(reduce){for(let i=0;i<N*1.2;i++)step();draw();readout();return}if(!running&&visible){running=true;requestAnimationFrame(frame)}}
+let lastY=null;
+fig.addEventListener('pointermove',ev=>{const b=fig.getBoundingClientRect(),py=ev.clientY-b.top;if(lastY!==null){d+=(py-lastY)*.0035;d=Math.max(-.6,Math.min(.6,d))}lastY=py;if(reduce){for(let i=0;i<6;i++)step();draw();readout()}});
+fig.addEventListener('pointerleave',()=>{lastY=null});
+btn.addEventListener('click',()=>{closed=!closed;btn.setAttribute('aria-pressed',String(closed));btn.textContent=closed?'Open the loop':'Close the loop';if(!closed)d+=.18;if(reduce){for(let i=0;i<N;i++)step();draw()}readout()});
+const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();else running=false});io.observe(fig);
+const ro=new ResizeObserver(()=>{size();draw()});
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const recolor=()=>{colors();draw()};
+mq.addEventListener('change',recolor);
+new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+colors();size();ro.observe(fig);start();
+}
+</script>
+<script>
+{
+const fig=document.getElementById('bfig'),svg=document.getElementById('bsvg'),cards=[...document.querySelectorAll('.talk')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let drawn=false,cur=-1;
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const deck=H-34,top=14,anchorY=deck-4,mid=deck-40;
+  const xs=cards.map((_,i)=>(i+.5)*W/8),t1=W*.25,t2=W*.75;
+  const y=x=>{
+    if(x<=t1){const u=x/t1;return anchorY+(top-anchorY)*Math.pow(u,1.7)}
+    if(x>=t2){const u=(W-x)/(W-t2);return anchorY+(top-anchorY)*Math.pow(u,1.7)}
+    const u=(x-W/2)/(t2-W/2);return mid+(top-mid)*u*u};
+  let pts=[];for(let x=0;x<=W;x+=4)pts.push(x.toFixed(1)+','+y(x).toFixed(1));pts.push(W+','+y(W).toFixed(1));
+  let w='';for(let x=0;x<=W;x+=8)w+=(x?'L':'M')+x+','+(deck+22+Math.sin(x/26)*2.5).toFixed(1);
+  let s=`<path d="${w}" fill="none" stroke="var(--water)" stroke-width="2" opacity=".55"/>`;
+  s+=`<path d="${w.replace(/,([\d.]+)/g,(m,v)=>','+(+v+8).toFixed(1))}" fill="none" stroke="var(--water)" stroke-width="1.5" opacity=".3"/>`;
+  [t1,t2].forEach(t=>{s+=`<rect x="${t-5}" y="${top-6}" width="10" height="${deck-top+18}" rx="2" fill="var(--ink)"/>`});
+  s+=`<polyline class="cab" points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  xs.forEach((x,i)=>{s+=`<line class="bsvg-h hg" data-i="${i}" x1="${x}" y1="${y(x)}" x2="${x}" y2="${deck}" stroke="var(--mute)" stroke-width="1.5" style="--d:${i}"/>`});
+  s+=`<line x1="0" y1="${deck}" x2="${W}" y2="${deck}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`;
+  xs.forEach((x,i)=>{s+=`<circle class="bsvg-n nd" data-i="${i}" cx="${x}" cy="${deck}" r="6" fill="var(--panel)" stroke="var(--pen)" stroke-width="2.5" style="--d:${i}"/>`});
+  svg.innerHTML=s;
+  if(!drawn&&!reduce){
+    const c=svg.querySelector('.cab'),L=c.getTotalLength?c.getTotalLength():W*1.3;
+    c.style.strokeDasharray=L;c.style.strokeDashoffset=L;c.getBoundingClientRect();c.style.transition='stroke-dashoffset 1.4s ease-out';c.style.strokeDashoffset=0;
+    svg.querySelectorAll('.hg').forEach((h,i)=>{h.style.opacity=0;setTimeout(()=>{h.style.transition='opacity .4s';h.style.opacity=1},900+i*110)});
+    svg.querySelectorAll('.nd').forEach((n,i)=>{n.style.opacity=0;setTimeout(()=>{n.style.transition='opacity .4s';n.style.opacity=1},1000+i*110)});
+  }
+  drawn=true;mark(cur);
+}
+function mark(i){cur=i;
+  svg.querySelectorAll('.hg').forEach(h=>{const on=+h.dataset.i===i;h.setAttribute('stroke',on?'var(--pen)':'var(--mute)');h.setAttribute('stroke-width',on?3:1.5)});
+  svg.querySelectorAll('.nd').forEach(n=>{const on=+n.dataset.i===i;n.setAttribute('fill',on?'var(--pen)':'var(--panel)');n.setAttribute('r',on?8:6)});
+  cards.forEach((c,k)=>c.classList.toggle('on',k===i));}
+cards.forEach((c,i)=>{c.addEventListener('mouseenter',()=>mark(i));c.addEventListener('focus',()=>mark(i));c.addEventListener('mouseleave',()=>mark(-1));c.addEventListener('blur',()=>mark(-1))});
+svg.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)cards[+t.dataset.i].click()});
+svg.addEventListener('mouseover',e=>{const t=e.target.closest('[data-i]');if(t)mark(+t.dataset.i)});
+const bro=new ResizeObserver(draw);bro.observe(fig);
+}
+</script>
 </body>
 </html>

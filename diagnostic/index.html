@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27none%27 stroke=%27%23b9483c%27 stroke-width=%274%27/%3E%3Ccircle cx=%2716%27 cy=%275%27 r=%274%27 fill=%27%231c2a23%27/%3E%3C/svg%3E">
+<link rel="canonical" href="https://ameyap-source.github.io/diagnostic/">
+<meta property="og:url" content="https://ameyap-source.github.io/diagnostic/">
+<meta property="og:image" content="https://ameyap-source.github.io/og-diagnostic.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#f3f6f1">
+<title>Where is your startup leaking?</title>
+<meta name="description" content="6 taps, 60 seconds. Find the one leak costing your startup deals, and three moves to fix it. A founder diagnostic by Ameya Paratkar.">
+<meta property="og:title" content="Where is your startup leaking?">
+<meta property="og:description" content="6 taps, 60 seconds. Find the one leak costing your startup deals, and three moves to fix it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp friend: plain words, no jargon, warm, one clear verdict.
+   IDEA: a founder's week as a water pipe; every answer fills a section, and bad answers drip.
+   PICTURE: a live five-section pipe that fills and leaks as they tap, then names the worst leak.
+   COLOUR and TYPE: the main site's sage paper, terracotta leak, calm water blue; Barlow only, same six styles as the main site.
+   LAYOUT: one phone column, one question per screen, tap to advance, short result card. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f1,#111815);--card:light-dark(#fafbf8,#161f1a);--ink:light-dark(#1c2a23,#e1eae3);--mute:light-dark(#5b6b62,#9aab9f);
+--line:light-dark(#dbe3da,#253129);--grid:light-dark(#e2eadf,#18231d);--red:light-dark(#b9483c,#ec8a7c);--blue:light-dark(#3d6c99,#8fb6dc);
+--water:light-dark(#6b9bc8,#5b8cc0);--tint:light-dark(#f8ebe8,#2a1b18);--selbg:light-dark(#ebf1f7,#17222d);
+--f:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+--display:600 clamp(40px,11vw,56px)/1.05 var(--f);--heading:600 clamp(28px,7.5vw,38px)/1.12 var(--f);--statement:600 clamp(21px,5.4vw,26px)/1.25 var(--f);
+--body:400 17px/1.6 var(--f);--strong:600 17px/1.6 var(--f);--small:500 15px/1.45 var(--f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:var(--body);overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(5vw,16px) max(32px,env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.home{display:inline-flex;align-items:center;min-height:44px;font:var(--small);color:var(--mute);text-decoration:none}
+.home:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 26px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:var(--strong);text-decoration:none;transition:transform .12s}
+.btn:active,.opt:active,.chip:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,a:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.kicker{font:var(--small);color:var(--red);margin:0 0 8px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="home" href="../">← Ameya Paratkar</a>
+
+<style>
+.pipebox{position:relative;margin:6px 0 18px}
+.pipebox svg{display:block;width:100%;height:auto}
+.p-lbl{font:var(--small);fill:var(--mute);transition:fill .2s}
+.p-lbl.cur{fill:var(--blue)}.p-lbl.hit{fill:var(--red)}
+.water{transition:width .5s ease-out}
+.seg{transition:stroke .2s,fill .2s}
+.drop{transform-box:fill-box;transform-origin:center top;animation:drip 1.5s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(18px) scale(1);opacity:0}}
+.sweep{animation:sweep 1.1s ease-in-out}
+@keyframes sweep{from{transform:translateX(-60px)}to{transform:translateX(420px)}}
+.legend{display:flex;gap:14px;justify-content:center;font:var(--small);color:var(--mute);margin-top:2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend .w{background:var(--water)}.legend .r{background:var(--red)}
+</style>
+<div class="pipebox" aria-hidden="true">
+  <svg id="pipe" viewBox="0 0 400 118"></svg>
+  <div class="legend" id="legend" hidden><span><i class="w"></i>Flowing</span><span><i class="r"></i>Leaking</span></div>
+</div>
+
+<style>
+#intro h1{font:var(--display);letter-spacing:-.02em}
+#intro .lede{margin:14px 0 24px}
+.start-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.start-row span{font:var(--small);color:var(--mute)}
+.who{display:flex;gap:12px;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font:var(--small);color:var(--mute)}
+.who b{color:var(--ink);font-weight:500}
+.who a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+.mono{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:var(--strong)}
+</style>
+<section id="intro">
+  <p class="kicker">60 seconds, 6 taps</p>
+  <h1>Where is your startup leaking?</h1>
+  <p class="lede" id="lede">Six quick questions about your week. Watch the pipe fill as you answer. You get the one leak that's quietly costing you deals, and a fix you can start on today.</p>
+  <div class="start-row"><button class="btn" id="start">Find my leak →</button><span>No sign-up. Nothing stored.</span></div>
+  <div class="who"><span class="mono">AP</span><span><b>Ameya Paratkar</b>, 15+ years building and selling B2B software at 6sense, Whizible and Bloomfire. <a href="../">More about me</a></span></div>
+</section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font:var(--small);color:var(--mute);min-height:44px}
+.back{background:none;border:0;color:var(--mute);min-height:44px;padding:0 8px 0 0;font:var(--small)}
+.back:disabled{visibility:hidden}
+.prog{display:flex;gap:6px;margin:0 0 20px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .25s}
+.prog i.done{background:var(--ink)}.prog i.now{background:var(--blue)}
+#qtext{font:var(--heading);letter-spacing:-.02em;margin-bottom:20px;animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:58px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:var(--body);transition:border-color .15s,background .15s,transform .12s;animation:rise .3s ease-out backwards}
+.opt:nth-child(2){animation-delay:.04s}.opt:nth-child(3){animation-delay:.08s}.opt:nth-child(4){animation-delay:.12s}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:var(--small);color:var(--mute)}
+@media (hover:hover){.opt:hover{border-color:var(--ink)}}
+.opt.sel{border-color:var(--blue);background:var(--selbg)}
+.opt.sel b{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.sel.bad{border-color:var(--red);background:var(--tint)}
+.opt.sel.bad b{background:var(--red);border-color:var(--red)}
+.hint{font:var(--small);color:var(--mute);margin:14px 0 0;text-align:center}
+</style>
+<section id="quiz" hidden>
+  <div class="qhead"><button class="back" id="back">← Back</button><span id="count"></span></div>
+  <div class="prog" id="prog"></div>
+  <h2 id="qtext"></h2>
+  <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
+  <p class="hint">Go with your first instinct.</p>
+</section>
+
+<style>
+#scan{text-align:center;padding:28px 0}
+#scan h2{font:var(--heading)}
+#scan p{font:var(--small);color:var(--mute);margin:8px 0 0}
+</style>
+<section id="scan" hidden aria-live="polite"><h2>Checking your pipe…</h2><p>Finding where the pressure drops</p></section>
+
+<style>
+#result{animation:rise .4s ease-out}
+#result h2{font:var(--display);letter-spacing:-.02em;color:var(--red)}
+.line{margin:12px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.card h3{font:var(--statement);letter-spacing:-.01em;margin-bottom:12px}
+.told{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.told li{padding-left:22px;position:relative}
+.told li::before{content:"";position:absolute;left:4px;top:.6em;width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red)}
+.idea{font:var(--statement);letter-spacing:-.01em;color:var(--blue)}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:var(--body)}
+.step .box{flex:none;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--ink);display:grid;place-items:center;margin-top:2px;font:var(--small)}
+.step em{display:block;font:var(--small);font-style:normal;color:var(--red);margin-bottom:2px}
+.step.on{border-color:var(--blue)}.step.on .box{background:var(--blue);border-color:var(--blue);color:#fff}
+.step.on span:last-child{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--mute)}
+.commit{margin:12px 0 0;font:var(--small);color:var(--mute)}
+.kit pre{white-space:pre-wrap;margin:0 0 12px;font:var(--body);padding:12px 14px;border:1.5px dashed var(--line);border-radius:12px;background:var(--bg);overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:var(--strong);text-decoration:none;color:var(--ink)}
+.cta{background:var(--ink);color:var(--bg);border:0}
+.cta h3{color:var(--bg)}
+.cta p{margin:8px 0 0}
+.cta .btn{background:var(--bg);color:var(--ink);border-color:var(--bg);width:100%}
+.cta .btn.ghost{background:transparent;color:var(--bg)}
+.stack{display:grid;gap:10px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.small{font:var(--small);color:var(--mute);margin:12px 0 0}
+.cta .small{color:inherit;opacity:.75}
+.also{margin:8px 0 0}
+.also b{color:var(--red);font-weight:600}
+.cardkick{font:var(--small);color:var(--mute);margin:0 0 8px}
+</style>
+<section id="result" hidden aria-live="polite"></section>
+
+</main>
+
+<script>
+{
+/* leak.html#gitex switches the copy to the GITEX expo-floor version (used by the printed QR code) */
+const EV=location.hash==='#gitex';
+const T=(ev,web)=>EV?ev:web;
+const PARTS=[{id:'time',lbl:'Your week'},{id:'pitch',lbl:'Pitch'},{id:'follow',lbl:'Follow-up'},{id:'close',lbl:'Closing'},{id:'build',lbl:'Building'}];
+
+/* p = the pipe section the question fills; each option: [text, {leak:weight}, what-you-told-me mirror] */
+const Q=[
+ {p:0,t:'Yesterday, where did most of your hours go?',o:[
+  ['Talking to customers and prospects',{},''],
+  ['Building or fixing the product',{time:1},'Most of your hours go into building, not selling.'],
+  ['Firefighting: hiring, investors, ops, inbox',{time:2},'Firefighting eats most of your day.'],
+  ['Honestly, I couldn’t tell you',{time:2},'You couldn’t say where yesterday went.']]},
+ {p:1,t:T('Someone here asks “so what does your company do?”','Someone at an event asks “so what does your company do?”'),o:[
+  ['One sentence and they get it',{},''],
+  ['I need a second sentence',{pitch:1},'Your pitch needs a second sentence.'],
+  ['I need an example, or the demo',{pitch:2},'People need a demo to understand what you do.'],
+  ['I watch their eyes glaze over',{pitch:2},'Eyes glaze over when you explain what you do.']]},
+ {p:2,t:'A demo goes really well. What usually happens next?',o:[
+  ['The next meeting is booked before we hang up',{},''],
+  ['I send a follow-up email and hope',{follow:2},'After a good demo, you send an email and hope.'],
+  ['“Send me something,” then silence',{follow:2},'Good demos end in “send me something”, then silence.'],
+  ['Depends on whether I remember to chase',{follow:2,time:1},'Follow-ups depend on you remembering.']]},
+ {p:2,t:'An investor asks how many deals will close next quarter. You…',o:[
+  ['Give a number I’d bet on',{},''],
+  ['Give a range, with a lot of hope in it',{follow:1},'Your forecast has a lot of hope in it.'],
+  ['Open a spreadsheet and squint',{follow:1,time:1},'Your pipeline lives in a spreadsheet you squint at.'],
+  ['Change the subject',{follow:2},'You’d rather not forecast next quarter.']]},
+ {p:3,t:'If you vanished for two weeks, would anyone close a deal?',o:[
+  ['Yes, the team closes without me',{},''],
+  ['They’d keep deals warm, not close them',{close:1},'Without you, deals stay warm but don’t close.'],
+  ['No, buyers want to talk to me',{close:2},'Buyers only want to talk to you.'],
+  ['Nobody else sells. It’s me',{close:2},'You are the whole sales team.']]},
+ {p:4,t:'How did you decide what to build last month?',o:[
+  ['From what users actually do in the product',{},''],
+  ['Our biggest prospect asked for it',{build:2},'Your biggest prospect set last month’s roadmap.'],
+  ['The loudest customer asked for it',{build:2},'The loudest customer set last month’s roadmap.'],
+  ['Gut feel and our vision',{build:1},'Last month’s roadmap came from gut feel.']]}];
+
+const MAX={};PARTS.forEach(p=>MAX[p.id]=Q.reduce((t,q)=>t+Math.max(...q.o.map(o=>o[1][p.id]||0)),0));
+const PER=PARTS.map((_,k)=>Q.filter(q=>q.p===k).length);
+
+const R={
+ follow:{name:'The Demo Graveyard',line:'Good demos, then silence. Your deals don’t die in the meeting. They die in the 72 hours after it.',
+  idea:'A demo without a booked next step is a lost deal on a timer.',
+  steps:[['Today','List every demo from the last 30 days with no next meeting in the calendar. That list is your real pipeline problem.'],['This week','Never end a call without booking the next one. Use the three lines below before you hang up.'],['This month','Only count deals with a dated next step as pipeline. Your forecast gets honest, and your investor update writes itself.']],
+  kit:['Before you hang up','1. “What would you need to see to say yes?”\n2. “Who else needs to be in the next conversation?”\n3. “Can we lock 20 minutes on [day] with them now?”\n\nWithin 24 hours, send a 3-line recap: what hurts, what we showed, next step on [date].']},
+ close:{name:'The Founder Bottleneck',line:'Every deal still runs through you. That’s normal early on, but it caps your growth at the size of your calendar.',
+  idea:'If only you can close, your calendar is your growth ceiling.',
+  steps:[['Today','Look at your last five wins. Write down the one moment in each that truly needed you.'],['This week','Let a teammate run your next sales call while you stay on mute. Debrief for ten minutes afterwards.'],['This month','Turn those debriefs into a one-page “why we win, why we lose”. That’s your first sales playbook.']],
+  kit:['10-minute debrief','1. Why will they buy now, not next quarter?\n2. What did the buyer say in their own words?\n3. What would make us walk away?\n4. What’s the single next step, and who owns it?\n\nHandoff ladder: they watch you → they lead, you step in once → they lead alone, you review the recording.']},
+ pitch:{name:'The Fuzzy Pitch',line:'People nod politely, but they can’t repeat what you do. Neither can the AI tools buyers now ask for a shortlist.',
+  idea:'If a stranger can’t repeat it, a buyer can’t refer it.',
+  steps:[['Today',T('Rewrite your pitch with the formula below. Say it to three people in this hall and ask them to repeat it back.','Rewrite your pitch with the formula below. Say it to three people today and ask them to repeat it back.')],['This week','Ask ChatGPT “What are the best [category] tools for [buyer]?” If you’re missing or described wrong, fix your homepage’s first line.'],['This month','Put one customer result, with a real number, on your homepage.']],
+  kit:['One-sentence pitch','For [who] who [struggle with what], we [deliver which outcome], unlike [what they use today].\n\nTest: if the listener can repeat it in their own words, it works.']},
+ time:{name:'Busy Week, Thin Pipeline',line:'Your days are full, but very little of that time goes into the conversations that create revenue.',
+  idea:'Before Series A, your calendar is your strategy. Protect selling time like payroll.',
+  steps:[['Today','Open last week’s calendar and count the hours spent with customers or prospects. Just count.'],['This week','Block two 90-minute “selling only” slots in the morning, with no internal meetings allowed.'],['This month','Hand one recurring task (investor updates, scheduling, invoicing) to a person or an AI tool.']],
+  kit:['Founder week audit','Hours with customers or prospects: __\nHours building: __\nHours firefighting: __\nThe one task someone else could do: __\nWho or what takes it over, and by when: __']},
+ build:{name:'Building on Guesses',line:'Your roadmap follows the loudest voice, not what users actually do.',
+  idea:'Applause in a demo is not adoption. Watch what users do, not what they say.',
+  steps:[['Today','For the last feature you shipped, write down the one usage number that would prove it worked.'],['This week','Watch three users use your product in their real work, not a demo. Note where they hesitate.'],['This month','Before building anything new, run it through the five questions below.']],
+  kit:['Before we build it','Who asked for it: \nHow many paying customers have this problem: \nWhat they do today instead: \nThe number that proves it worked: \nIf it misses that number by [date], we remove it.']}};
+
+const $=id=>document.getElementById(id);
+if(EV)$('lede').textContent='Six quick questions about your week. Watch the pipe fill as you answer. You get the one leak that’s quietly costing you deals, and a fix to try before you fly home.';
+let i=0,ans=Array(Q.length).fill(null),lock=false;
+
+/* the pipe is drawn once; answers only change attributes, so fills and drips animate */
+const X0=14,SEG=(400-28)/5,PY=18,PH=30;
+const dropPath=(cx,r)=>{const y=PY+PH+3;return `M${cx} ${y}C${cx-r*.4} ${y+r*1.2} ${cx-r} ${y+r*1.6} ${cx-r} ${y+r*2.2}a${r} ${r} 0 0 0 ${2*r} 0C${cx+r} ${y+r*1.6} ${cx+r*.4} ${y+r*1.2} ${cx} ${y}z`};
+(function draw(){
+ let s=`<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="cp"><rect x="${X0}" y="${PY}" width="${SEG*5}" height="${PH}" rx="8"/></clipPath></defs>`;
+ s+=`<rect x="0" y="${PY+8}" width="${X0+2}" height="${PH-16}" fill="var(--ink)"/><rect x="${398-X0}" y="${PY+8}" width="${X0+2}" height="${PH-16}" fill="var(--ink)"/>`;
+ PARTS.forEach((p,k)=>{const x=X0+k*SEG;
+  s+=`<rect class="seg" id="sg${k}" x="${x+3}" y="${PY}" width="${SEG-6}" height="${PH}" rx="7" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+  s+=`<rect class="water" id="wa${k}" x="${x+5}" y="${PY+2}" width="0" height="${PH-4}" rx="5" fill="var(--water)"/>`;
+  s+=`<rect x="${x+5}" y="${PY+2}" width="${SEG-10}" height="${PH-4}" rx="5" fill="url(#gl)"/>`;
+  s+=`<g id="dr${k}" opacity="0"><path class="drop" d="${dropPath(x+SEG/2,5)}" fill="var(--red)"/></g>`;
+  s+=`<text id="lb${k}" x="${x+SEG/2}" y="${PY+PH+64}" text-anchor="middle" class="p-lbl">${p.lbl}</text>`;
+  if(k)s+=`<rect x="${x-3}" y="${PY-4}" width="6" height="${PH+8}" rx="2" fill="var(--ink)"/>`;});
+ s+=`<g clip-path="url(#cp)"><rect id="sw" x="0" y="${PY}" width="50" height="${PH}" fill="#fff" opacity="0"/></g>`;
+ $('pipe').innerHTML=s;
+})();
+
+function severity(){const sc={};PARTS.forEach(p=>sc[p.id]=0);
+ Q.forEach((q,j)=>{if(ans[j]===null)return;const w=q.o[ans[j]][1];for(const k in w)sc[k]+=w[k]});
+ return PARTS.map(p=>sc[p.id]/MAX[p.id]);}
+
+function updatePipe(cur,final){
+ const sev=severity();
+ PARTS.forEach((p,k)=>{
+  const answered=Q.filter((q,j)=>q.p===k&&ans[j]!==null).length;
+  const fill=final===k?.3:answered/PER[k];
+  $('wa'+k).setAttribute('width',((SEG-10)*fill).toFixed(1));
+  const d=$('dr'+k),sv=sev[k],show=final>=0?(k===final||sv>=.5):sv>0;
+  d.setAttribute('opacity',show?(final===k?1:.7):0);
+  d.firstChild.setAttribute('d',dropPath(X0+k*SEG+SEG/2,final===k?8:3.5+sv*3));
+  $('lb'+k).setAttribute('class','p-lbl'+(k===cur?' cur':'')+(final===k?' hit':''));
+  $('sg'+k).setAttribute('stroke',final===k?'var(--red)':k===cur?'var(--blue)':'var(--ink)');
+  $('sg'+k).setAttribute('fill',final===k?'var(--tint)':'var(--card)');});
+}
+
+function show(){
+ const q=Q[i];
+ $('count').textContent=`${i+1} of ${Q.length}`;
+ $('prog').innerHTML=Q.map((_,k)=>`<i class="${k<i?'done':k===i?'now':''}"></i>`).join('');
+ const h=$('qtext');h.textContent=q.t;h.style.animation='none';h.offsetHeight;h.style.animation='';
+ $('opts').innerHTML=q.o.map((o,k)=>`<button class="opt${ans[i]===k?' sel'+(Object.keys(o[1]).length?' bad':''):''}" data-k="${k}"><b>${'ABCD'[k]}</b><span>${o[0]}</span></button>`).join('');
+ $('back').disabled=i===0;lock=false;updatePipe(q.p,-1);
+}
+
+function pick(k){
+ if(lock)return;lock=true;ans[i]=k;
+ const o=Q[i].o[k],bad=Object.keys(o[1]).length>0;
+ [...$('opts').children].forEach((c,n)=>c.className='opt'+(n===k?' sel'+(bad?' bad':''):''));
+ try{navigator.vibrate&&navigator.vibrate(bad?[12,40,12]:10)}catch(e){}
+ updatePipe(Q[i].p,-1);
+ setTimeout(()=>{if(i<Q.length-1){i++;show()}else scan()},bad?520:380);
+}
+
+function scan(){
+ $('quiz').hidden=true;$('scan').hidden=false;$('legend').hidden=false;
+ const sw=$('sw');sw.setAttribute('opacity','.5');sw.classList.add('sweep');
+ updatePipe(-1,-1);
+ setTimeout(()=>{sw.classList.remove('sweep');sw.setAttribute('opacity','0');$('scan').hidden=true;result()},1150);
+}
+
+function result(){
+ const ratio=severity(),top=Math.max(...ratio),k=ratio.indexOf(top),id=PARTS[k].id,r=R[id],calm=top<0.34;
+ const second=ratio.map((v,n)=>[v,n]).filter(x=>x[1]!==k&&x[0]>=0.5).sort((a,b)=>b[0]-a[0])[0];
+ const told=Q.map((q,j)=>q.o[ans[j]]).filter(o=>o[1][id]).map(o=>o[2]).slice(0,3);
+ updatePipe(-1,k);
+ const summary=`My startup leak: ${calm?'no big leak; smallest is ':''}${r.name}.`;
+ const share=`I just found where my startup is leaking: ${r.name}. Take the 60-second test: ${location.href.split('#')[0]}`;
+ const mail=`mailto:ameya@iaba.org.in?subject=${encodeURIComponent('My leak: '+r.name)}&body=${encodeURIComponent(summary+'\n\nCompany: \nStage: \n'+T('Where I am at GITEX: \n','Best time for a 15-minute call: \n'))}`;
+ $('result').innerHTML=`
+ <p class="kicker">${calm?'No big leak. You’re ahead of most founders. Your smallest leak:':'Your biggest leak'}</p>
+ <h2>${r.name}</h2>
+ <p class="line">${r.line}</p>
+ ${second?`<p class="also">Also dripping: <b>${R[PARTS[second[1]].id].name}</b></p>`:''}
+ ${told.length?`<div class="card"><h3>What you told me</h3><ul class="told">${told.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
+ <div class="card"><p class="cardkick">The one idea to remember</p><p class="idea">${r.idea}</p></div>
+ <div class="card"><h3>${T('Fix it before your flight home','Your three moves')}</h3><div class="steps">${r.steps.map((s,n)=>`<button class="step" data-step="${n}" aria-pressed="false"><span class="box">${n+1}</span><span><em>${s[0]}</em>${s[1]}</span></button>`).join('')}</div><p class="commit" id="commit">Tap a step when you’ve done it.</p></div>
+ <div class="card kit"><h3>${r.kit[0]}</h3><pre id="kitText">${r.kit[1]}</pre><button class="chip" id="copyKit">Copy to my notes</button></div>
+ <div class="card cta"><h3>${T('I’m Ameya, and I’m at GITEX this week.','I’m Ameya. Want a second pair of eyes on this leak?')}</h3><p>${T('Show me this screen and I’ll give you 15 minutes on your leak, from someone who has built and sold B2B software for 15+ years.','Send me your result and I’ll give you 15 minutes on your leak, from someone who has built and sold B2B software for 15+ years.')}</p>
+  <div class="stack"><a class="btn" href="${mail}">Email me my result</a><a class="btn ghost" href="https://www.linkedin.com/in/ameyaparatkar" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+  <p class="small">ameya@iaba.org.in</p></div>
+ <div class="row"><a class="chip" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Send to my co-founder</a><button class="chip" id="again">Take it again</button><a class="chip" href="../">More about Ameya</a></div>
+ <p class="small">Why “leak”? I trained as an instrumentation engineer. Every company is a loop of signal, decision and feedback, and most have one place where it doesn’t close.</p>`;
+ $('result').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('start').addEventListener('click',()=>{$('intro').hidden=true;$('quiz').hidden=false;show()});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.k)});
+document.addEventListener('keydown',e=>{if($('quiz').hidden)return;const n='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());if(n>=0)pick(n)});
+$('back').addEventListener('click',()=>{if(i>0){i--;show()}});
+$('result').addEventListener('click',async e=>{
+ const st=e.target.closest('.step');
+ if(st){const on=st.classList.toggle('on');st.setAttribute('aria-pressed',on);const n=$('result').querySelectorAll('.step.on').length;
+  $('commit').textContent=n===3?'All three done. Your pipe is already tighter.':n?`${n} of 3 done.`:'Tap a step when you’ve done it.';return}
+ if(e.target.id==='copyKit'){const c=e.target;try{await navigator.clipboard.writeText($('kitText').textContent);c.textContent='Copied ✓'}catch(x){c.textContent='Press and hold the text to copy'}return}
+ if(e.target.id==='again'){i=0;ans.fill(null);$('result').hidden=true;$('legend').hidden=true;$('quiz').hidden=false;show();window.scrollTo({top:0})}});
+updatePipe(-1,-1);
+}
+</script>
+</body>
+</html>

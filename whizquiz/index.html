@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27none%27 stroke=%27%23b9483c%27 stroke-width=%274%27/%3E%3Ccircle cx=%2716%27 cy=%275%27 r=%274%27 fill=%27%231c2a23%27/%3E%3C/svg%3E">
+<link rel="canonical" href="https://ameyap-source.github.io/whizquiz/">
+<meta property="og:url" content="https://ameyap-source.github.io/whizquiz/">
+<meta property="og:image" content="https://ameyap-source.github.io/og-whizquiz.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Seven questions to find where decisions, status and lessons leak out of your programmes. A WhizQuiz by Ameya Paratkar.">
+<meta property="og:title" content="The Open Loop Test: how closed are your project loops?">
+<meta property="og:description" content="Seven questions to find where decisions, status and lessons leak out of your programmes. A WhizQuiz by Ameya Paratkar.">
+<meta property="og:type" content="website">
+
+<title>The Open Loop Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  Ameya's site: confident, exact, calm; the questions are the only thing allowed to be harsh
+   IDEA   the site's strip-chart recorder: every answer moves the pen off or onto the setpoint
+   PICTURE a live trace on chart paper during the test; the full 7-point trace on the result
+   COLOUR sage chart paper, quiet ink, terracotta pen for deviation, green setpoint for closed loops
+   TYPE   Barlow only, the site's six styles: display, heading, statement, body, strong, small */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f1,#111815);--panel:light-dark(#fafbf8,#161f1a);--ink:light-dark(#1c2a23,#e1eae3);--mute:light-dark(#5b6b62,#9aab9f);--line:light-dark(#dbe3da,#253129);--grid:light-dark(#e2eadf,#18231d);--gridM:light-dark(#c5d5c4,#24362b);--pen:light-dark(#b9483c,#ec8a7c);--sp:light-dark(#3d7f5c,#77c99b);--amb:light-dark(#b07a1e,#e2b25a);--tint:light-dark(#f8ebe8,#2a1b18);
+--f:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;--display:600 clamp(40px,6vw,72px)/1.05 var(--f);--heading:600 clamp(28px,4vw,44px)/1.1 var(--f);--statement:600 clamp(20px,2vw,25px)/1.25 var(--f);--body:400 17px/1.6 var(--f);--strong:600 17px/1.6 var(--f);--small:500 15px/1.45 var(--f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}h1{font:var(--display);letter-spacing:-.02em}h2{font:var(--heading);letter-spacing:-.02em}h3{font:var(--statement);letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:66ch}.small{font:var(--small);color:var(--mute)}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(5vw,16px) 72px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:999px;font:var(--strong);text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}.btn.solid:hover{background:var(--pen);border-color:var(--pen);color:#fff}.btn:hover{border-color:var(--pen)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.screen{display:none}.screen.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{border-bottom:1px solid var(--line);margin-bottom:clamp(24px,4vw,48px)}
+nav div{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;padding:14px max(5vw,16px)}
+nav b{font:var(--strong)}nav .nr{display:flex;align-items:center;gap:14px}nav .nt{font:var(--small);color:var(--mute)}
+.home{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:var(--small);font-weight:600;cursor:pointer}.home:hover{border-color:var(--pen);color:var(--pen)}
+@media(max-width:640px){nav .nt{display:none}}
+</style>
+<nav><div><b>Ameya Paratkar</b><span class="nr"><span class="nt">WhizQuiz · Leader's Project Maturity Index</span><button class="home" id="home" aria-label="Back to the start">⌂ Home</button></span></div></nav>
+<div class="wrap">
+
+<!-- INTRO -->
+<style>
+.rec{margin:26px 0 28px}
+.paper{position:relative;height:clamp(200px,28vh,240px)}
+.paper svg{position:absolute;inset:0;width:100%;height:100%}
+.ln{display:inline-block;width:26px;height:0;border-top:3px solid var(--pen);margin-right:8px;vertical-align:4px}.ln.d{border-top:2px dashed var(--sp)}
+.keys i.ln{width:26px;height:0;border-radius:0;background:none}
+.lede{font:var(--statement);letter-spacing:-.01em;margin:16px 0 0;max-width:30ch}
+.pts{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:0}
+.pts li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.pts li:last-child{border-bottom:1px solid var(--line)}
+.pts i{font-style:normal;font:var(--strong);color:var(--pen)}
+.pts b{font-weight:600}
+.close{margin:0 0 26px;color:var(--mute)}
+.start{width:100%;min-height:58px;font-size:19px}.start:disabled{opacity:.4;cursor:not-allowed;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.who{padding:clamp(18px,3vw,26px);margin:0 0 26px;border-left:4px solid var(--pen)}
+.who label{display:block;font:var(--statement);margin-bottom:12px}
+.who input{width:100%;min-height:54px;padding:0 16px;font:var(--body);font-size:18px;border:1.5px solid var(--gridM);border-radius:12px;background:var(--bg);color:var(--ink)}
+.who input:focus{outline:none;border-color:var(--pen);box-shadow:0 0 0 3px color-mix(in srgb,var(--pen) 22%,transparent)}
+.who p{margin:12px 0 10px}.who p b{color:var(--pen)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mute);font:var(--small);cursor:pointer}
+.chip[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip:hover{border-color:var(--ink)}
+</style>
+<section id="intro" class="screen on">
+  <h1>The Open Loop Test</h1>
+  <p class="lede">A 90-second maturity check for leaders who run programmes, not just projects.</p>
+  <figure class="rec">
+    <div class="paper"><svg id="introChart" role="img" aria-label="Live chart: an open-loop programme drifting away from its setpoint over 12 weeks"></svg></div>
+    <figcaption class="keys"><span><i class="ln d"></i>Setpoint: the plan, held by feedback</span><span><i class="ln"></i>Open loop: a programme running without feedback</span></figcaption>
+  </figure>
+  <div class="who panel">
+    <label for="desig">First, your designation</label>
+    <input id="desig" autocomplete="organization-title" maxlength="60" placeholder="e.g. Head of Delivery, PMO Lead, Project Finance Manager">
+    <p class="small" id="trackNote">Your questions are tuned to your role. Type to see which track you get.</p>
+    <div class="chips" id="chips" role="radiogroup" aria-label="Question track"></div>
+  </div>
+  <ul class="pts">
+    <li><i>7</i><span><b>Seven questions, thirteen seconds each.</b> Your gut answers. Spreadsheets are where we hide.</span></li>
+    <li><i>0</i><span><b>No going back.</b> Freeze, and it scores as the worst answer.</span></li>
+    <li><i>PMI</i><span><b>Built on PMI practice:</b> earned value, critical path, change control, risk, resources and benefits.</span></li>
+    <li><i>→</i><span><b>You get</b> your maturity index, your lazy spots, what they're costing you, and your next best action.</span></li>
+  </ul>
+  <p class="close">An open loop has no feedback. It only learns it's wrong when it fails. Let's find yours.</p>
+  <button class="btn solid start" id="start">Open Your Loop</button>
+  <p class="small" style="text-align:center;margin-top:12px">Tap, or press 1, 2, 3. Your answers never leave this page.</p>
+</section>
+
+<!-- QUIZ -->
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.qhead b{font:var(--statement)}.qhead span{font:var(--small);color:var(--pen)}
+.live{position:relative;height:84px;border-top:1px solid var(--gridM);border-bottom:1px solid var(--gridM);margin-bottom:18px;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100% 21px,21px 100%}
+.live svg{position:absolute;inset:0;width:100%;height:100%}
+.card{padding:clamp(20px,4vw,34px);position:relative}
+.q{font:var(--heading);letter-spacing:-.02em;margin-bottom:20px;min-height:2.2em}
+.fuse{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.fuse i{display:block;height:100%;background:var(--pen);transform-origin:left}
+.secs{display:flex;justify-content:space-between;font:var(--small);color:var(--mute);margin:6px 0 18px}
+.secs b{color:var(--ink);font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%;min-height:60px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font:var(--body);color:var(--ink);cursor:pointer;transition:border-color .12s}
+.opt:hover{border-color:var(--ink)}
+.opt kbd{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gridM);font:var(--strong);font-size:15px}
+.verdict{position:absolute;inset:0;border-radius:14px;background:var(--panel);display:grid;place-items:center;text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .15s}
+.verdict.show{opacity:1}.verdict p{margin:8px auto 0;color:var(--mute)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+</style>
+<section id="quiz" class="screen">
+  <div class="qhead"><b id="count">1 / 7</b><span id="area"></span></div>
+  <div class="live" aria-hidden="true"><svg id="live"></svg></div>
+  <div class="panel card" id="card">
+    <h2 class="q" id="q"></h2>
+    <div class="fuse"><i id="fuse"></i></div>
+    <div class="secs"><span>Gut answer only</span><span><b id="secs">13.0</b>s</span></div>
+    <div class="opts" id="opts"></div>
+    <div class="verdict" id="verdict"><div><h2 id="vh"></h2><p id="vp"></p></div></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<style>
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,4vw,36px)}
+.dial{position:relative;aspect-ratio:2/1.2}.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial .n{position:absolute;inset:auto 0 0 0;text-align:center;font:var(--display)}.dial small{display:block;font:var(--small);color:var(--mute)}
+.lvl{font:var(--small);color:var(--pen)}.rhead h2{margin:6px 0 10px}.rhead p{margin:0;color:var(--mute)}
+.sec{margin-top:clamp(36px,5vw,56px)}
+.sec>h2{margin-bottom:8px}.sec>.lead{color:var(--mute);margin-bottom:20px}
+.chart{position:relative;height:clamp(270px,36vh,340px)}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:12px;font:var(--small);color:var(--mute)}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.list{display:grid}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.it:last-child{border-bottom:1px solid var(--line)}
+.it h3{font:var(--strong)}.it p{grid-column:1/-1;margin:0;color:var(--mute)}
+.tag{font:var(--small);font-weight:600;padding:2px 12px;border-radius:999px;white-space:nowrap;align-self:start}
+.tag.b{background:var(--pen);color:#fff}.tag.l{background:var(--tint);color:var(--pen)}.tag.c{border:1px solid var(--sp);color:var(--sp)}
+.lazy{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,32px)}
+.lazy .big{font:var(--display);color:var(--pen);line-height:1}
+.lazy ul{margin:18px 0 0;padding-left:1.1em}.lazy li{margin:10px 0}.lazy li::marker{color:var(--pen)}
+.hz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.hz div{padding:16px 18px 18px 0}.hz div+div{padding-left:18px;border-left:1px solid var(--line)}
+.hz b{display:block;font:var(--small);color:var(--pen);margin-bottom:6px}.hz p{margin:0;font:var(--strong)}
+.calc{margin-top:22px;padding:20px}
+.calc label{font:var(--strong);display:block;margin-bottom:10px}
+.calc .r{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.calc input{font:var(--body);font-size:17px;min-height:48px;width:min(240px,100%);padding:0 14px;border:1.5px solid var(--gridM);border-radius:12px;background:var(--bg);color:var(--ink)}
+.calc .out{font:var(--statement);color:var(--pen)}
+.nba{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(22px,4vw,36px)}
+.nba h2{color:var(--bg)}.nba .lead{color:color-mix(in srgb,var(--bg) 72%,transparent);margin:8px 0 20px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:12px;padding:16px}
+.step b{display:block;font:var(--small);color:var(--pen);margin-bottom:6px}.step p{margin:0;font:var(--strong);color:var(--bg)}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:var(--strong);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--pen)}details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--mute)}
+.cta{border:1.5px solid var(--pen);border-radius:14px;padding:clamp(22px,4vw,40px);text-align:center}
+.cta h2{max-width:20ch;margin:0 auto 10px}
+.cta ol{list-style:none;padding:0;margin:22px auto 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}
+.cta li{font:var(--small);color:var(--mute)}.cta li b{display:block;font:var(--statement);color:var(--ink)}
+.cta .btn{min-height:60px;padding:0 32px;font-size:19px;background:var(--pen);border-color:var(--pen);color:#fff}
+.cta .btn:hover{background:var(--ink);border-color:var(--ink)}
+.after{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.foot{text-align:center;margin-top:28px}
+.foot a{color:var(--mute)}
+@media(max-width:640px){.rhead,.steps,.hz,.cta ol{grid-template-columns:minmax(0,1fr)}.hz div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section id="result" class="screen">
+  <div class="panel rhead">
+    <div class="dial"><svg id="dial" viewBox="0 0 200 120" aria-hidden="true"></svg><div class="n"><span id="idx">0</span><small>Maturity index / 100</small></div></div>
+    <div><p class="small" id="whoLine" style="margin:0 0 10px"></p><div class="lvl" id="lvl"></div><h2 id="lvlName"></h2><p id="lvlLine"></p></div>
+  </div>
+
+  <div class="sec">
+    <h2 id="traceTitle"></h2>
+    <p class="lead">Your seven answers on the recorder. Across: the seven critical areas. Down: how far each one sits from the setpoint, a closed loop. Every drop is a loop running without feedback.</p>
+    <div class="chart"><svg id="trace" role="img" aria-label="Trace of your seven answers against the setpoint"></svg></div>
+    <div class="keys"><span><i style="background:var(--sp)"></i>Closed loop</span><span><i style="background:var(--amb)"></i>Lazy: you know, you skip it</span><span><i style="background:var(--pen)"></i>Blind spot: no instrument at all</span></div>
+    <div class="list" id="areas" style="margin-top:22px"></div>
+  </div>
+
+  <div class="sec">
+    <div class="lazy">
+      <h2>Your lazy side</h2>
+      <p style="margin:10px 0 18px">Lazy isn't not knowing. It's knowing the practice and skipping it because nobody checks.</p>
+      <div class="big" id="lazyN"></div>
+      <ul id="lazyList"></ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 id="costTitle">What staying open costs you</h2>
+    <p class="lead" id="costLead"></p>
+    <div class="hz" id="hz"></div>
+    <div class="panel calc">
+      <label for="burn">Put a number on it: your biggest programme's monthly spend</label>
+      <div class="r"><input id="burn" inputmode="numeric" placeholder="e.g. 5000000"><span class="out" id="burnOut">Type a figure to see it</span></div>
+      <p class="small" style="margin:10px 0 0">Assumes a CPI of 0.90 that goes unnoticed for one quarter: for every 100 spent, 90 worth of work earned. Your number, our arithmetic, no industry statistics.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="nba">
+      <h2 id="nbaTitle"></h2>
+      <p class="lead">Your next best action. Each step is yours alone: no approvals, no meetings.</p>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+
+  <div class="sec" id="otherSec">
+    <h2>Your other open loops</h2>
+    <p class="lead">One a day. Each needs you, a pen and 20 minutes.</p>
+    <div id="others"></div>
+  </div>
+
+  <div class="sec">
+    <div class="cta">
+      <h2 id="ctaH">Find out what this is really costing you.</h2>
+      <p style="margin:0 auto;color:var(--mute)">Thirty minutes with Ameya, on your real programme.</p>
+      <ol><li><b>1. Pick a slot</b>30 minutes, online</li><li><b>2. Bring one programme</b>No prep, no slides</li><li><b>3. Leave with a plan</b>Your loops, ranked, in writing</li></ol>
+      <a class="btn" id="book" href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" target="_blank" rel="noopener">Book my 30 minutes</a>
+    </div>
+    <div class="after"><button class="btn" id="copy">Copy my result</button><button class="btn" id="retake">Retake the test</button></div>
+    <p class="small foot">By <a href="../">Ameya Paratkar</a> · <a href="https://www.whizible.com/" rel="noopener" target="_blank" rel="noopener">Whizible.com</a></p>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const A=[
+{a:"Performance measurement",q:"Your programme is reported green. What's its CPI today?",
+ o:[["Green on RAG. I haven't worked out CPI.",1],["Our RAG isn't tied to any metric.",0],["I know it, and it's above 0.95.",2]],
+ lazy:"You know it roughly. Roughly is how overruns stay hidden until the estimate at completion moves.",
+ w:"Without earned value, green is an opinion. Overruns stay invisible until the estimate at completion moves.",
+ c:["A cost variance you could still correct.","The overrun is locked into your EAC.","You explain the overrun instead of preventing it."],
+ n:["Work out CPI and SPI for your biggest project by hand: EV ÷ AC and EV ÷ PV.","Put CPI and SPI next to every RAG colour in your status report.","Make any CPI under 0.95 an automatic amber, whatever the mood in the room."]},
+{a:"Decision governance",q:"How many items in your decision log are past their due date?",
+ o:[["Zero. I review the log every week.",2],["Some. I'd need to check.",1],["We don't keep a decision log.",0]],
+ lazy:"You know things are waiting on someone. You just haven't looked.",
+ w:"Unlogged decisions get re-made, reversed and blamed. Every open one stalls work downstream.",
+ c:["Teams wait, and book the wait as effort.","Downstream work is built on assumptions.","Rework, raised as change."],
+ n:["Start a decision log. List every decision waiting on you and close two today.","Give each remaining decision an owner and a decide-by date.","No decision older than 7 days. Review the log every Friday."]},
+{a:"Schedule control",q:"Which critical-path activities have zero float this week?",
+ o:[["Our baseline hasn't changed since kickoff.",0],["I can name them right now.",2],["I'd have to open the schedule.",1]],
+ lazy:"You trust the plan more than the dates that are quietly moving it.",
+ w:"A stale baseline means you're managing a schedule that no longer exists.",
+ c:["A slipped activity eats float you didn't know you had.","The end date moves, and you're the last to know.","Crashing costs, penalties or a missed launch window."],
+ n:["Write down the critical-path activities with zero float this week.","Record variance against the baseline, or re-baseline formally. Stop pretending.","Check critical-path float every week, before the status meeting."]},
+{a:"Integrated change control",q:"The last change request: was it impact-assessed for scope, schedule and cost before approval?",
+ o:[["It was absorbed. No CR was raised.",0],["Approved after a quick conversation.",1],["Yes, against the baseline, through change control.",2]],
+ lazy:"You approve by conversation and call it agility.",
+ w:"Scope creep never arrives as one big change. It arrives as forty small favours outside the baseline.",
+ c:["Unbilled effort walks out of the door.","The scope baseline no longer matches reality.","The margin is gone, and the client thinks it was free."],
+ n:["List every change absorbed this month without a CR.","Raise a CR for each one, with its scope, schedule and cost impact.","Nothing enters the scope baseline without a logged impact assessment."]},
+{a:"Resource management",q:"Your most critical resource is shared across projects. What's their real allocation?",
+ o:[["Over 100%, but they manage.",1],["Levelled, under 100%, and I can show it.",2],["I can't see allocation across projects.",0]],
+ lazy:"You know someone is overloaded. Fixing it is awkward, so it waits.",
+ w:"Unlevelled resources are a hidden single point of failure across your whole portfolio.",
+ c:["Your best person slows down, quietly.","Burnout, errors or a resignation letter.","Key-person loss in the middle of delivery."],
+ n:["List your three most critical people and their real allocation across projects.","Level one overload yourself: move, defer or drop one task.","Keep a one-page allocation view and check it every week."]},
+{a:"Risk management",q:"Your top risk in the register: does it have an owner, a trigger and a response plan?",
+ o:[["The register was last opened at kickoff.",0],["All three, reviewed this week.",2],["An owner. Nothing more.",1]],
+ lazy:"You know the risk. Owning it would mean acting on it.",
+ w:"A risk without a trigger or a response is a worry with a row number.",
+ c:["A known risk turns into an issue.","The issue log fills up, unowned.","The post-mortem names a risk you'd already listed."],
+ n:["Give your top three risks an owner, a trigger and a response plan.","Move any risk that has already happened into the issue log, with an owner.","Review the risk register every Monday for 15 minutes. Never skip it."]},
+{a:"Benefits realisation",q:"Your last closed project's business case: did anyone measure the benefits it promised?",
+ o:[["Yes, tracked against the business case.",2],["We closed it once we'd delivered.",1],["Business case? It was a mandate.",0]],
+ lazy:"You stop at delivery and skip the part that proves value.",
+ w:"Delivery is an output. Benefits are the outcome. Unmeasured benefits make every next business case weaker.",
+ c:["Nobody can say what the last project returned.","Funding for the next one gets harder to win.","A busy portfolio that proves nothing."],
+ n:["Find the business case for your last closed project. Write down the benefit it promised.","Measure that benefit yourself, even roughly.","Add a benefits check 90 days after go-live to every project you run."]}];
+const L=[[0,"Level 1 of 5","The Firefighter","You don't run programmes. They run you. Every week starts with someone else's emergency."],
+[30,"Level 2 of 5","The Spreadsheet Hero","You hold it together with effort and memory. The week you take leave, it shows."],
+[50,"Level 3 of 5","The Process Keeper","You have the artefacts. The question is whether anyone, including you, reads them."],
+[70,"Level 4 of 5","The Portfolio Pilot","You see trouble early. Now make it visible to everyone, not just to you."],
+[90,"Level 5 of 5","The Outcome Governor","Rare. Either you're genuinely in control, or you answered like a status report. Only you know which."]];
+// Role tracks: same 7 PMI areas, questions rewritten for each role's day. Order of areas matches A.
+const TR={
+delivery:{l:"Delivery & programmes",q:A.map(x=>[x.q,x.o])},
+pmo:{l:"PMO & portfolio",q:[
+ ["Your portfolio dashboard is mostly green. How many of those projects report CPI and SPI?",[["A few of them.",1],["None. RAG is self-declared.",0],["All of them. It's mandatory.",2]]],
+ ["How many escalations to your steering committee are still waiting for a decision?",[["None older than two weeks.",2],["Several. They roll to the next meeting.",1],["We don't track escalations.",0]]],
+ ["How many projects run on their original baseline despite known slippage?",[["I couldn't tell you.",0],["None. Variance is reported.",2],["A few. We re-baseline quietly.",1]]],
+ ["Who approved the last scope change on your biggest project?",[["The PM and the client, on a call.",1],["The change control board, impact assessed.",2],["I'd find out from the invoice.",0]]],
+ ["Can you show cross-project allocation for your 10 most critical people, right now?",[["No. Each PM owns their own.",0],["After a day of spreadsheet work.",1],["Yes, in one view.",2]]],
+ ["Which portfolio risk could hit three or more projects at once?",[["I can name it and its owner.",2],["We only track risk per project.",0],["I know it. Nobody owns it.",1]]],
+ ["Your last portfolio review: did it stop or pause any project?",[["We discussed it and kept everything.",1],["Yes, on benefits evidence.",2],["Projects are never stopped here.",0]]]]},
+engineering:{l:"Engineering",q:[
+ ["Your release is 'on track'. How much of the planned work is actually done?",[["I know it to within 5%.",2],["Roughly, from stand-ups.",1],["We don't measure done against plan.",0]]],
+ ["How many design or architecture decisions are blocking your team right now?",[["One or two, waiting on someone.",1],["We find out when work stalls.",0],["None. Decisions are logged with owners.",2]]],
+ ["Which dependency on another team could move your release date this month?",[["We find dependencies when they break.",0],["I know it and its due date.",2],["I know it, not the date.",1]]],
+ ["The last 'quick' feature request mid-sprint. What happened?",[["Squeezed in. The team stayed late.",1],["Shipped. Nobody recorded it.",0],["Estimated, logged and traded against scope.",2]]],
+ ["Your strongest engineer: how many projects are they on?",[["One, maybe two, by plan.",2],["Whatever's on fire that week.",0],["Three or more. They cope.",1]]],
+ ["Your top technical risk: debt, security or scale. Who owns it, and by when?",[["Everyone knows. No owner.",1],["Named owner, date and mitigation.",2],["We'll deal with it after launch.",0]]],
+ ["The last feature you shipped: do customers actually use it?",[["We moved on to the next one.",0],["We assume so.",1],["Yes. Adoption is tracked against the goal.",2]]]]},
+finance:{l:"Project finance",q:[
+ ["Your biggest fixed-bid project: is it profitable today, and by how much?",[["Probably. We'll know at closure.",1],["Yes. I know the margin to date.",2],["Margin is only reviewed annually.",0]]],
+ ["How many billing approvals are waiting on someone right now?",[["We find out when cash is late.",0],["I know the count and who holds them.",2],["Some. I'd chase on email.",1]]],
+ ["A milestone slips by a month. When does finance find out?",[["The week it slips.",2],["At month-end close.",1],["When the client doesn't pay.",0]]],
+ ["Last quarter, how much work was done but never billed as a change?",[["Some. Call it goodwill.",1],["No way to know.",0],["Close to zero. CRs get billed.",2]]],
+ ["What share of last month's logged hours was billable?",[["Timesheets aren't tied to billing.",0],["I know the utilisation figure.",2],["A rough idea.",1]]],
+ ["Your biggest revenue-leakage risk: unbilled hours, rate mismatches, unsigned CRs. Who watches it?",[["A named owner, reviewed monthly.",2],["Nobody specifically.",0],["Finance, when there's time.",1]]],
+ ["Your last big transformation spend: did anyone check the ROI its business case promised?",[["Informally.",1],["The money's spent. That's closed.",0],["Yes, against the business case.",2]]]]},
+resource:{l:"Resourcing & hiring",q:[
+ ["What did your bench cost you last month, in hours or money?",[["Roughly.",1],["We don't measure the bench.",0],["I know it exactly.",2]]],
+ ["How many resource requests are waiting for an allocation decision?",[["I know each one and its due date.",2],["PMs grab people directly.",0],["A queue. I'd check email.",1]]],
+ ["A project starts in three weeks. Is its team confirmed by name?",[["We'll hire or pull from somewhere.",0],["Most of it. The rest is TBD.",1],["Yes, every role.",2]]],
+ ["A PM asks for one more person mid-project. What happens?",[["I find someone, informally.",1],["Logged, impact checked, then approved.",2],["They take someone off another project.",0]]],
+ ["Who in your organisation is over 100% allocated this week?",[["No idea.",0],["I'd have to compile it.",1],["I can name them now.",2]]],
+ ["Your hardest-to-replace skill: who's the backup if that person leaves?",[["Named and trained.",2],["Someone could learn it.",1],["There isn't one.",0]]],
+ ["Your last senior hire: can you show what changed because of them?",[["We hired for headcount.",0],["Yes, against the role's goals.",2],["It feels better.",1]]]]},
+operations:{l:"Operations & timesheets",q:[
+ ["What share of timesheets came in on time last week?",[["Most, I think.",1],["I know the exact figure.",2],["We chase them at month end.",0]]],
+ ["How many timesheet or leave approvals are waiting on managers right now?",[["We find out at payroll.",0],["Some. Reminders go out.",1],["I know the count and who holds them.",2]]],
+ ["Do teams log time against plan tasks, or against one project code?",[["Against plan tasks.",2],["One code for everything, or not at all.",0],["Against projects only.",1]]],
+ ["Work done outside agreed scope: how does it show up in timesheets?",[["Mixed into the project.",1],["It doesn't.",0],["Its own code, linked to a CR.",2]]],
+ ["Can you see who's idle and who's overloaded today, across teams?",[["Per team, not across.",1],["Yes, in one view.",2],["No.",0]]],
+ ["Your biggest operational risk this quarter: does it have an owner and a trigger?",[["Neither.",0],["Both.",2],["An owner.",1]]],
+ ["The last process or tool you rolled out: did anyone measure the time it saved?",[["People say it's better.",1],["We rolled it out and moved on.",0],["Yes, before and after.",2]]]]}};
+const KEY=[["pmo",/pmo|portfolio|governance/],["finance",/financ|cfo|controller|billing|account|commercial|revenue|treasur/],["resource",/resourc|rmg|staffing|talent|hiring|recruit|\bhr\b|human|people|workforce|bench/],["operations",/operat|\bcoo\b|\bops\b|timesheet|admin|process/],["engineering",/engineer|cto|tech|architect|develop|\bqa\b|sre|platform|software/]];
+const detect=s=>{s=s.toLowerCase();for(const[k,r]of KEY)if(r.test(s))return k;return 'delivery'};
+let track='delivery',manual=false,desig='';
+const chips=()=>{$('chips').innerHTML=Object.entries(TR).map(([k,t])=>`<button class="chip" role="radio" aria-checked="${k==track}" data-t="${k}">${t.l}</button>`).join('');
+ $('trackNote').innerHTML=desig?`Questions tuned for: <b>${TR[track].l}</b>. Not right? Pick another.`:'Your questions are tuned to your role. Type to see which track you get.';
+ $('start').disabled=desig.length<2};
+const T=13000,$=id=>document.getElementById(id);
+let i=0,res=[],t0=0,raf=0,lock=false,run=0;
+const yOf=s=>s==2?.2:s==1?.55:.88, colOf=s=>s==2?'var(--sp)':s==1?'var(--amb)':'var(--pen)';
+
+function traceSvg(svg,pts,labels){const FW=svg.clientWidth,FH=svg.clientHeight;if(!FW)return;const L0=labels?(FW<560?62:92):0,B0=labels?40:0,W=FW-L0,H=FH-B0;
+ const n=7,x=k=>L0+W*(k+.5)/n,sp=H*.2;let s='';
+ if(labels){[[.2,'Closed loop','var(--sp)'],[.55,'Lazy','var(--amb)'],[.88,'Blind spot','var(--pen)']].forEach(t=>{s+=`<line x1="${L0}" y1="${H*t[0]}" x2="${FW}" y2="${H*t[0]}" stroke="var(--gridM)"/><text x="${L0-10}" y="${H*t[0]}" text-anchor="end" dominant-baseline="middle" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="${t[2]}">${FW<560?t[1].split(' ')[0]:t[1]}</text>`});
+  s+=`<line x1="${L0}" y1="0" x2="${L0}" y2="${H}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${L0}" y1="${H}" x2="${FW}" y2="${H}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  for(let k=0;k<n;k++)s+=`<text x="${x(k)}" y="${H+18}" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">${k+1}</text>`;
+  s+=`<text x="${L0+W/2}" y="${FH-4}" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-size="13" fill="var(--mute)">Critical area (1 to 7, listed below)</text>`}
+ s+=`<line x1="${L0}" y1="${sp}" x2="${FW}" y2="${sp}" stroke="var(--sp)" stroke-width="2" stroke-dasharray="7 6"/>`;
+ if(pts.length){let d=`M${L0} ${sp} L${x(0)-W/n*.4} ${sp}`;pts.forEach((p,k)=>{d+=` L${x(k)} ${H*yOf(p.s)}`});s+=`<path d="${d}" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round"/>`;
+  pts.forEach((p,k)=>{s+=`<circle cx="${x(k)}" cy="${H*yOf(p.s)}" r="${labels?7:5}" fill="${colOf(p.s)}" stroke="var(--panel)" stroke-width="2"/>`;
+})}
+ svg.innerHTML=s}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function ask(){lock=false;const x=A[i];$('count').textContent=`${i+1} / 7`;$('area').textContent=x.a;$('q').textContent=x.q;
+ $('opts').innerHTML=x.o.map((o,k)=>`<button class="opt" data-k="${k}"><kbd>${k+1}</kbd><span>${o[0]}</span></button>`).join('');
+ $('verdict').classList.remove('show');traceSvg($('live'),res);t0=performance.now();cancelAnimationFrame(raf);tick()}
+function tick(){const left=Math.max(0,T-(performance.now()-t0));$('fuse').style.transform=`scaleX(${left/T})`;$('secs').textContent=(left/1000).toFixed(1);
+ if(left<=0){pick(-1);return}raf=requestAnimationFrame(tick)}
+function pick(k){if(lock)return;lock=true;cancelAnimationFrame(raf);const ms=Math.min(T,performance.now()-t0),x=A[i],s=k<0?0:x.o[k][1];
+ res[i]={s,ms,froze:k<0,ans:k<0?'Froze':x.o[k][0]};traceSvg($('live'),res);
+ const v=k<0?["You froze.","Hesitation is an answer. Scored as the worst one."]:s==2?["Loop closed.","Back on setpoint."]:s==1?["Lazy loop.","You know the practice. You're skipping it."]:["Open loop.","No instrument here. Somewhere, this is already costing you."];
+ $('vh').textContent=v[0];$('vh').style.color=colOf(s);$('vp').textContent=v[1];$('verdict').classList.add('show');
+ if(s==0){const c=$('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(100)}catch(e){}}
+ const r0=run;setTimeout(()=>{if(r0!==run)return;i++;i<A.length?ask():finish()},2950)}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.k)});
+document.addEventListener('keydown',e=>{if($('quiz').classList.contains('on')&&['1','2','3'].includes(e.key))pick(+e.key-1)});
+$('start').onclick=()=>{if(desig.length<2){$('desig').focus();return}TR[track].q.forEach((p,k)=>{A[k].q=p[0];A[k].o=p[1]});
+ try{localStorage.setItem('wq-desig',desig)}catch(e){}run++;i=0;res=[];show('quiz');ask()};
+const goHome=()=>{run++;cancelAnimationFrame(raf);lock=true;show('intro');setTimeout(()=>$('desig').focus(),50)};
+$('retake').onclick=goHome;$('home').onclick=goHome;
+const ic=$('introChart'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let it0=performance.now();
+const sig=u=>.42+.18*Math.sin(u*.9)+.11*Math.sin(u*2.3+1)+.09*Math.sin(u*.37+2)+.05*Math.sin(u*5.1);
+function introFrame(now){if($('intro').classList.contains('on')){const FW=ic.clientWidth,FH=ic.clientHeight;if(FW){
+ const L0=FW<560?58:84,B0=38,W=FW-L0-8,H=FH-B0,tt=still?0:(now-it0)/1000*.6,yS=H*.18,y=v=>yS+(H-yS-6)*Math.min(1,Math.max(0,v));let s='';
+ for(let g=0;g<=12;g++){const gx=L0+W*g/12;s+=`<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="var(--grid)"/>`}
+ for(let g=0;g<=5;g++){const gy=H*g/5;s+=`<line x1="${L0}" y1="${gy}" x2="${L0+W}" y2="${gy}" stroke="var(--grid)"/>`}
+ [[yS,'On plan','var(--sp)'],[y(.5),'Drifting','var(--amb)'],[y(1),'Off track','var(--pen)']].forEach(t=>{s+=`<text x="${L0-10}" y="${t[0]}" text-anchor="end" dominant-baseline="middle" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="${t[2]}">${t[1]}</text>`});
+ s+=`<line x1="${L0}" y1="0" x2="${L0}" y2="${H}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${L0}" y1="${H}" x2="${L0+W}" y2="${H}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ [[0,'12 wk ago'],[4,'8 wk'],[8,'4 wk'],[12,'Now']].forEach(t=>{s+=`<text x="${L0+W*t[0]/12}" y="${H+18}" text-anchor="${t[0]==0?'start':t[0]==12?'end':'middle'}" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">${t[1]}</text>`});
+ s+=`<text x="${L0+W/2}" y="${FH-3}" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-size="13" fill="var(--mute)">Time: weeks of delivery</text>`;
+ s+=`<line x1="${L0}" y1="${yS}" x2="${L0+W}" y2="${yS}" stroke="var(--sp)" stroke-width="2" stroke-dasharray="7 6"/>`;
+ let d='',last=0;for(let px=0;px<=W;px+=3){const v=sig(px/W*12+tt);last=y(v);d+=(px?' L':'M')+(L0+px)+' '+last.toFixed(1)}
+ s+=`<path d="${d}" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round"/><circle cx="${L0+W}" cy="${last}" r="6" fill="var(--pen)" stroke="var(--panel)" stroke-width="2"/>`;
+ ic.innerHTML=s}}if(!still)requestAnimationFrame(introFrame)}
+requestAnimationFrame(introFrame);if(still)new ResizeObserver(()=>introFrame(0)).observe(ic);
+$('desig').addEventListener('input',e=>{desig=e.target.value.trim();if(!manual)track=detect(desig);chips()});
+$('desig').addEventListener('keydown',e=>{if(e.key==='Enter')$('start').onclick()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;track=b.dataset.t;manual=true;chips()});
+try{const s=localStorage.getItem('wq-desig');if(s){$('desig').value=s;desig=s;track=detect(s)}}catch(e){}
+chips();
+
+let W=null;
+function finish(){show('result');
+ const sum=res.reduce((a,r)=>a+r.s,0),idx=Math.round(sum/14*100),lv=[...L].reverse().find(l=>idx>=l[0]);
+ const order=A.map((x,k)=>({k,s:res[k].s,ms:res[k].ms})).sort((a,b)=>a.s-b.s||b.ms-a.ms);W=A[order[0].k];const weakS=order[0].s;
+ const lazy=res.map((r,k)=>({r,k})).filter(o=>o.r.s==1),blind=res.filter(r=>r.s==0).length,froze=res.filter(r=>r.froze).length,open=res.filter(r=>r.s<2).length;
+ const st=performance.now(),up=()=>{const n=Math.round(Math.min(1,(performance.now()-st)/900)*idx);$('idx').textContent=n;if(n<idx)requestAnimationFrame(up)};up();
+ $('whoLine').textContent=`${desig} · ${TR[track].l} track`;$('ctaH').textContent=`Find out what this is costing you as ${/^[aeiou]/i.test(desig)?'an':'a'} ${desig}.`;
+ $('lvl').textContent=lv[1];$('lvlName').textContent=lv[2];$('lvlLine').textContent=lv[3];drawDial(idx);
+ $('traceTitle').textContent=open?`${open} of 7 loops are open`:'All seven loops closed. Suspiciously clean.';
+ $('areas').innerHTML=A.map((x,k)=>{const r=res[k],t=r.s==0?'<span class="tag b">Blind spot</span>':r.s==1?'<span class="tag l">Lazy</span>':'<span class="tag c">Closed</span>';
+  return `<div class="it"><h3>${k+1}. ${x.a}</h3>${t}<p>${r.froze?'You froze':'You said: '+r.ans} · ${(r.ms/1000).toFixed(1)}s</p></div>`}).join('');
+ $('lazyN').textContent=lazy.length+froze?`${lazy.length} lazy loop${lazy.length==1?'':'s'}${froze?` · ${froze} dodged`:''}`:'No lazy loops';
+ const li=lazy.map(o=>`<li><b>${A[o.k].a}:</b> ${A[o.k].lazy}</li>`);
+ if(froze)li.push(`<li><b>Avoidance:</b> you ran out the clock ${froze} time${froze>1?'s':''}. Not answering is the laziest answer there is.</li>`);
+ if(!li.length)li.push(blind?`<li>You're not lazy. You're blind in ${blind} area${blind>1?'s':''}, which is worse: you can't skip a practice you never set up.</li>`:'<li>Either you are rare, or you were generous with yourself. A 30-minute review would tell.</li>');
+ $('lazyList').innerHTML=li.join('');
+ $('costTitle').textContent=weakS==2?'What slipping would cost you':`What staying open costs you: ${W.a.toLowerCase()}`;
+ $('costLead').textContent=W.w+' Here is what it looks like if nothing changes.';
+ $('hz').innerHTML=[['In 30 days',W.c[0]],['In 90 days',W.c[1]],['At project closure',W.c[2]]].map(h=>`<div><b>${h[0]}</b><p>${h[1]}</p></div>`).join('');
+ $('nbaTitle').textContent='Close this first: '+W.a.toLowerCase();
+ $('steps').innerHTML=[['Today',W.n[0]],['This week',W.n[1]],['This month',W.n[2]]].map(s=>`<div class="step"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
+ const oth=order.slice(1).filter(o=>o.s<2);$('otherSec').style.display=oth.length?'':'none';
+ $('others').innerHTML=oth.map(o=>`<details><summary>${A[o.k].a} · ${o.s==0?'blind spot':'lazy'}</summary><p><b>Today:</b> ${A[o.k].n[0]}</p><p><b>Cost if left:</b> ${A[o.k].c[1]}</p></details>`).join('');
+ window.__r={idx,lv,open,weak:W.a,lazy:lazy.length};drawTrace()}
+
+function drawDial(idx){const cx=100,cy=104,r=82,p=a=>[cx+r*Math.cos(Math.PI*(1-a)),cy-r*Math.sin(Math.PI*(1-a))],arc=(a0,a1,c)=>{const[a,b]=[p(a0),p(a1)];return `<path d="M${a[0]} ${a[1]} A${r} ${r} 0 0 1 ${b[0]} ${b[1]}" stroke="${c}" stroke-width="14" fill="none"/>`};
+ let s=[[0,.3,'var(--pen)'],[.3,.5,'var(--amb)'],[.5,.7,'var(--gridM)'],[.7,.9,'color-mix(in srgb,var(--sp) 55%,var(--gridM))'],[.9,1,'var(--sp)']].map(z=>arc(z[0]+.005,z[1]-.005,z[2])).join('');
+ s+=`<g id="needle" style="transform-origin:${cx}px ${cy}px;transform:rotate(-90deg);transition:transform 1s cubic-bezier(.3,1.35,.5,1)"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="34" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="7" fill="var(--ink)"/>`;
+ $('dial').innerHTML=s;requestAnimationFrame(()=>requestAnimationFrame(()=>{$('needle').style.transform=`rotate(${-90+idx*1.8}deg)`}))}
+const drawTrace=()=>{if(res.length==7&&$('result').classList.contains('on'))traceSvg($('trace'),res,true)};
+const ro=new ResizeObserver(()=>{drawTrace();if($('quiz').classList.contains('on'))traceSvg($('live'),res)});ro.observe($('trace'));ro.observe($('live'));
+
+$('burn').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(/[^0-9.]/g,''));
+ if(!v){$('burnOut').textContent='Type a figure to see it';return}const lost=v*3*0.1;
+ $('burnOut').textContent=`≈ ${Math.round(lost).toLocaleString()} of spend with no work to show for it, in one quarter`});
+$('copy').onclick=async()=>{const r=window.__r;if(!r)return;const t=`My Leader's Project Maturity Index: ${r.idx}/100 (${r.lv[2]}). Open loops: ${r.open} of 7, lazy loops: ${r.lazy}. Weakest area: ${r.weak}. Take the 90-second Open Loop Test.`;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy blocked here'}setTimeout(()=>$('copy').textContent='Copy my result',1800)};
+}
+</script>
+</body>
+</html>
