@@ -181,8 +181,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 <script>
 {
-/* leak.html#gitex switches the copy to the GITEX expo-floor version (used by the printed QR code) */
-const EV=location.hash==='#gitex';
+/* #gitex came from the printed GITEX 2026 QR code. The expo-floor copy ended with the event (11 Dec 2026);
+   the hash now only tags sign-ups as coming from the cards. */
+const FROM_GITEX=location.hash==='#gitex';
+const EV=false;
 const T=(ev,web)=>EV?ev:web;
 const PARTS=[{id:'time',lbl:'Your week'},{id:'pitch',lbl:'Pitch'},{id:'follow',lbl:'Follow-up'},{id:'close',lbl:'Closing'},{id:'build',lbl:'Building'}];
 
@@ -341,7 +343,7 @@ function result(){
   <p class="small">ameya@iaba.org.in</p></div>
  <div class="row"><a class="chip" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Send to my co-founder</a><button class="chip" id="again">Take it again</button><a class="chip" href="../">More about Ameya</a></div>
  <p class="small">Why “leak”? I trained as an instrumentation engineer. Every company is a loop of signal, decision and feedback, and most have one place where it doesn’t close.</p>`;
- window.__leadExtra=()=>({leak:r.name,also:second?R[PARTS[second[1]].id].name:'',version:EV?'GITEX':'Web'});
+ window.__leadExtra=()=>({leak:r.name,also:second?R[PARTS[second[1]].id].name:'',version:FROM_GITEX?'GITEX':'Web'});
  $('result').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
 }
 

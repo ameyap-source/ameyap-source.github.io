@@ -173,23 +173,6 @@ table.rec{width:100%;border-collapse:collapse}
 .fnote h3{margin-top:8px}
 .fnote .bul{margin:0}
 .fnote .bul li{margin:0 0 10px}
-/* gitex band */
-.gitex{background:var(--tint);border-top:1px solid color-mix(in srgb,var(--pen) 30%,var(--line));border-bottom:1px solid color-mix(in srgb,var(--pen) 30%,var(--line));padding:14px max(5vw,16px)}
-.gitex-top{border-top:0}
-.gx{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.gx p{margin:0;flex:1 1 380px;max-width:none}
-.gx b{color:var(--pen)}
-.gbtn{flex:none;position:relative}
-.gbtn::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--pen);opacity:0;animation:ring 2.4s ease-out infinite}
-@keyframes ring{0%{opacity:.7;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.08)}}
-.cup{width:44px;height:44px;flex:none}
-.cup path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.cup .mug{stroke:var(--ink);stroke-width:3}
-.cup .steam{stroke:var(--pen);stroke-width:2.5;animation:steam 2.4s ease-in-out infinite;opacity:0}
-.cup .s2{animation-delay:.5s}.cup .s3{animation-delay:1s}
-@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
-@media(max-width:600px){.gbtn{width:100%;justify-content:center}.gx p{flex-basis:calc(100% - 64px)}}
-@media(prefers-reduced-motion:reduce){.gbtn::after,.cup .steam{animation:none}.cup .steam{opacity:.8}}
 /* tedxpune */
 .tsub{margin:44px 0 14px}
 .tsub a{text-decoration-color:var(--pen);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -289,13 +272,6 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
   </div>
 </nav>
 
-<aside class="gitex gitex-top" aria-label="Meet Ameya at GITEX Global 2026">
-  <div class="wrap gx">
-    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path class="steam s1" d="M24 22c-4-5 4-8 0-14"/><path class="steam s2" d="M32 22c-4-5 4-8 0-14"/><path class="steam s3" d="M40 22c-4-5 4-8 0-14"/><path class="mug" d="M14 28h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path class="mug" d="M48 32h3a6 6 0 0 1 0 12h-4"/><path class="mug" d="M10 58h44"/></svg>
-    <p><b>In Dubai for GITEX Global, 7 to 11 December.</b> BFSI leaders, the coffee is on me. Let's talk AI adoption, signals and the loops that won't close.</p>
-    <a class="btn solid gbtn" href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" rel="noopener">Meet me at GITEX Global 2026</a>
-  </div>
-</aside>
 
 <header class="band hero" id="top">
   <div class="wrap top">
@@ -419,13 +395,6 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
   </div>
 </section>
 
-<aside class="gitex gitex-mid" aria-label="Meet Ameya at GITEX Global 2026">
-  <div class="wrap gx">
-    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path class="steam s1" d="M24 22c-4-5 4-8 0-14"/><path class="steam s2" d="M32 22c-4-5 4-8 0-14"/><path class="steam s3" d="M40 22c-4-5 4-8 0-14"/><path class="mug" d="M14 28h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path class="mug" d="M48 32h3a6 6 0 0 1 0 12h-4"/><path class="mug" d="M10 58h44"/></svg>
-    <p><b>In Dubai for GITEX Global, 7 to 11 December.</b> BFSI leaders, the coffee is on me. Let's talk AI adoption, signals and the loops that won't close.</p>
-    <a class="btn solid gbtn" href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" rel="noopener">Meet me at GITEX Global 2026</a>
-  </div>
-</aside>
 
 <section class="band" id="record">
   <div class="wrap">
@@ -575,13 +544,6 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
   </div>
 </section>
 
-<aside class="gitex gitex-end" aria-label="Meet Ameya at GITEX Global 2026">
-  <div class="wrap gx">
-    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path class="steam s1" d="M24 22c-4-5 4-8 0-14"/><path class="steam s2" d="M32 22c-4-5 4-8 0-14"/><path class="steam s3" d="M40 22c-4-5 4-8 0-14"/><path class="mug" d="M14 28h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path class="mug" d="M48 32h3a6 6 0 0 1 0 12h-4"/><path class="mug" d="M10 58h44"/></svg>
-    <p><b>In Dubai for GITEX Global, 7 to 11 December.</b> BFSI leaders, the coffee is on me. Let's talk AI adoption, signals and the loops that won't close.</p>
-    <a class="btn solid gbtn" href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" rel="noopener">Meet me at GITEX Global 2026</a>
-  </div>
-</aside>
 
 <footer>
   <div class="wrap">
@@ -589,7 +551,6 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
     <span><a href="mailto:ameya@iaba.org.in">ameya@iaba.org.in</a> and <a href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">linkedin.com/in/ameyaparatkar</a></span>
     <span><a href="diagnostic/">Founder diagnostic: where is your startup leaking?</a></span>
     <span><a href="whizquiz/" rel="noopener">WhizQuiz: the Open Loop Test for project leaders</a></span>
-    <span><a href="https://calendar.app.google/pUiPQPAqm9zCBoPi8" rel="noopener">Meet me at GITEX Global 2026</a></span>
     <span>Designed and built with Claude. The trace above is live.</span>
   </div>
 </footer>
