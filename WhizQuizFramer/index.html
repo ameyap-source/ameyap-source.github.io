@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does your programme drop the ball? The Open Loop Test</title>
+<meta name="description" content="Seven quick questions that show where decisions, scope and risk fall through in your programmes. A WhizQuiz by Ameya Paratkar.">
+<link rel="canonical" href="https://ameyap-source.github.io/WhizQuizFramer/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ameyap-source.github.io/WhizQuizFramer/">
+<meta property="og:title" content="Where does your programme drop the ball?">
+<meta property="og:description" content="Seven quick questions that show where decisions, scope and risk fall through in your programmes. A WhizQuiz by Ameya Paratkar.">
+<meta property="og:image" content="https://ameyap-source.github.io/WhizQuizFramer/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A loop of white track with a gap, and a yellow ball that has fallen through it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2B57A6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232B57A6'/%3E%3Cpath d='M20 23A9 9 0 1 0 12 23' fill='none' stroke='%23fff' stroke-width='3.6'/%3E%3Ccircle cx='16' cy='25.5' r='3.6' fill='%23FFC629'/%3E%3C/svg%3E">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Gabarito";src:url("gabarito.woff2") format("woff2");font-weight:400 900;font-display:swap}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#404041;font-family:"Gabarito",system-ui,sans-serif}
+.top{height:72px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:500}
+.top a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.top a:hover{color:#2B57A6;text-decoration:underline;text-underline-offset:4px}
+.top a:focus-visible{outline:3px solid #2B57A6;outline-offset:3px}
+.top img{display:block;height:52px;width:auto}
+@media (max-width:860px){.top{height:64px;padding:0 20px}.top img{height:44px}}
+.wq{--ink:#404041;--pale:#EAF4FB;font-family:"Gabarito",system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:#fff;container-type:inline-size;scroll-margin-top:0;-webkit-font-smoothing:antialiased}
+.wq *{box-sizing:border-box;min-width:0}
+.wq h1,.wq h2,.wq h3,.wq h4,.wq p{margin:0}
+.wq h1,.wq h2,.wq h3{text-wrap:balance}
+.wq h1:focus{outline:none}
+.wq button,.wq input{font:inherit;color:inherit}
+.wq button{cursor:pointer}
+.wq :is(button,a,input,summary):focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+.wq-details :is(button,a,input,summary):focus-visible{outline-color:var(--blue)}
+
+.wq-stage{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:56px;align-items:center;min-height:max(640px,calc(var(--vh) - 72px));padding:20px 64px 20px 40px}
+.wq-loop svg{display:block;width:100%;height:auto;max-height:calc(var(--vh) - 120px);min-height:420px;overflow:visible}
+.wq-track{fill:none;stroke:#fff;stroke-width:32;stroke-dasharray:1 1;animation:wq-lay .5s cubic-bezier(.2,.7,.2,1)}
+.wq-start .wq-track,.wq-result .wq-track{animation:none}
+@keyframes wq-lay{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.wq-ghost{fill:none;stroke:#fff;stroke-opacity:.34;stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round}
+.wq-ghost.wq-now{stroke-opacity:1;stroke-width:3}
+.wq-label{fill:#fff;font-size:20px;font-weight:500}
+.wq-label.wq-dim{opacity:.72;font-weight:400}
+.wq-big{fill:#fff;font-size:128px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wq-mid{fill:#fff;font-size:64px;font-weight:700;letter-spacing:-.02em}
+.wq-cap{fill:#fff;font-size:22px}
+.wq-floor{stroke:#fff;stroke-opacity:.34;stroke-width:2}
+.wq-ball{fill:var(--ball);stroke:var(--blue);stroke-width:6}
+
+.wq-side{max-width:600px}
+.wq-stage h1{font-size:clamp(36px,4.5cqw,66px);line-height:1.02;font-weight:700;letter-spacing:-.025em}
+.wq-lead{font-size:21px;line-height:1.45;margin-top:20px!important;max-width:44ch}
+.wq-ask{font-size:18px;font-weight:600;line-height:1.4;margin-top:28px!important}
+.wq-roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wq-roles button{min-height:56px;padding:10px 18px;border:0;border-radius:10px;background:#fff;color:var(--blue);font-weight:600;text-align:left}
+.wq-roles button:hover{background:var(--ball);color:#26262a}
+.wq-check{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:32px;cursor:pointer}
+.wq-check input{width:20px;height:20px;margin:0;accent-color:var(--ball)}
+.wq-note{font-size:16px;line-height:1.4;margin-top:6px!important;max-width:52ch;opacity:.9}
+
+.wq-count{font-size:18px}
+.wq-stage .wq-q{font-size:clamp(30px,3.5cqw,46px);line-height:1.1;margin-top:10px}
+.wq-answers{display:grid;gap:10px;margin-top:28px}
+.wq-answers button{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:center;width:100%;min-height:66px;padding:12px 20px;border:0;border-radius:10px;background:#fff;color:#26262a;font-size:19px;line-height:1.3;font-weight:500;text-align:left;transition:opacity .2s,background .2s}
+.wq-answers button span{color:var(--blue);font-weight:700}
+@media (hover:hover){.wq-answers button:not(:disabled):hover{background:var(--pale)}}
+.wq-answers .is-picked{background:var(--ball)}
+.wq-answers .is-out{opacity:.32}
+.wq-answers button:disabled{cursor:default}
+.wq-verdict{min-height:2.9em;margin-top:18px!important;font-size:20px;line-height:1.4;font-weight:600}
+
+.wq-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.wq-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:2px solid transparent;border-radius:10px;background:#fff;color:var(--blue)!important;font-weight:600!important;text-decoration:none}
+.wq-btn:hover{background:var(--ball);color:#26262a!important}
+.wq-btn.wq-line{background:transparent;border-color:#fff;color:#fff!important}
+.wq-btn.wq-line:hover{background:#fff;color:var(--blue)!important}
+.wq-text{min-height:54px;padding:0 8px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+
+.wq-sec{max-width:1120px;margin:0 auto;padding:88px 40px 0}
+.wq-details h2{font-size:clamp(32px,4cqw,50px);line-height:1.06;font-weight:700;letter-spacing:-.02em;color:var(--blue)}
+.wq-why{font-size:21px;line-height:1.45;margin-top:14px!important;max-width:54ch}
+.wq-paths{margin-top:36px}
+.wq-path{display:grid;grid-template-columns:150px repeat(3,1fr);gap:28px;padding:26px 28px}
+.wq-good{background:var(--pale);border-radius:10px}
+.wq-path h3{font-size:22px;line-height:1.2;font-weight:700;color:var(--blue)}
+.wq-bad h3{color:var(--ink)}
+.wq-path h4{font-size:16px;font-weight:400;line-height:1.4}
+.wq-path div p{font-weight:600;line-height:1.35;margin-top:4px}
+.wq-bad div p{font-weight:400}
+.wq-sum{margin-top:20px;padding:26px 28px 0;border-top:2px solid var(--pale);font-size:24px;line-height:1.5}
+.wq-sum input{width:6.6em;min-height:46px;padding:0 4px;border:0;border-bottom:3px solid var(--blue);border-radius:0;background:transparent;font-weight:700;color:var(--blue)}
+.wq-details .wq-sum input:focus-visible{outline:none;background:var(--pale)}
+.wq-sum input::placeholder{color:#6f7f98;font-weight:400}
+.wq-sum strong{color:var(--blue);font-variant-numeric:tabular-nums}
+
+.wq-list{margin-top:28px;border-bottom:1px solid #cfdfec}
+.wq-list details{border-top:1px solid #cfdfec}
+.wq-list summary{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.5fr) 92px;gap:20px;align-items:center;min-height:68px;padding:12px 0;cursor:pointer;list-style:none}
+.wq-list summary::-webkit-details-marker{display:none}
+.wq-list summary:hover .wq-area{text-decoration:underline;text-underline-offset:4px}
+.wq-area{font-weight:700;font-size:20px;line-height:1.25}
+.wq-said{line-height:1.35}
+.wq-state{font-weight:600;color:var(--blue);text-align:right}
+.wq-list details>p{margin:0 0 12px 64px;max-width:62ch}
+.wq-list details>p:last-child{margin-bottom:24px}
+.wq-gbase{fill:none;stroke:#b9d3e6;stroke-width:1.5;stroke-dasharray:2 4;stroke-linecap:round}
+.wq-gfill{fill:none;stroke:var(--blue);stroke-width:7}
+
+.wq-close{margin-top:96px;padding:80px max(40px,calc((100cqw - 1040px)/2));background:var(--pale);display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:start}
+.wq-close>div p{font-size:21px;line-height:1.45;margin:18px 0 28px;max-width:40ch}
+.wq-details .wq-btn{background:var(--blue);color:#fff!important}
+.wq-details .wq-btn:hover{background:var(--ink)}
+.wq-close form{display:grid;gap:14px;position:relative}
+.wq-close form h3{font-size:24px;line-height:1.2;font-weight:700}
+.wq-close form h3+p{margin-top:-8px}
+.wq-close form label{display:grid;gap:4px;font-weight:500}
+.wq-close form input{min-height:50px;padding:0 14px;border:1.5px solid #7d9bb8;border-radius:10px;background:#fff}
+.wq-hp{position:absolute!important;left:-9999px;width:1px;opacity:0}
+.wq-small{font-size:16px}
+.wq-sent{font-size:24px;line-height:1.35;font-weight:600}
+
+@container (max-width:860px){
+.wq-stage{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding:16px 20px 32px;min-height:calc(var(--vh) - 64px)}
+.wq-loop svg{min-height:0;width:auto;max-width:100%;margin:0 auto;height:min(38svh,340px)}
+.wq-start .wq-loop svg{height:min(30svh,250px)}
+.wq-question .wq-loop svg{height:min(29svh,240px)}
+.wq-stage h1{font-size:34px}
+.wq-start .wq-lead{font-size:18px;line-height:1.4}
+.wq-ask{font-size:17px}
+.wq-roles{gap:8px;margin-top:8px}
+.wq-roles button{min-height:54px;padding:8px 14px;font-size:17px;line-height:1.2}
+.wq-question .wq-label{display:none}
+.wq-label{font-size:24px}
+.wq-cap{font-size:28px}
+.wq-side{max-width:none}
+.wq-lead{font-size:19px;margin-top:12px!important}
+.wq-ask{margin-top:20px!important}
+.wq-stage .wq-q{font-size:27px;margin-top:4px}
+.wq-answers{margin-top:16px;gap:8px}
+.wq-answers button{min-height:60px;padding:10px 16px;font-size:18px}
+.wq-verdict{margin-top:12px!important;font-size:18px}
+.wq-sec{padding:64px 20px 0}
+.wq-path{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 20px}
+.wq-sum{padding:22px 0 0;font-size:21px}
+.wq-list summary{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 14px}
+.wq-said{grid-column:2/-1;grid-row:2}
+.wq-state{grid-column:3;grid-row:1}
+.wq-list details>p{margin-left:58px}
+.wq-close{margin-top:64px;padding:56px 20px;grid-template-columns:minmax(0,1fr);gap:48px}
+}
+@media (pointer:coarse){.wq-answers button{grid-template-columns:1fr}.wq-answers button span{display:none}}
+@media (prefers-reduced-motion:reduce){.wq *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="https://www.whizible.com/" target="_blank" rel="noopener"><img src="whizible-logo.png" width="80" height="52" alt="Whizible"></a>
+  <a href="../">By Ameya Paratkar</a>
+</header>
+<main id="app"><div class="wq wq-start" style="--blue:#2B57A6;--ball:#FFC629;--vh:100svh;position:relative;width:100%"><section class="wq-stage"><div class="wq-loop"><svg viewBox="0 46 600 574" role="img" aria-label="A loop made of seven pieces of track. A ball rolls round it and falls where a piece is missing."><g><path d="M305.47 104.08 A196 196 0 0 1 449.77 173.56" pathLength="1" class="wq-track"></path><text x="404.9998648664491" y="87.96553396761459" text-anchor="start" class="wq-label">Performance</text></g><g><path d="M456.59 182.12 A196 196 0 0 1 492.23 338.26" pathLength="1" class="wq-track"></path><text x="535.9325547480013" y="252.1499339825719" text-anchor="start" class="wq-label">Decisions</text></g><g><path d="M489.79 348.93 A196 196 0 0 1 389.94 474.15" class="wq-ghost"></path><path d="M489.79 348.93 A196 196 0 0 1 453.24 422.20" pathLength="1" class="wq-track"></path><text x="489.2032187572632" y="456.8845320498135" text-anchor="start" class="wq-label">Schedule</text></g><g><path d="M380.08 478.90 A196 196 0 0 1 219.92 478.90" pathLength="1" class="wq-track"></path><text x="300" y="548" text-anchor="middle" class="wq-label">Change</text></g><g><path d="M210.06 474.15 A196 196 0 0 1 110.21 348.93" class="wq-ghost"></path><text x="110.79678124273681" y="456.8845320498135" text-anchor="end" class="wq-label">Resources</text></g><g><path d="M107.77 338.26 A196 196 0 0 1 143.41 182.12" pathLength="1" class="wq-track"></path><text x="64.06744525199875" y="252.14993398257172" text-anchor="end" class="wq-label">Risk</text></g><g><path d="M150.23 173.56 A196 196 0 0 1 294.53 104.08" pathLength="1" class="wq-track"></path><text x="195.00013513355088" y="87.96553396761459" text-anchor="end" class="wq-label">Benefits</text></g><line x1="130" x2="470" y1="613" y2="613" class="wq-floor"></line><g transform="translate(300 104)"><circle r="25" class="wq-ball"></circle></g></svg></div><div class="wq-side"><h1 tabindex="-1">Where does your programme drop the ball?</h1><p class="wq-lead">Seven questions, thirteen seconds each. Every practice you keep lays a piece of track. Every one you skip leaves a gap.</p><h2 class="wq-ask" id="wq-ask">What do you run? Pick one to start.</h2><div class="wq-roles" role="group" aria-labelledby="wq-ask"><button>Delivery &amp; programmes</button><button>PMO &amp; portfolio</button><button>Engineering</button><button>Project finance</button><button>Resourcing &amp; hiring</button><button>Operations &amp; timesheets</button></div><label class="wq-check"><input type="checkbox"/>Turn the timer off</label><p class="wq-note">Built on seven PMI practice areas. Your answers stay on this page unless you choose to send them.</p></div></section></div></main>
+<noscript><p style="padding:24px 40px">The quiz needs JavaScript. Please turn it on, or email ameya@iaba.org.in.</p></noscript>
+<script src="app.js?v=0c9f4477" defer></script>
+</body>
+</html>
