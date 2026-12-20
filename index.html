@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27none%27 stroke=%27%23b9483c%27 stroke-width=%274%27/%3E%3Ccircle cx=%2716%27 cy=%275%27 r=%274%27 fill=%27%231c2a23%27/%3E%3C/svg%3E">
+<link rel="icon" href="/shared/icon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ameyap-source.github.io/">
 <meta property="og:url" content="https://ameyap-source.github.io/">
 <meta property="og:image" content="https://ameyap-source.github.io/og.png">
@@ -16,48 +16,31 @@
 <meta property="og:title" content="Ameya Paratkar: enterprises don't lack signal, they lack closed loops">
 <meta property="og:description" content="Enterprise AI product leader, former seller, TEDxPune licensee since 2017. Pune, working globally.">
 <meta property="og:type" content="profile">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/shared/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/site.css">
+<script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ameya Paratkar","jobTitle":"Enterprise AI product leader","address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/ameyaparatkar"],"knowsAbout":["Enterprise AI products","Product management","Go-to-market","Revenue intelligence","Knowledge management","Control systems"]}
 </script>
 <style>
 /* VOICE  a founder-grade personal site: confident, exact, calm
-   IDEA   a strip-chart recorder: soft chart paper, a red pen trace, a setpoint line, instrument readouts
-   PICTURE a live control loop on scrolling chart paper; the visitor's cursor is the disturbance
-   COLOUR one soft sage-paper ground across every section, quiet ink, a muted terracotta pen, a calm green setpoint
-   TYPE   Barlow only. Six styles, nothing else: display, heading, statement, body, body-strong, small
-   LAYOUT laptop: thesis + readout panel over a full-width trace; phone: title, trace, controls */
-:root{color-scheme:light dark;
---bg:light-dark(#f3f6f1,#111815);
---panel:light-dark(#fafbf8,#161f1a);
---ink:light-dark(#1c2a23,#e1eae3);
---mute:light-dark(#5b6b62,#9aab9f);
---line:light-dark(#dbe3da,#253129);
---grid:light-dark(#e2eadf,#18231d);
---gridM:light-dark(#c5d5c4,#24362b);
---pen:light-dark(#b9483c,#ec8a7c);
---sp:light-dark(#3d7f5c,#77c99b);
---water:light-dark(#6b9bc8,#5b8cc0);
---tint:light-dark(#f7ebe6,#261a17);
---f:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+   COLOUR vibrant accents on subtle grounds. Each section has one accent (--pen) and one ground (--here); grounds melt into each other.
+   TYPE   Gabarito only. Six styles, nothing else: display, heading, statement, body, body-strong, small */
+:root{--pen:var(--coral);--sp:var(--teal);--tint:var(--t-peach);
 /* type scale: the only sizes on the page */
---display:600 clamp(42px,6vw,80px)/1.05 var(--f);
---heading:600 clamp(32px,4vw,48px)/1.1 var(--f);
+--display:700 clamp(42px,6vw,80px)/1.05 var(--f);
+--heading:700 clamp(32px,4vw,48px)/1.1 var(--f);
 --statement:600 clamp(21px,2vw,26px)/1.25 var(--f);
 --body:400 17px/1.6 var(--f);
 --strong:600 17px/1.6 var(--f);
 --small:500 15px/1.45 var(--f)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 p,li,td,blockquote{font:var(--body);color:var(--ink)}
 b,strong{font-weight:600}
-p{margin:0 0 1em;max-width:66ch}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}
 h1,h2,h3{margin:0;color:var(--ink);text-wrap:balance}
 h1{font:var(--display);letter-spacing:-.02em;max-width:14ch}
 h2{font:var(--heading);letter-spacing:-.02em;max-width:22ch}
@@ -68,22 +51,27 @@ h3{font:var(--statement);letter-spacing:-.01em}
 .intro{margin-top:16px}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-section.band{border-top:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;font:var(--strong);text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn:hover{border-color:var(--pen)}
-.btn.solid:hover{background:var(--pen);border-color:var(--pen);color:#fff}
+.band{--from:var(--bg);--here:var(--bg);background:linear-gradient(var(--from),var(--here) 180px)}
+.hero{--here:var(--t-sky);--pen:var(--coral);background:linear-gradient(var(--bg),var(--t-sky) 60%)}
+#thesis{--from:var(--t-sky);--here:var(--bg);--pen:var(--coral)}
+#loops{--from:var(--bg);--here:var(--t-butter);--pen:var(--gold)}
+#diagnostic{--from:var(--t-butter);--here:var(--t-peach);--pen:var(--coral)}
+#whizquiz{--from:var(--t-peach);--here:var(--t-sky);--pen:var(--blue)}
+#record{--from:var(--t-sky);--here:var(--t-lilac);--pen:var(--plum)}
+#chairs{--from:var(--t-lilac);--here:var(--bg);--pen:var(--teal)}
+#building{--from:var(--bg);--here:var(--t-mint);--pen:var(--teal)}
+#notes{--from:var(--t-mint);--here:var(--t-butter);--pen:var(--gold)}
+#contact{--from:var(--t-butter);--here:var(--t-lilac);--pen:var(--plum)}
+#tedxpune{--from:var(--t-lilac);--here:var(--t-peach);--pen:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-radius:10px;font:var(--strong);text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
+.btn.solid{background:var(--pen);border-color:var(--pen);color:var(--on)}
+.btn:not(.solid){background:var(--panel)}
+.btn:not(.solid):hover{border-color:var(--pen);color:var(--pen)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:active{transform:translateY(1px)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
-.mark{font:var(--strong);text-decoration:none;margin-right:auto}
-nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
-nav .links a{font:var(--small);text-decoration:none;color:var(--mute);padding:6px 0}
-nav .links a:hover{color:var(--pen)}
-nav .links a.go{color:var(--pen)}
 /* hero */
 .hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0}
 .top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
@@ -97,7 +85,7 @@ nav .links a.go{color:var(--pen)}
 .read.pv b{color:var(--pen)}
 .state{font:var(--strong);margin:0 0 12px}
 #toggle{width:100%;justify-content:center}
-#toggle[aria-pressed=false]{background:var(--pen);border-color:var(--pen);color:#fff}
+#toggle[aria-pressed=false]{background:var(--pen);border-color:var(--pen);color:var(--on)}
 .paper{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--gridM);border-bottom:1px solid var(--gridM)}
 .fig{position:relative;height:clamp(240px,34vh,360px);cursor:crosshair;touch-action:pan-y}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -168,7 +156,7 @@ table.rec{width:100%;border-collapse:collapse}
 .mode span{font:var(--body);color:var(--ink)}
 .where{margin-top:16px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
-.cta p{margin:0;font:var(--statement);letter-spacing:-.01em;max-width:34ch}
+.cta p{margin:0;font:var(--statement);letter-spacing:-.01em;max-width:34ch;text-wrap:balance}
 .cta .ctas{margin:0}
 .fnote h3{margin-top:8px}
 .fnote .bul{margin:0}
@@ -203,9 +191,63 @@ h3.sub{margin:44px 0 0}
 .chips li{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:var(--strong)}
 #tedxpune .note{margin-top:36px}
 .elsewhere{margin:20px 0 0}
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-footer span{font:var(--small);color:var(--mute)}
+/* colour and interaction, 21 Dec 2026 */
+html:not(.js) .jsonly{display:none}
+.panel,.card{border-color:transparent}
+.hero .panel{border-color:var(--line)}
+.paper{background:var(--panel)}
+.loop{border-top:0;gap:14px;margin-top:20px}
+.st,.st+.st{padding:20px;border-left:0;border-radius:14px;background:color-mix(in srgb,var(--pen) 9%,var(--panel));transition:background .25s}
+.st .br{border-top-color:color-mix(in srgb,var(--pen) 35%,transparent);color:var(--ink)}
+.st.off{background:var(--panel);box-shadow:inset 0 0 0 2px var(--pen)}.st.off .br{font-weight:600}
+.track{position:relative;height:132px;margin-top:20px}
+.track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;top:6px;transform:translateX(-50%);min-width:48px;height:48px;padding:0 16px;border-radius:24px;border:0;background:var(--pen);color:var(--on);font:var(--strong);cursor:pointer}
+.node:hover{background:color-mix(in srgb,var(--pen) 82%,var(--ink))}
+.node[aria-pressed=true]{background:var(--panel);color:var(--pen);box-shadow:inset 0 0 0 2.5px var(--pen);text-decoration:line-through}
+.node:focus-visible,.fold:focus-visible,.chipb:focus-visible,.more:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tstate{margin:4px 0 0;min-height:1.6em}
+.beliefs>div{border-top:4px solid var(--pen);padding-top:14px}
+.beliefs>div:nth-child(1){--pen:var(--teal)}.beliefs>div:nth-child(2){--pen:var(--coral)}.beliefs>div:nth-child(3){--pen:var(--plum)}
+.case{padding:28px;border-top:0;border-radius:18px;background:var(--panel);margin-top:16px;gap:clamp(20px,4vw,48px)}
+.case:first-of-type{margin-top:32px}
+.fold{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:0 16px;border-radius:10px;border:0;background:color-mix(in srgb,var(--pen) 12%,var(--panel));color:var(--pen);font:var(--strong);cursor:pointer}
+.fold:hover{background:var(--pen);color:var(--on)}
+.case.folded .rec tr:not(:last-child){display:none}
+.case.folded .rec tr:last-child :is(th,td){border-bottom:0}
+.case.folded{align-items:center}
+.case.folded .quote,.case.folded .quote+.m{display:none}
+.notes{gap:16px}
+.fnote{padding:28px;border-top:0;border-radius:18px;background:var(--panel)}
+.fnote.folded li:not(:last-child){display:none}
+.leaks{border-bottom:1px solid var(--line)}
+.leaks li{padding:0}
+.leaks button{display:block;width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:inherit;font:var(--body);text-align:left;cursor:pointer}
+.leaks button:hover{background:var(--panel)}
+.leaks button[aria-pressed=true]{background:var(--pen);color:var(--on)}
+.tpipe .sec{cursor:pointer}
+.wq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,4vw,48px);border-radius:24px;background:#2b57a6;color:#fff}
+.wq :is(h2,p,.lab,.state){color:#fff}.wq .lab{display:block}.wq h2{margin-top:10px}.wq h2+p{margin-top:16px}
+.wq .state{min-height:3.2em}
+.wq .btn.solid{background:#ffc629;border-color:#ffc629;color:#1b2440}.wq .btn.solid:hover{background:#fff;border-color:#fff}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chipb{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--panel);color:var(--ink);font:var(--strong);cursor:pointer}
+.chipb:hover{color:var(--pen)}
+.chipb[aria-pressed=true]{background:var(--pen);color:var(--on)}
+.trace{border-left-color:color-mix(in srgb,var(--plum) 45%,transparent)}
+.row{transition:opacity .25s}.row.dim{opacity:.32}
+.row::before{background:var(--pen)}
+.row .y{color:var(--pen)}
+.card{display:flex;flex-direction:column}.card .more{margin-top:auto;padding-top:14px;min-height:44px;display:inline-flex;align-items:flex-end;color:var(--pen);font:var(--strong);text-underline-offset:4px}
+#chairs .card,.grid3 .card,#tedxpune .grid4 .card{background:color-mix(in srgb,var(--pen) 9%,var(--panel))}
+.ask li{padding:0}.ask li::before{display:none}
+.ask label:has(.pick){display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 12px;border-radius:10px;cursor:pointer}
+.ask label:has(.pick):hover{background:var(--panel)}.ask label:has(.pick:checked){background:var(--panel);box-shadow:inset 0 0 0 2px var(--pen)}
+.pick{width:22px;height:22px;margin:3px 0 0;accent-color:var(--pen)}
+.chips li{border-color:transparent}
+.stats>div:nth-child(1){--pen:var(--coral)}.stats>div:nth-child(2){--pen:var(--teal)}.stats>div:nth-child(3){--pen:var(--blue)}.stats>div:nth-child(4){--pen:var(--plum)}
+.talk:hover,.talk.on,.talk:focus-visible{background:var(--panel)}
+.lead-form input,.lead-form textarea{background:var(--panel)!important;border-color:color-mix(in srgb,var(--ink) 45%,transparent)!important}
 /* founder diagnostic */
 .diag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:36px;align-items:stretch}
 .dpanel{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
@@ -224,13 +266,10 @@ footer span{font:var(--small);color:var(--mute)}
 .gets li::before{content:"";position:absolute;left:3px;top:.62em;width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pen)}
 .tx{text-decoration-color:var(--pen);text-underline-offset:3px}
 .tx:hover{color:var(--pen)}
-footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
 @media(max-width:900px){
+.wq{grid-template-columns:minmax(0,1fr)}
 .top{grid-template-columns:minmax(0,1fr)}
 .loop{grid-template-columns:repeat(2,minmax(0,1fr))}
-.st:nth-child(3){padding-left:0;border-left:0}
-.st:nth-child(n+3){border-top:1px solid var(--line)}
-.ret{display:none}
 .beliefs,.grid3{grid-template-columns:minmax(0,1fr)}
 .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .case,.split,.ask,.note,.diag{grid-template-columns:minmax(0,1fr)}
@@ -239,7 +278,7 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
 @media(max-width:600px){
 .loop,.grid4,.facts{grid-template-columns:minmax(0,1fr)}
 .stats b{white-space:normal}
-.st,.st+.st{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+.node{padding:0 11px;min-width:44px;font-size:15px}.case,.fnote{padding:20px}.wq{margin-inline:-6px;border-radius:18px}
 .row{grid-template-columns:minmax(0,1fr);gap:4px}
 .rec th{width:7em}
 }
@@ -250,37 +289,33 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
 .lead-form{margin-top:18px;text-align:left}
 .lead-form .lf-grid{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:720px){.lead-form .lf-grid.three{grid-template-columns:1fr 1fr 1fr}.lead-form .lf-grid.two{grid-template-columns:1fr 1fr}}
-.lead-form label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500;color:var(--mute,#5b6b62)}
+.lead-form label{display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:500;color:var(--mute)}
 .lead-form input,.lead-form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line,#cfd8cf);border-radius:10px;padding:11px 13px;min-height:46px;box-sizing:border-box;width:100%}
 .lead-form textarea{min-height:92px;resize:vertical}
 .lead-form input:focus,.lead-form textarea:focus{outline:3px solid var(--pen,var(--red,#b9483c));outline-offset:1px;border-color:transparent}
 .lead-form .lf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .lead-form button[type=submit]{margin-top:14px}
-.lead-form .lf-note{font-size:14px;color:var(--mute,#5b6b62);margin:10px 0 0}
+.lead-form .lf-note{font-size:15px;color:var(--mute);margin:10px 0 0}
 .lead-form .lf-msg{margin:12px 0 0;font-weight:600}
 .lead-form.sent .lf-fields{display:none}
 .lead-form.sent .lf-msg{margin:0}
 </style>
 </head>
 <body>
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="mark" href="#top">Ameya Paratkar</a>
-    <div class="links">
-      <a href="#thesis">Thesis</a><a href="#loops">Loops</a><a class="go" href="#diagnostic">Founder diagnostic</a><a href="#record">Record</a><a href="#building">Building</a><a href="#notes">Field notes</a><a href="#contact">Contact</a><a href="#tedxpune">TEDxPune</a>
-    </div>
-  </div>
-</nav>
-
-
-<header class="band hero" id="top">
+<!--HEAD-->
+<a class="sh-skip" href="#main">Skip to content</a>
+<header class="sh"><div class="sh-in"><a class="sh-mark" href="/" aria-label="Ameya Paratkar, home page"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke-width="5"><path d="M17 5A12 12 0 0 1 28.6 14" stroke="var(--coral)"/><path d="M28.9 17.5A12 12 0 0 1 20 28.6" stroke="var(--blue)"/><path d="M13.4 28.4A12 12 0 0 1 5.1 18" stroke="var(--teal)"/><path d="M5.3 14.4A12 12 0 0 1 13.7 5.5" stroke="var(--plum)"/></g><circle cx="17" cy="29" r="4" fill="var(--sun)"/></svg><span>Ameya Paratkar</span></a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-nav">Menu</button><nav id="sh-nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#thesis">Thesis</a><a href="/#loops">Work</a><a href="/#record">Record</a><a href="/#building">Building</a><a href="/#notes">Field notes</a><a href="/#tedxpune">TEDxPune</a><a href="/#contact">Contact</a><a href="/diagnostic/" class="sh-test sh-d">Founder diagnostic</a><a href="/WhizQuizFramer/" class="sh-test sh-w">WhizQuiz</a></nav></div><span class="sh-bar" aria-hidden="true"></span></header>
+<!--/HEAD-->
+<main id="main">
+<section class="band hero" id="top">
   <div class="wrap top">
     <div>
       <span class="status lab"><span class="dot" aria-hidden="true"></span>Independent. Open to consequential problems.</span>
       <h1>Enterprises don't lack signal. They lack closed loops.</h1>
       <p class="lede">I'm Ameya Paratkar. I trained as an instrumentation and control engineer, and for more than fifteen years I have used that training on enterprise software: find the signal a business already has, put it in front of the person who decides, and make sure the result feeds back. At 6sense and Bloomfire, that meant AI products for thousands of revenue and knowledge teams.</p>
       <div class="ctas">
-        <a class="btn solid" href="diagnostic/">Find your startup’s leak in 60 seconds</a>
+        <a class="btn solid" href="/diagnostic/">Find your startup’s leak in 60 seconds</a>
+        <a class="btn" href="/WhizQuizFramer/">Find where your programme drops the ball</a>
         <a class="btn" href="#loops">See the loops I closed</a>
       </div>
     </div>
@@ -302,25 +337,27 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
     <span class="key"><i class="d"></i>What it intended</span>
     <span>Move across the paper to push it off course. Closed, it finds its way back. Open it to see how most enterprise software behaves.</span>
   </div>
-</header>
+</section>
 
 <section class="band" id="thesis">
   <div class="wrap">
     <span class="lab">The thesis</span>
     <h2>Every product I have shipped closes the same four-part loop.</h2>
-    <div class="loop">
-      <div class="st"><span class="n">1</span><h3>Sensor</h3><p>Capture what is actually happening in the business, not what someone remembered to log.</p><p class="br">Breaks when the data lives in reports nobody opens.</p></div>
-      <div class="st"><span class="n">2</span><h3>Signal</h3><p>Separate what matters today from what was merely recorded.</p><p class="br">Breaks when everything is an alert, so nothing is.</p></div>
-      <div class="st"><span class="n">3</span><h3>Decision</h3><p>Deliver it where and when a person acts: the inbox, Slack, Teams, the CRM.</p><p class="br">Breaks when the answer sits in a portal nobody visits.</p></div>
-      <div class="st"><span class="n">4</span><h3>Feedback</h3><p>Learn from what they did with it, and change the system, not the user.</p><p class="br">Breaks when teams ship, celebrate and never measure use.</p></div>
+    <p class="intro jsonly">The ball is your business learning. Tap a step to break it, and tap it again to mend it.</p>
+    <div class="track jsonly" id="track"></div>
+    <p class="state tstate jsonly" id="trackState" role="status"></p>
+    <div class="loop" id="parts">
+      <div class="st" style="--pen:var(--teal)"><span class="n">1</span><h3>Sensor</h3><p>Capture what is actually happening in the business, not what someone remembered to log.</p><p class="br">Breaks when the data lives in reports nobody opens.</p></div>
+      <div class="st" style="--pen:var(--gold)"><span class="n">2</span><h3>Signal</h3><p>Separate what matters today from what was merely recorded.</p><p class="br">Breaks when everything is an alert, so nothing is.</p></div>
+      <div class="st" style="--pen:var(--coral)"><span class="n">3</span><h3>Decision</h3><p>Deliver it where and when a person acts: the inbox, Slack, Teams, the CRM.</p><p class="br">Breaks when the answer sits in a portal nobody visits.</p></div>
+      <div class="st" style="--pen:var(--plum)"><span class="n">4</span><h3>Feedback</h3><p>Learn from what they did with it, and change the system, not the user.</p><p class="br">Breaks when teams ship, celebrate and never measure use.</p></div>
     </div>
-    <div class="ret" aria-hidden="true"><svg viewBox="0 0 1000 46" preserveAspectRatio="none"><path d="M875 4 V30 H125 V8" fill="none" stroke="var(--pen)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M117 14 L125 4 L133 14" fill="none" stroke="var(--pen)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
     <div class="beliefs">
       <div><blockquote>Most AI copilots are open loops.</blockquote><p>They answer, but nothing they learn from the answer reaches the next one. Accuracy is a launch metric. Loop gain is the business metric.</p></div>
       <div><blockquote>Adoption is a control problem, not a training problem.</blockquote><p>When usage drifts, more enablement sessions rarely fix it. Moving the signal closer to the moment of decision usually does.</p></div>
       <div><blockquote>The best interface is the one already open.</blockquote><p>People live in five tools. A product that waits to be visited competes with all five. One that arrives inside them does not.</p></div>
     </div>
-    <div class="cta"><p>Is your startup running an open loop? Find the leak in 60 seconds.</p><div class="ctas"><a class="btn solid" href="diagnostic/">Find my leak</a><a class="btn" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
+    <div class="cta"><p>Is your startup running an open loop? Find the leak in 60 seconds.</p><div class="ctas"><a class="btn solid" href="/diagnostic/">Find my leak</a><a class="btn" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
   </div>
 </section>
 
@@ -329,7 +366,7 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
     <span class="lab">Proof of work</span>
     <h2>Three loops I closed, and what moved.</h2>
 
-    <article class="case">
+    <article class="case" data-fold style="--pen:var(--coral)">
       <div class="who"><div class="big">+34%</div><h3>Bloomfire</h3><span class="m">Senior Product Manager, AI. 2025 to 2026</span></div>
       <table class="rec"><tbody>
         <tr><th>Setpoint</th><td>Make a company's knowledge answerable in conversation, wherever its people work.</td></tr>
@@ -339,7 +376,7 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
       </tbody></table>
     </article>
 
-    <article class="case">
+    <article class="case" data-fold style="--pen:var(--blue)">
       <div class="who"><div class="big">15,000+</div><h3>6sense</h3><span class="m">Product Manager, Revenue AI. 2021 to 2025</span><p class="quote">“A Christmas gift that comes daily.”</p><span class="m">How customers described the alerts</span></div>
       <table class="rec"><tbody>
         <tr><th>Setpoint</th><td>Two more meetings on every BDR's calendar each week, on top of what they already booked.</td></tr>
@@ -349,7 +386,7 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
       </tbody></table>
     </article>
 
-    <article class="case">
+    <article class="case" data-fold style="--pen:var(--teal)">
       <div class="who"><div class="big">+32%</div><h3>Whizible</h3><span class="m">Product strategy and business. 2019 to 2021</span></div>
       <table class="rec"><tbody>
         <tr><th>Setpoint</th><td>Delivery leaders in services firms get fast answers from their own project and resource data.</td></tr>
@@ -369,13 +406,13 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
     <p class="intro">Six taps, sixty seconds, no sign-up. Answer six questions about your actual week, watch the pipe fill, and find the one leak quietly costing you deals. Then fix it with three moves.</p>
     <div class="diag">
       <div class="panel dpanel">
-        <svg class="tpipe" viewBox="0 0 400 104" role="img" aria-label="A five-section pipe: your week, pitch, follow-up, closing, building. Water flows through the first two and drips out at follow-up."><rect x="0" y="22" width="16" height="14" fill="var(--ink)"/><rect x="384" y="22" width="16" height="14" fill="var(--ink)"/><rect x="17.0" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="19.0" y="16" width="64.4" height="26" rx="5" fill="var(--water)"/><text x="51.2" y="100" text-anchor="middle" class="plbl">Your week</text><rect x="91.4" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="93.4" y="16" width="64.4" height="26" rx="5" fill="var(--water)"/><rect x="85.4" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="125.6" y="100" text-anchor="middle" class="plbl">Pitch</text><rect x="165.8" y="14" width="68.4" height="30" rx="7" fill="var(--tint)" stroke="var(--pen)" stroke-width="2"/><rect x="167.8" y="16" width="35.4" height="26" rx="5" fill="var(--water)"/><rect x="159.8" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="200.0" y="100" text-anchor="middle" class="plbl hit">Follow-up</text><rect x="240.2" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="234.2" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="274.4" y="100" text-anchor="middle" class="plbl">Closing</text><rect x="314.6" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="308.6" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="348.8" y="100" text-anchor="middle" class="plbl">Building</text><path class="drip" d="M200.0 47C197.6 54.2 194.0 56.6 194.0 60.2a6 6 0 0 0 12 0C206.0 56.6 202.4 54.2 200.0 47z" fill="var(--pen)"/></svg>
-        <a class="btn solid" href="diagnostic/">Find my leak in 60 seconds</a>
+        <svg class="tpipe" id="tpipe" viewBox="0 0 400 104" role="img" aria-label="A five-section pipe: your week, pitch, follow-up, closing, building. Water flows through the first two and drips out at follow-up."><rect x="0" y="22" width="16" height="14" fill="var(--ink)"/><rect x="384" y="22" width="16" height="14" fill="var(--ink)"/><rect x="17.0" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="19.0" y="16" width="64.4" height="26" rx="5" fill="var(--water)"/><text x="51.2" y="100" text-anchor="middle" class="plbl">Your week</text><rect x="91.4" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="93.4" y="16" width="64.4" height="26" rx="5" fill="var(--water)"/><rect x="85.4" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="125.6" y="100" text-anchor="middle" class="plbl">Pitch</text><rect x="165.8" y="14" width="68.4" height="30" rx="7" fill="var(--tint)" stroke="var(--pen)" stroke-width="2"/><rect x="167.8" y="16" width="35.4" height="26" rx="5" fill="var(--water)"/><rect x="159.8" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="200.0" y="100" text-anchor="middle" class="plbl hit">Follow-up</text><rect x="240.2" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="234.2" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="274.4" y="100" text-anchor="middle" class="plbl">Closing</text><rect x="314.6" y="14" width="68.4" height="30" rx="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="308.6" y="10" width="6" height="38" rx="2" fill="var(--ink)"/><text x="348.8" y="100" text-anchor="middle" class="plbl">Building</text><path class="drip" d="M200.0 47C197.6 54.2 194.0 56.6 194.0 60.2a6 6 0 0 0 12 0C206.0 56.6 202.4 54.2 200.0 47z" fill="var(--pen)"/></svg>
+        <a class="btn solid" href="/diagnostic/">Find my leak in 60 seconds</a>
         <p class="small">No sign-up needed. Built for pre-Series A founders.</p>
       </div>
       <div>
         <h3>The five leaks it finds</h3>
-        <ul class="leaks">
+        <ul class="leaks" id="leaks">
           <li><b>Busy Week, Thin Pipeline.</b> Full days, very little of them spent selling.</li>
           <li><b>The Fuzzy Pitch.</b> People nod, but can't repeat what you do.</li>
           <li><b>The Demo Graveyard.</b> Great demos, then silence.</li>
@@ -395,25 +432,40 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
   </div>
 </section>
 
+<section class="band" id="whizquiz">
+  <div class="wrap">
+    <div class="wq">
+      <div class="wqp"><svg id="wqloop" role="group" aria-label="A loop of seven practices. Tap one to change it."></svg></div>
+      <div class="wqt">
+        <span class="lab">WhizQuiz, for people who run programmes</span>
+        <h2>Where does your programme drop the ball?</h2>
+        <p>Seven practices keep a programme rolling. Tap any piece of the loop to take it away, and watch what the ball does.</p>
+        <p class="state" id="wqState" role="status"></p>
+        <div class="ctas"><a class="btn solid" href="/WhizQuizFramer/">Take the seven-question test</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="record">
   <div class="wrap">
     <span class="lab">The full recording</span>
     <h2>15+ years, one trace.</h2>
-    <div class="trace">
-      <div class="row now"><span class="y">2026 on</span><div><h3>Independent</h3><p>Product and go-to-market leadership for software teams, run from Pune through Indo ASEAN Business Advisory, an empanelled vendor with Infosys Pune.</p>
+    <div class="filter jsonly" id="filter" role="group" aria-label="Show my record by role"></div>
+    <div class="trace" id="rows">
+      <div class="row now" data-role="engineer seller product convener" style="--pen:var(--plum)"><span class="y">2026 on</span><div><h3>Independent</h3><p>Product and go-to-market leadership for software teams, run from Pune through Indo ASEAN Business Advisory, an empanelled vendor with Infosys Pune.</p>
         <ul class="bul">
           <li>Built <a href="https://www.upstride.solutions" rel="noopener">Upstride</a>: timesheets your team will actually fill in, for a dollar a head.</li>
           <li>Fractional CPO for <a href="https://www.whizible.com" rel="noopener">Whizible</a>.</li>
           <li>Fractional CPO for <a href="https://www.devnco.co" rel="noopener">Devnco</a>.</li>
           <li>HoD of The Department of Sales community.</li>
         </ul></div></div>
-      <div class="row"><span class="y">2025 to 2026</span><div><h3>Bloomfire</h3><p>Senior Product Manager, AI. Next-generation Ask AI for enterprise knowledge management.</p></div></div>
-      <div class="row"><span class="y">2021 to 2025</span><div><h3>6sense</h3><p>Product Manager. AI signals, integrations and notifications for Revenue AI for Sales.</p></div></div>
-      <div class="row"><span class="y">2019 to 2021</span><div><h3>Whizible</h3><p>Sold as a BDR and AE while scaling the business from zero to ten, then led product strategy. Built SCRUM for Sales, a working rhythm for revenue teams.</p></div></div>
-      <div class="row"><span class="y">2017 on</span><div><h3><a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a></h3><p>Licensee and organiser. Nine years of convening the city's ideas.</p>
+      <div class="row" data-role="product" style="--pen:var(--coral)"><span class="y">2025 to 2026</span><div><h3>Bloomfire</h3><p>Senior Product Manager, AI. Next-generation Ask AI for enterprise knowledge management.</p></div></div>
+      <div class="row" data-role="product" style="--pen:var(--blue)"><span class="y">2021 to 2025</span><div><h3>6sense</h3><p>Product Manager. AI signals, integrations and notifications for Revenue AI for Sales.</p></div></div>
+      <div class="row" data-role="seller product" style="--pen:var(--teal)"><span class="y">2019 to 2021</span><div><h3>Whizible</h3><p>Sold as a BDR and AE while scaling the business from zero to ten, then led product strategy. Built SCRUM for Sales, a working rhythm for revenue teams.</p></div></div>
+      <div class="row" data-role="convener" style="--pen:var(--coral)"><span class="y">2017 on</span><div><h3><a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a></h3><p>Licensee and organiser. Nine years of convening the city's ideas.</p>
         <ul class="bul"><li>Built <a href="https://play.google.com/store/apps/details?id=com.tedxpune.community&amp;pcampaignid=web_share" rel="noopener">Tribe</a>, the community app that keeps <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> attendees connected after the event.</li></ul></div></div>
-      <div class="row"><span class="y">Earlier</span><div><h3>Engineer, builder, seller</h3><p>Instrumentation and control engineering. Developer in Salesforce and bespoke SaaS. Product development at PPS Energy Solutions; business development at Ethosh Digital; Product Manager at TechNex Technologies on HarvestGrid, a platform digitising the agricultural value chain.</p></div></div>
+      <div class="row" data-role="engineer seller product" style="--pen:var(--gold)"><span class="y">Earlier</span><div><h3>Engineer, builder, seller</h3><p>Instrumentation and control engineering. Developer in Salesforce and bespoke SaaS. Product development at PPS Energy Solutions; business development at Ethosh Digital; Product Manager at TechNex Technologies on HarvestGrid, a platform digitising the agricultural value chain.</p></div></div>
     </div>
     <p class="sectors">Products shipped to Fortune 100 and Fortune 500 enterprises across banking and financial services, IT services, healthcare, education technology and manufacturing.</p>
     <div class="cta"><p>Want the story behind any of these chapters?</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
@@ -425,10 +477,10 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
     <span class="lab">Why the combination matters</span>
     <h2>I have sat in every chair around the revenue loop.</h2>
     <div class="grid4">
-      <div class="card"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16"/><path d="M22 22 L32 14"/><path d="M8 22h4M32 22h4M22 8v4"/></svg><h3>Engineer</h3><p>Trained to measure, filter and correct. I still think in sensors, noise and loop gain, and I can read the code.</p></div>
-      <div class="card"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 34 L16 24 L24 30 L38 12"/><path d="M30 12h8v8"/></svg><h3>Seller</h3><p>Carried the number as a BDR and AE. I know what a rep's day costs, so I design for the calendar, not the demo.</p></div>
-      <div class="card"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="9" width="30" height="22" rx="3"/><path d="M15 37h14M22 31v6M13 20l5 4 9-8"/></svg><h3>Product leader</h3><p>Took AI from zero to one twice inside venture-scale SaaS, from discovery framework to integrations to adoption.</p></div>
-      <div class="card"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="15" r="6"/><circle cx="10" cy="30" r="4"/><circle cx="34" cy="30" r="4"/><path d="M14 36c2-5 5-7 8-7s6 2 8 7"/></svg><h3>Convener</h3><p>Nine years running <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a>, curating its speakers, and moderating at ProductTank Pune. I know how to get a room to change its mind.</p></div>
+      <div class="card" style="--pen:var(--gold)"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16"/><path d="M22 22 L32 14"/><path d="M8 22h4M32 22h4M22 8v4"/></svg><h3>Engineer</h3><p>Trained to measure, filter and correct. I still think in sensors, noise and loop gain, and I can read the code.</p><a class="more" href="#record" data-chair="engineer">See it in my record</a></div>
+      <div class="card" style="--pen:var(--teal)"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 34 L16 24 L24 30 L38 12"/><path d="M30 12h8v8"/></svg><h3>Seller</h3><p>Carried the number as a BDR and AE. I know what a rep's day costs, so I design for the calendar, not the demo.</p><a class="more" href="#record" data-chair="seller">See it in my record</a></div>
+      <div class="card" style="--pen:var(--blue)"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="9" width="30" height="22" rx="3"/><path d="M15 37h14M22 31v6M13 20l5 4 9-8"/></svg><h3>Product leader</h3><p>Took AI from zero to one twice inside venture-scale SaaS, from discovery framework to integrations to adoption.</p><a class="more" href="#record" data-chair="product">See it in my record</a></div>
+      <div class="card" style="--pen:var(--coral)"><svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="15" r="6"/><circle cx="10" cy="30" r="4"/><circle cx="34" cy="30" r="4"/><path d="M14 36c2-5 5-7 8-7s6 2 8 7"/></svg><h3>Convener</h3><p>Nine years running <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a>, curating its speakers, and moderating at ProductTank Pune. I know how to get a room to change its mind.</p><a class="more" href="#record" data-chair="convener">See it in my record</a></div>
     </div>
     <div class="cta"><p>Need someone who has sat in every chair?</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
   </div>
@@ -440,9 +492,9 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
     <h2>I still build with my own hands.</h2>
     <p class="intro">A product leader who cannot ship a prototype in a weekend now negotiates with reality second-hand. These were built with Lovable and Claude Code, and they are in use.</p>
     <div class="grid3">
-      <div class="card"><span class="lab">Live on Android</span><h3><a href="https://play.google.com/store/apps/details?id=com.tedxpune.community&amp;pcampaignid=web_share" rel="noopener">TEDxPune Tribe</a></h3><p>A community app that keeps <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a>'s attendees talking and building long after the event ends. Plus the <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> website.</p></div>
-      <div class="card"><span class="lab">Micro-SaaS, live</span><h3><a href="https://www.upstride.solutions" rel="noopener">upstride</a></h3><p>Project, timesheet and resource management for small and mid-sized teams: approvals, skills and leave tied to planning, HRMS sync, planned-versus-actual reports. Priced at $1 per user per month. The enterprise PSA loop I worked on at Whizible, rebuilt alone for teams that enterprise tools price out.</p></div>
-      <div class="card"><span class="lab">AI tools for revenue teams</span><h3>Skills for BDRs</h3><p>An ICP qualifier with a structured scorecard, email writers, and a coaching program for Indian BDRs selling technology into the US, benchmarked on San Francisco Series B teams.</p></div>
+      <div class="card" style="--pen:var(--coral)"><span class="lab">Live on Android</span><h3><a href="https://play.google.com/store/apps/details?id=com.tedxpune.community&amp;pcampaignid=web_share" rel="noopener">TEDxPune Tribe</a></h3><p>A community app that keeps <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a>'s attendees talking and building long after the event ends. Plus the <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> website.</p></div>
+      <div class="card" style="--pen:var(--blue)"><span class="lab">Micro-SaaS, live</span><h3><a href="https://www.upstride.solutions" rel="noopener">upstride</a></h3><p>Project, timesheet and resource management for small and mid-sized teams: approvals, skills and leave tied to planning, HRMS sync, planned-versus-actual reports. Priced at $1 per user per month. The enterprise PSA loop I worked on at Whizible, rebuilt alone for teams that enterprise tools price out.</p></div>
+      <div class="card" style="--pen:var(--plum)"><span class="lab">AI tools for revenue teams</span><h3>Skills for BDRs</h3><p>An ICP qualifier with a structured scorecard, email writers, and a coaching program for Indian BDRs selling technology into the US, benchmarked on San Francisco Series B teams.</p></div>
     </div>
     <div class="cta"><p>Have something worth building? Let’s build it.</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
   </div>
@@ -454,9 +506,9 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
     <h2>What the work taught me, usually the hard way.</h2>
     <p class="intro">Three loops I left open, and how we closed them. When humans are in the loop, humans make mistakes. That is not the failure. Not feeding the mistake back into the product is.</p>
     <div class="notes">
-      <div class="note fnote"><div><span class="lab">6sense, 2021 to 2025</span><h3>Open loop: great signal, no receiver.</h3></div><ul class="bul"><li>After the Slintel merger, V1 shipped with some of the best signals in sales intelligence, poured straight into the old dashboards. We were proud. Adoption didn’t budge.</li><li>The diagnosis was humbling: we had built a firehose and called it insight. Show a rep everything and you’ve told them nothing.</li><li>So the dashboard learned to ask “who’s looking?” BDRs got neglected accounts, slipping traction and the next action. AEs got deal velocity: value, age, meetings, people and the case studies in play.</li><li>Reps knew the CRM was stale before we did, so we gave them a happy path to flag bad records straight to their admins. The humans became the sensor.</li><li>We stopped skimming feedback forms, got on the calls, took every one apart line by line, and shipped the low-effort, high-impact fixes first. Adoption came back. Lesson: the team owns the excitement, the customer owns the verdict. Invite them early.</li></ul></div>
-      <div class="note fnote"><div><span class="lab">Bloomfire, 2025 to 2026</span><h3>Open loop: perfect answers, arriving after everyone left.</h3></div><ul class="bul"><li>We gave our agentic AI, later named Synapse, multimodal reasoning and a thinking mode. Serious muscle.</li><li>Then nearly every prospect opened with the same question: “Does it work in Slack, Teams, Salesforce?” It didn’t. Banks and fintechs wanted it inside their own portals. Couldn’t do that either.</li><li>We were tuning for accuracy. Customers were tuning for speed. A good answer in seconds beat a perfect one in two minutes, every time.</li><li>So we flipped the order: integrations and embedding first, accuracy improved step by step after. Adoption across BFSI customers rose 34% within six months.</li><li>Lesson: conversational AI doesn’t replace the expert in the loop. It gets them to the right shelf faster, and lets them do the rest.</li></ul></div>
-      <div class="note fnote"><div><span class="lab">Whizible, 2019 to 2021</span><h3>Open loop: records in, decisions never out.</h3></div><ul class="bul"><li>I sold it, built it and iterated it, years before LLMs, armed with deep PMI and project-management know-how.</li><li>We built a superb system of record: one version of the truth. Decision-makers still had to read it all, weigh the options and decide alone. We’d added hours to the very people we meant to save time for.</li><li>And the timesheet, the thing meant to measure time, was quietly eating it.</li><li>We rebuilt it as a system of intelligence: dashboards that point to a decision, chatbots where the questions happen, and time reporting inside the tools people already use, in under three minutes.</li><li>Voluntary time declaration, rewarded for efficiency: leaders hit their profitable-delivery goals, employees filled timesheets and went home on time, and the client’s EBITDA rose about 12%. Lesson: study the jobs to be done, and the majority of the people actually doing them.</li></ul></div>
+      <div class="note fnote" data-fold style="--pen:var(--blue)"><div><span class="lab">6sense, 2021 to 2025</span><h3>Open loop: great signal, no receiver.</h3></div><ul class="bul"><li>After the Slintel merger, V1 shipped with some of the best signals in sales intelligence, poured straight into the old dashboards. We were proud. Adoption didn’t budge.</li><li>The diagnosis was humbling: we had built a firehose and called it insight. Show a rep everything and you’ve told them nothing.</li><li>So the dashboard learned to ask “who’s looking?” BDRs got neglected accounts, slipping traction and the next action. AEs got deal velocity: value, age, meetings, people and the case studies in play.</li><li>Reps knew the CRM was stale before we did, so we gave them a happy path to flag bad records straight to their admins. The humans became the sensor.</li><li>We stopped skimming feedback forms, got on the calls, took every one apart line by line, and shipped the low-effort, high-impact fixes first. Adoption came back. Lesson: the team owns the excitement, the customer owns the verdict. Invite them early.</li></ul></div>
+      <div class="note fnote" data-fold style="--pen:var(--coral)"><div><span class="lab">Bloomfire, 2025 to 2026</span><h3>Open loop: perfect answers, arriving after everyone left.</h3></div><ul class="bul"><li>We gave our agentic AI, later named Synapse, multimodal reasoning and a thinking mode. Serious muscle.</li><li>Then nearly every prospect opened with the same question: “Does it work in Slack, Teams, Salesforce?” It didn’t. Banks and fintechs wanted it inside their own portals. Couldn’t do that either.</li><li>We were tuning for accuracy. Customers were tuning for speed. A good answer in seconds beat a perfect one in two minutes, every time.</li><li>So we flipped the order: integrations and embedding first, accuracy improved step by step after. Adoption across BFSI customers rose 34% within six months.</li><li>Lesson: conversational AI doesn’t replace the expert in the loop. It gets them to the right shelf faster, and lets them do the rest.</li></ul></div>
+      <div class="note fnote" data-fold style="--pen:var(--teal)"><div><span class="lab">Whizible, 2019 to 2021</span><h3>Open loop: records in, decisions never out.</h3></div><ul class="bul"><li>I sold it, built it and iterated it, years before LLMs, armed with deep PMI and project-management know-how.</li><li>We built a superb system of record: one version of the truth. Decision-makers still had to read it all, weigh the options and decide alone. We’d added hours to the very people we meant to save time for.</li><li>And the timesheet, the thing meant to measure time, was quietly eating it.</li><li>We rebuilt it as a system of intelligence: dashboards that point to a decision, chatbots where the questions happen, and time reporting inside the tools people already use, in under three minutes.</li><li>Voluntary time declaration, rewarded for efficiency: leaders hit their profitable-delivery goals, employees filled timesheets and went home on time, and the client’s EBITDA rose about 12%. Lesson: study the jobs to be done, and the majority of the people actually doing them.</li></ul></div>
     </div>
     <div class="cta"><p>Learned something the hard way too? Let’s trade notes.</p><div class="ctas"><a class="btn solid" href="mailto:ameya@iaba.org.in">Email me</a><a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">Connect on LinkedIn</a></div></div>
   </div>
@@ -466,12 +518,13 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
   <div class="wrap">
     <span class="lab">Where I am useful</span>
     <h2>Bring me the loop that won't close.</h2>
+    <p class="intro jsonly">Tick what sounds like you. It goes straight into your note to me.</p>
     <div class="ask">
       <ul>
-        <li>Your AI feature shipped, the demo was great, and usage is flat.</li>
-        <li>Your data is rich, your signals are accurate, and your reps still ignore them.</li>
-        <li>Your knowledge is written down, and nobody can find it when it counts.</li>
-        <li>You build in India or ASEAN, sell to the US, and product and go-to-market are drifting apart.</li>
+        <li><label><input type="checkbox" class="pick"><span>Your AI feature shipped, the demo was great, and usage is flat.</span></label></li>
+        <li><label><input type="checkbox" class="pick"><span>Your data is rich, your signals are accurate, and your reps still ignore them.</span></label></li>
+        <li><label><input type="checkbox" class="pick"><span>Your knowledge is written down, and nobody can find it when it counts.</span></label></li>
+        <li><label><input type="checkbox" class="pick"><span>You build in India or ASEAN, sell to the US, and product and go-to-market are drifting apart.</span></label></li>
       </ul>
       <div>
         <div class="mode"><b>Lead</b><span>Senior or principal product leadership for enterprise AI, fully remote, any time zone.</span></div>
@@ -480,7 +533,7 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
         <div class="ctas">
           <a class="btn solid" href="mailto:ameya@iaba.org.in">Email ameya@iaba.org.in</a>
           <a class="btn" href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">LinkedIn</a>
-          <a class="btn" href="diagnostic/">Take the founder diagnostic</a>
+          <a class="btn" href="/diagnostic/">Take the founder diagnostic</a>
         </div>
         <form class="lead-form" data-tab="Website" data-thanks="I read every note myself and will reply from ameya@iaba.org.in.">
  <p style="margin:0 0 12px;font-weight:600">Or leave your details and the loop you want closed.</p>
@@ -516,16 +569,16 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
     </div>
     <h3 class="sub">From the audience to running the room</h3>
     <div class="loop">
-      <div class="st"><span class="n">1</span><h3>Attendee</h3><p>Sat in the audience at the Grand Hyatt, and asked to join the team that same year.</p></div>
-      <div class="st"><span class="n">2</span><h3>Volunteer</h3><p>An essay, an interview, in-person meetings. Then daily Facebook posts, arranging chairs, coordinating speakers: whatever came, delivered as committed.</p></div>
-      <div class="st"><span class="n">3</span><h3>Co-organiser</h3><p>Spotted by Ashwin Naik and fellow licensees. Built new teams, set up the coordination mechanism and took on partnerships.</p></div>
-      <div class="st"><span class="n">4</span><h3>Licensee and curator</h3><p>Partnerships, community and curation, with Salons through the year building momentum for the main stage.</p></div>
+      <div class="st" style="--pen:var(--teal)"><span class="n">1</span><h3>Attendee</h3><p>Sat in the audience at the Grand Hyatt, and asked to join the team that same year.</p></div>
+      <div class="st" style="--pen:var(--gold)"><span class="n">2</span><h3>Volunteer</h3><p>An essay, an interview, in-person meetings. Then daily Facebook posts, arranging chairs, coordinating speakers: whatever came, delivered as committed.</p></div>
+      <div class="st" style="--pen:var(--blue)"><span class="n">3</span><h3>Co-organiser</h3><p>Spotted by Ashwin Naik and fellow licensees. Built new teams, set up the coordination mechanism and took on partnerships.</p></div>
+      <div class="st" style="--pen:var(--coral)"><span class="n">4</span><h3>Licensee and curator</h3><p>Partnerships, community and curation, with Salons through the year building momentum for the main stage.</p></div>
     </div>
     <div class="grid4">
-      <div class="card"><span class="lab">Sponsorships and partnerships</span><h3>Value without bending a rule</h3><p>Cash and in-kind partners, each with deliverables agreed with their leadership and delivered by the team, inside TEDx's strict brand rules. Infosys and The Origin Workspaces have given us the space to work, debate, critique and become friends for close to a decade.</p></div>
-      <div class="card"><span class="lab">Speaker curation</span><h3>No nominations, ever</h3><p>An in-house team hunts for speakers: theme first, then ideas, then the people who can carry them, then the work of drawing the idea out. I set the curatorial lens with Ashwin Naik, Dipti Divekar and Vandana Saxena; Jill Sheldaker and Nancy Katiyal joined for 2026.</p></div>
-      <div class="card"><span class="lab">Team building</span><h3>Momentum without a salary</h3><p>Thirty volunteers, no pay, real deadlines. Logic and storytelling keep energy and creativity high. Attendees regularly tell us our volunteers are the best-informed they meet at any event.</p></div>
-      <div class="card"><span class="lab">Community and tech</span><h3>A stage that keeps talking</h3><p>15,000+ people across WhatsApp, email, LinkedIn and Instagram, with Salons and meetups between main events. I built the <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> website and the <a href="https://play.google.com/store/apps/details?id=com.tedxpune.community&amp;pcampaignid=web_share" rel="noopener">Tribe</a> community app so the conversation continues after the lights go down.</p></div>
+      <div class="card" style="--pen:var(--teal)"><span class="lab">Sponsorships and partnerships</span><h3>Value without bending a rule</h3><p>Cash and in-kind partners, each with deliverables agreed with their leadership and delivered by the team, inside TEDx's strict brand rules. Infosys and The Origin Workspaces have given us the space to work, debate, critique and become friends for close to a decade.</p></div>
+      <div class="card" style="--pen:var(--plum)"><span class="lab">Speaker curation</span><h3>No nominations, ever</h3><p>An in-house team hunts for speakers: theme first, then ideas, then the people who can carry them, then the work of drawing the idea out. I set the curatorial lens with Ashwin Naik, Dipti Divekar and Vandana Saxena; Jill Sheldaker and Nancy Katiyal joined for 2026.</p></div>
+      <div class="card" style="--pen:var(--gold)"><span class="lab">Team building</span><h3>Momentum without a salary</h3><p>Thirty volunteers, no pay, real deadlines. Logic and storytelling keep energy and creativity high. Attendees regularly tell us our volunteers are the best-informed they meet at any event.</p></div>
+      <div class="card" style="--pen:var(--blue)"><span class="lab">Community and tech</span><h3>A stage that keeps talking</h3><p>15,000+ people across WhatsApp, email, LinkedIn and Instagram, with Salons and meetups between main events. I built the <a class="tx" href="https://www.tedxpune.com" rel="noopener">TEDxPune</a> website and the <a href="https://play.google.com/store/apps/details?id=com.tedxpune.community&amp;pcampaignid=web_share" rel="noopener">Tribe</a> community app so the conversation continues after the lights go down.</p></div>
     </div>
     <h3 class="sub tsub">Partners I brought in and nurtured</h3>
     <ul class="chips"><li>Infosys</li><li>Barclays</li><li>Cummins</li><li>Datamato</li><li>Devnco</li><li>Apisdor</li><li>DailyObjects</li><li>Dunzo</li><li>True Elements</li><li>Colombian Brew</li><li>The Origin Workspaces</li><li>Marigold Banquets N Conventions</li></ul>
@@ -545,15 +598,11 @@ footer a{text-decoration-color:var(--pen);text-underline-offset:3px}
 </section>
 
 
-<footer>
-  <div class="wrap">
-    <span>Ameya Paratkar, Pune</span>
-    <span><a href="mailto:ameya@iaba.org.in">ameya@iaba.org.in</a> and <a href="https://www.linkedin.com/in/ameyaparatkar" rel="noopener">linkedin.com/in/ameyaparatkar</a></span>
-    <span><a href="diagnostic/">Founder diagnostic: where is your startup leaking?</a></span>
-    <span><a href="whizquiz/" rel="noopener">WhizQuiz: the Open Loop Test for project leaders</a></span>
-    <span>Designed and built with Claude. The trace above is live.</span>
-  </div>
-</footer>
+</main>
+<!--FOOT-->
+<footer class="sf"><div class="sf-in"><div><p class="sf-name">Ameya Paratkar</p><p>Closing the loop between the signal a business has and the decisions it makes. Pune, India.</p></div><div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/diagnostic/">Founder diagnostic</a></li><li><a href="/WhizQuizFramer/">WhizQuiz</a></li></ul></div><div><h2>On the home page</h2><ul><li><a href="/#loops">Three loops I closed</a></li><li><a href="/#record">15+ years, one trace</a></li><li><a href="/#building">What I build</a></li><li><a href="/#notes">Field notes</a></li><li><a href="/#tedxpune">TEDxPune</a></li></ul></div><div><h2>Reach me</h2><ul><li><a href="mailto:ameya@iaba.org.in">ameya@iaba.org.in</a></li><li><a href="https://www.linkedin.com/in/ameyaparatkar">LinkedIn</a></li><li><a href="https://www.whizible.com/">Whizible</a></li><li><a href="https://www.upstride.solutions">upstride</a></li><li><a href="https://www.tedxpune.com">TEDxPune</a></li></ul></div></div><div class="sf-end"><a href="#main">Back to top</a><span>Designed and built with Claude.</span></div></footer>
+<script src="/shared/site.js"></script>
+<!--/FOOT-->
 
 <script>
 {
@@ -686,5 +735,6 @@ document.addEventListener('submit',async function(e){
   }
 });
 </script>
+<script src="/shared/home.js"></script>
 </body>
 </html>

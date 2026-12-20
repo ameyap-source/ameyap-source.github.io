@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>This page dropped the ball | Ameya Paratkar</title>
+<script>
+document.documentElement.classList.add("js");
+/* Addresses here are case-sensitive, so send near misses to the right page. */
+(function(){var m={"diagnostic":"/diagnostic/","whizquiz":"/whizquiz/","whizquizframer":"/WhizQuizFramer/"},k=location.pathname.toLowerCase().replace(/\/+|index\.html$/g,"");
+if(m[k]&&m[k]!==location.pathname)location.replace(m[k]+location.search+location.hash)})();
+</script>
+<link rel="icon" href="/shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/site.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2b57a6;font:400 18px/1.55 var(--f)}
+.nf{min-height:calc(100svh - 72px);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,72px);align-items:center;max-width:1200px;margin:0 auto;padding:24px max(5vw,20px) 56px}
+.nf h1{margin:0;font:700 clamp(36px,5vw,64px)/1.03 var(--f);letter-spacing:-.025em;text-wrap:balance}
+.nf p{margin:18px 0 0;max-width:44ch}.nf .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.nf .row a{display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:10px;border:2px solid #fff;color:#fff;font-weight:600;text-decoration:none}
+.nf .row a:first-child{background:var(--sun);border-color:var(--sun);color:#1b2440}.nf .row a:hover{background:#fff;border-color:#fff;color:#2b57a6}
+.nf a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(max-width:760px){.nf{grid-template-columns:1fr;align-content:start}.nf svg{max-height:40svh}}
+</style>
+</head>
+<body>
+<!--HEAD-->
+<a class="sh-skip" href="#main">Skip to content</a>
+<header class="sh"><div class="sh-in"><a class="sh-mark" href="/" aria-label="Ameya Paratkar, home page"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke-width="5"><path d="M17 5A12 12 0 0 1 28.6 14" stroke="var(--coral)"/><path d="M28.9 17.5A12 12 0 0 1 20 28.6" stroke="var(--blue)"/><path d="M13.4 28.4A12 12 0 0 1 5.1 18" stroke="var(--teal)"/><path d="M5.3 14.4A12 12 0 0 1 13.7 5.5" stroke="var(--plum)"/></g><circle cx="17" cy="29" r="4" fill="var(--sun)"/></svg><span>Ameya Paratkar</span></a><a class="sh-pill" href="/">Home</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-nav">Menu</button><nav id="sh-nav" aria-label="Main"><a href="/">Home</a><a href="/#thesis">Thesis</a><a href="/#loops">Work</a><a href="/#record">Record</a><a href="/#building">Building</a><a href="/#notes">Field notes</a><a href="/#tedxpune">TEDxPune</a><a href="/#contact">Contact</a><a href="/diagnostic/" class="sh-test sh-d">Founder diagnostic</a><a href="/WhizQuizFramer/" class="sh-test sh-w">WhizQuiz</a></nav></div><span class="sh-bar" aria-hidden="true"></span></header>
+<!--/HEAD-->
+<main id="main" class="nf">
+  <div><svg id="lost" role="group" aria-label="A loop with a missing piece. Tap the gap to mend it."></svg></div>
+  <div><h1>This page dropped the ball.</h1>
+  <p id="say" role="status">The address doesn’t lead anywhere. It may have a typo, or the page may have moved.</p>
+  <div class="row"><a href="/">Go to the home page</a><a href="/diagnostic/">Founder diagnostic</a><a href="/WhizQuizFramer/">WhizQuiz</a></div></div>
+</main>
+<!--FOOT-->
+<footer class="sf"><div class="sf-in"><div><p class="sf-name">Ameya Paratkar</p><p>Closing the loop between the signal a business has and the decisions it makes. Pune, India.</p></div><div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/diagnostic/">Founder diagnostic</a></li><li><a href="/WhizQuizFramer/">WhizQuiz</a></li></ul></div><div><h2>On the home page</h2><ul><li><a href="/#loops">Three loops I closed</a></li><li><a href="/#record">15+ years, one trace</a></li><li><a href="/#building">What I build</a></li><li><a href="/#notes">Field notes</a></li><li><a href="/#tedxpune">TEDxPune</a></li></ul></div><div><h2>Reach me</h2><ul><li><a href="mailto:ameya@iaba.org.in">ameya@iaba.org.in</a></li><li><a href="https://www.linkedin.com/in/ameyaparatkar">LinkedIn</a></li><li><a href="https://www.whizible.com/">Whizible</a></li><li><a href="https://www.upstride.solutions">upstride</a></li><li><a href="https://www.tedxpune.com">TEDxPune</a></li></ul></div></div><div class="sf-end"><a href="#main">Back to top</a><span>Designed and built with Claude.</span></div></footer>
+<script src="/shared/site.js"></script>
+<!--/FOOT-->
+<script>
+
+mountLoop(document.getElementById("lost"),{names:["Home","Work","Record","This page","Notes","TEDxPune","Contact"],scores:[2,2,2,0,2,2,2],onfall:k=>{if(k<0){document.getElementById("say").textContent="Mended. The page still isn’t here, but the home page is one tap away."}}});
+</script>
+</body>
+</html>

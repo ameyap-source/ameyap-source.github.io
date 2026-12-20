@@ -11,10 +11,12 @@ interface Props {
     signupUrl: string
     blue: string
     ball: string
+    logo?: string
+    resume: boolean
     style?: CSSProperties
 }
 
-type Answer = { score: number; text: string; froze: boolean }
+type Answer = { score: number; text: string; froze: boolean; pick: number }
 type Phase = "start" | "question" | "result"
 
 // The loop: seven pieces of track, clockwise from the top.
@@ -23,6 +25,8 @@ const R = 196
 const SEG = 360 / 7
 const JOINT = 1.6
 const FLOOR = 588
+const NONE: (Answer | null)[] = [null, null, null, null, null, null, null]
+const SAVE = "whizquiz"
 const DEMO = [2, 2, 1, 2, 0, 2, 2]
 const SAMPLE = [2, 1, 2, 0, 2, 1, 2]
 
@@ -79,15 +83,15 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
  * @framerSupportedLayoutHeight auto
  */
 export default function WhizQuiz(props: Props) {
-    const { headline, intro, seconds, preview, bookingUrl, signupUrl, blue, ball, style } = props
+    const { headline, intro, seconds, preview, bookingUrl, signupUrl, blue, ball, logo, resume, style } = props
     const isCanvas = RenderTarget.current() === RenderTarget.canvas
     const T = seconds * 1000
 
     const [phase, setPhase] = useState<Phase>("start")
     const [trackId, setTrackId] = useState(TRACKS[0].id)
     const [i, setI] = useState(0)
-    const [answers, setAnswers] = useState<Answer[]>([])
-    const [picked, setPicked] = useState<number | null>(null)
+    const [answers, setAnswers] = useState<(Answer | null)[]>(NONE)
+    const [saved, setSaved] = useState<any>(null)
     const [clock, setClock] = useState(true)
     const [calm, setCalm] = useState(false)
 
@@ -95,7 +99,8 @@ export default function WhizQuiz(props: Props) {
     const heading = useRef<HTMLHeadingElement>(null)
     const ballRef = useRef<SVGGElement>(null)
     const secs = useRef<SVGTextElement>(null)
-    const startedAt = useRef(0)
+    const used = useRef<number[]>([0, 0, 0, 0, 0, 0, 0]) // milliseconds spent on each question
+    const fresh = useRef(false) // true just after an answer, so the ball plays it out once
     const angle = useRef(0)
     const started = useRef(false)
 
@@ -103,19 +108,21 @@ export default function WhizQuiz(props: Props) {
     const track = TRACKS.find((t) => t.id === trackId) || TRACKS[0]
     const shownI = isCanvas ? 3 : i
     const question = track.questions[shownI]
-    const shown: Answer[] =
+    const shown: (Answer | null)[] =
         isCanvas && preview !== "start"
-            ? SAMPLE.slice(0, preview === "question" ? 3 : 7).map((score, k) => ({ score, froze: false, text: TRACKS[0].questions[k].answers.find((a) => a.score === score)!.text }))
+            ? SAMPLE.map((score, k) => (preview === "question" && k > 2 ? null : { score, froze: false, pick: 0, text: TRACKS[0].questions[k].answers.find((a) => a.score === score)!.text }))
             : answers
+    const current = view === "question" ? shown[shownI] : null
 
     const result = useMemo(() => {
-        if (shown.length < 7) return null
-        const index = Math.round((shown.reduce((a, r) => a + r.score, 0) / 14) * 100)
+        const all = shown.filter(Boolean) as Answer[]
+        if (all.length < 7) return null
+        const index = Math.round((all.reduce((a, r) => a + r.score, 0) / 14) * 100)
         const level = [...LEVELS].reverse().find((l) => index >= l.from) || LEVELS[0]
-        const low = Math.min(...shown.map((r) => r.score))
+        const low = Math.min(...all.map((r) => r.score))
         // The ball falls at the first of the weakest areas, so the picture and the advice always agree.
-        const weak = shown.findIndex((r) => r.score === low)
-        const solid = shown.filter((r) => r.score === 2).length
+        const weak = all.findIndex((r) => r.score === low)
+        const solid = all.filter((r) => r.score === 2).length
         return { index, level, low, weak, solid }
     }, [shown])
 
@@ -164,7 +171,11 @@ export default function WhizQuiz(props: Props) {
         }
         let raf = 0
         const t0 = performance.now()
+        let last = t0
         const from = angle.current
+        const given = answers[i]
+        const justNow = fresh.current
+        fresh.current = false
         const frame = (now: number) => {
             const ms = now - t0
             if (phase === "start") {
@@ -174,30 +185,35 @@ export default function WhizQuiz(props: Props) {
                 const t = ms % (lap + 2600)
                 if (t < lap) roll(t * 0.085, hopAt(t * 0.085, DEMO))
                 else fall(stop, t - lap, true)
-            } else if (phase === "question" && picked === null) {
-                const gone = now - startedAt.current
+            } else if (phase === "question" && !given) {
                 if (clock) {
-                    const left = Math.max(0, T - gone)
+                    // Counts only time on screen, so a hidden tab or a trip back does not cost anyone seconds.
+                    used.current[i] += Math.min(250, now - last)
+                    last = now
+                    const left = Math.max(0, T - used.current[i])
                     if (secs.current) secs.current.textContent = String(Math.ceil(left / 1000))
                     if (left <= 0) return choose(-1)
-                    roll(i * SEG + (calm ? SEG * 0.1 : SEG * 0.94 * (gone / T)))
+                    roll(i * SEG + (calm ? SEG * 0.1 : SEG * 0.94 * (1 - left / T)))
                 } else {
                     roll(i * SEG + SEG * 0.1)
                     return
                 }
-            } else if (phase === "question") {
-                const s = answers[i]?.score ?? 0
-                if (s === 0) {
-                    if (calm) return place(0, 0, 0)
-                    fall(from, ms, false)
+            } else if (phase === "question" && given) {
+                if (!justNow || calm) {
+                    if (given.score) roll(i * SEG + SEG * 0.25)
+                    else place(at(i * SEG + SEG / 2)[0], FLOOR)
+                    return
+                }
+                if (given.score === 0) {
+                    fall(from, ms, true)
+                    if (ms > 2500) return
                 } else {
-                    const p = calm ? 1 : Math.min(1, ms / 650)
-                    const d = from + ((i + 1) * SEG - from) * p
-                    roll(d, calm ? 0 : s === 1 ? Math.sin(p * Math.PI) * 26 : 0)
+                    const p = Math.min(1, ms / 650)
+                    roll(from + ((i + 1) * SEG - from) * p, given.score === 1 ? Math.sin(p * Math.PI) * 26 : 0)
                     if (p >= 1) return
                 }
             } else if (phase === "result" && result) {
-                const scores = answers.map((a) => a.score)
+                const scores = answers.map((a) => a!.score)
                 const clean = result.low === 2
                 const stop = clean ? 720 : result.weak * SEG + (result.low === 1 ? SEG / 2 : 0) + 5
                 if (calm) return clean ? roll(0) : place(at(stop)[0], FLOOR)
@@ -213,32 +229,71 @@ export default function WhizQuiz(props: Props) {
         }
         raf = requestAnimationFrame(frame)
         return () => cancelAnimationFrame(raf)
-    }, [phase, i, picked, clock, calm, isCanvas, preview, T, result])
+    }, [phase, i, answers, clock, calm, isCanvas, preview, T, result])
 
     function choose(k: number) {
-        if (picked !== null || phase !== "question") return
+        if (phase !== "question") return
         const a = k < 0 ? null : question.answers[k]
-        setAnswers((all) => [...all.slice(0, i), { score: a ? a.score : 0, text: a ? a.text : "You ran out of time.", froze: !a }])
-        setPicked(k)
+        if (answers[i] && a && answers[i]!.pick === k) return
+        if (answers[i]) angle.current = i * SEG + SEG * 0.1
+        fresh.current = true
+        setAnswers((all) => all.map((old, n) => (n === i ? { score: a ? a.score : 0, text: a ? a.text : "You ran out of time.", froze: !a, pick: k } : old)))
     }
 
+    function next() {
+        if (!answers[i]) return
+        if (i < 6) return setI(i + 1)
+        open("result")
+    }
+    const back = () => (i > 0 ? setI(i - 1) : leave())
+
+    // With "resume" on, the browser's own Back button steps through the quiz instead of leaving it.
+    function open(to: Phase) {
+        started.current = true
+        if (resume) window.history.pushState({ quiz: to }, "")
+        setPhase(to)
+    }
+    function leave() {
+        started.current = true
+        setPhase("start")
+    }
     useEffect(() => {
-        if (phase !== "question" || picked === null) return
-        const id = setTimeout(() => {
-            setPicked(null)
-            startedAt.current = performance.now()
-            if (i < 6) setI(i + 1)
-            else {
-                setPhase("result")
-            }
-        }, 1900)
-        return () => clearTimeout(id)
-    }, [picked, phase, i])
+        if (isCanvas || !resume) return
+        const pop = (e: PopStateEvent) => {
+            started.current = true
+            setPhase((e.state && e.state.quiz) || "start")
+        }
+        window.addEventListener("popstate", pop)
+        return () => window.removeEventListener("popstate", pop)
+    }, [isCanvas, resume])
+
+    // Remembers the answers for this visit, so a look at another page never loses them.
+    useEffect(() => {
+        if (isCanvas || !resume) return
+        try {
+            if (phase === "start") {
+                const m = JSON.parse(sessionStorage.getItem(SAVE) || "null")
+                setSaved(m && m.answers?.length === 7 && m.answers.some(Boolean) ? m : null)
+            } else sessionStorage.setItem(SAVE, JSON.stringify({ trackId, i, answers, clock, phase }))
+        } catch {}
+    }, [phase, i, answers, trackId, clock, isCanvas, resume])
+
+    function carryOn() {
+        setTrackId(saved.trackId)
+        setAnswers(saved.answers)
+        setClock(saved.clock)
+        setI(saved.i)
+        used.current = [0, 0, 0, 0, 0, 0, 0]
+        open("question")
+        if (saved.phase === "result") open("result")
+    }
 
     useEffect(() => {
         if (isCanvas || phase !== "question") return
         const key = (e: KeyboardEvent) => {
             if (["1", "2", "3"].includes(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) choose(Number(e.key) - 1)
+            if (e.key === "ArrowRight") next()
+            if (e.key === "ArrowLeft") back()
         }
         window.addEventListener("keydown", key)
         return () => window.removeEventListener("keydown", key)
@@ -254,19 +309,18 @@ export default function WhizQuiz(props: Props) {
     function start(id: string) {
         started.current = true
         setTrackId(id)
-        setAnswers([])
-        setPicked(null)
+        setAnswers(NONE)
         setI(0)
-        startedAt.current = performance.now()
-        setPhase("question")
+        used.current = [0, 0, 0, 0, 0, 0, 0]
+        open("question")
     }
 
     const loopScores: (number | null)[] = view === "start" ? DEMO : AREAS.map((_, k) => shown[k]?.score ?? null)
-    const chosen = picked === null ? null : answers[i]
+    const chosen = current
     const verdict = !chosen
         ? ""
         : chosen.froze
-          ? "Time’s up. Not answering counts as a gap."
+          ? "Time’s up, so this counts as a gap. You can still pick an answer."
           : chosen.score === 2
             ? "Solid. The ball rolls on."
             : chosen.score === 1
@@ -281,15 +335,27 @@ export default function WhizQuiz(props: Props) {
                 <div className="wq-loop">
                     <svg viewBox="0 46 600 574" role="img" aria-label={view === "result" && result ? `Your loop: ${result.solid} of 7 pieces are solid.` : "A loop made of seven pieces of track. A ball rolls round it and falls where a piece is missing."}>
                         <Loop scores={loopScores} current={view === "question" ? shownI : undefined} />
+                        {view === "start" && logo && (
+                            <>
+                                <circle cx={C} cy={C} r="112" fill="#fff" />
+                                <image href={logo} x={C - 78} y={C - 51} width="156" height="102" />
+                            </>
+                        )}
                         <line x1="130" x2="470" y1={FLOOR + 25} y2={FLOOR + 25} className="wq-floor" />
                         {view === "question" && (
                             <>
-                                <text ref={secs} x={C} y={clock ? C + 26 : C + 20} textAnchor="middle" className={clock ? "wq-big" : "wq-mid"}>
-                                    {clock ? seconds : `${shownI + 1} of 7`}
-                                </text>
-                                {clock && (
-                                    <text x={C} y={C + 66} textAnchor="middle" className="wq-cap">
-                                        seconds
+                                {clock && !current ? (
+                                    <>
+                                        <text ref={secs} x={C} y={C + 26} textAnchor="middle" className="wq-big">
+                                            {Math.ceil(Math.max(0, T - used.current[shownI]) / 1000)}
+                                        </text>
+                                        <text x={C} y={C + 66} textAnchor="middle" className="wq-cap">
+                                            seconds
+                                        </text>
+                                    </>
+                                ) : (
+                                    <text x={C} y={C + 20} textAnchor="middle" className="wq-mid">
+                                        {shownI + 1} of 7
                                     </text>
                                 )}
                             </>
@@ -317,8 +383,13 @@ export default function WhizQuiz(props: Props) {
                                 {headline}
                             </h1>
                             <p className="wq-lead">{intro}</p>
+                            {saved && (
+                                <button className="wq-btn wq-go wq-carry" onClick={carryOn}>
+                                    {saved.phase === "result" ? "Back to my last result" : `Carry on from question ${saved.i + 1}`}
+                                </button>
+                            )}
                             <h2 className="wq-ask" id="wq-ask">
-                                What do you run? Pick one to start.
+                                {saved ? "Or start again. What do you run?" : "What do you run? Pick one to start."}
                             </h2>
                             <div className="wq-roles" role="group" aria-labelledby="wq-ask">
                                 {TRACKS.map((t) => (
@@ -345,19 +416,27 @@ export default function WhizQuiz(props: Props) {
                             </h1>
                             <div className="wq-answers">
                                 {question.answers.map((a, k) => (
-                                    <button key={a.text} disabled={picked !== null} className={picked === null ? "" : picked === k ? "is-picked" : "is-out"} onClick={() => choose(k)}>
+                                    <button key={a.text} aria-pressed={!!current && current.pick === k} className={current && current.pick === k ? "is-picked" : ""} onClick={() => choose(k)}>
                                         <span aria-hidden="true">{k + 1}</span>
                                         {a.text}
                                     </button>
                                 ))}
                             </div>
                             <p className="wq-verdict" role="status">
-                                {verdict}
+                                {verdict || "Pick an answer to go on."}
                             </p>
+                            <div className="wq-nav">
+                                <button className="wq-btn wq-line" onClick={back}>
+                                    Back
+                                </button>
+                                <button className="wq-btn wq-go" onClick={next} disabled={!current}>
+                                    {shownI < 6 ? "Next" : "See my result"}
+                                </button>
+                            </div>
                         </>
                     )}
 
-                    {view === "result" && result && <Verdict heading={heading} result={result} onRetake={() => setPhase("start")} />}
+                    {view === "result" && result && <Verdict heading={heading} result={result} onRetake={leave} onChange={() => open("question")} />}
                 </div>
             </section>
 
@@ -368,7 +447,7 @@ export default function WhizQuiz(props: Props) {
     )
 }
 
-function Verdict({ heading, result, onRetake }: any) {
+function Verdict({ heading, result, onRetake, onChange }: any) {
     const [copied, setCopied] = useState("")
     const weak = AREAS[result.weak]
     const title = result.low === 2 ? "You didn’t drop the ball once." : result.low === 1 ? `You nearly drop the ball on ${weak.name}.` : `You drop the ball on ${weak.name}.`
@@ -395,11 +474,14 @@ function Verdict({ heading, result, onRetake }: any) {
                 {result.level.line}
             </p>
             <div className="wq-row">
-                <a className="wq-btn" href="#wq-fix">
+                <button className="wq-btn wq-go" onClick={() => document.getElementById("wq-fix")?.scrollIntoView({ block: "start", behavior: "smooth" })}>
                     {result.low === 2 ? "See what to protect" : "See how to fix it"}
-                </a>
+                </button>
                 <button className="wq-btn wq-line" onClick={copy}>
                     <span aria-live="polite">{copied || "Copy my result"}</span>
+                </button>
+                <button className="wq-text" onClick={onChange}>
+                    Change my answers
                 </button>
                 <button className="wq-text" onClick={onRetake}>
                     Take it again
@@ -542,7 +624,7 @@ function Details({ answers, result, trackLabel, bookingUrl, signupUrl, isCanvas 
 
 const css = `
 @import url("https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap");
-.wq{--ink:#404041;--pale:#EAF4FB;font-family:"Gabarito",system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:#fff;container-type:inline-size;scroll-margin-top:0;-webkit-font-smoothing:antialiased}
+.wq{--ink:#404041;--pale:#EAF4FB;font-family:"Gabarito",system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:#fff;container-type:inline-size;scroll-margin-top:72px;-webkit-font-smoothing:antialiased}
 .wq *{box-sizing:border-box;min-width:0}
 .wq h1,.wq h2,.wq h3,.wq h4,.wq p{margin:0}
 .wq h1,.wq h2,.wq h3{text-wrap:balance}
@@ -583,20 +665,24 @@ const css = `
 .wq-answers{display:grid;gap:10px;margin-top:28px}
 .wq-answers button{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:center;width:100%;min-height:66px;padding:12px 20px;border:0;border-radius:10px;background:#fff;color:#26262a;font-size:19px;line-height:1.3;font-weight:500;text-align:left;transition:opacity .2s,background .2s}
 .wq-answers button span{color:var(--blue);font-weight:700}
-@media (hover:hover){.wq-answers button:not(:disabled):hover{background:var(--pale)}}
+@media (hover:hover){.wq-answers button:not(.is-picked):hover{background:var(--pale)}}
 .wq-answers .is-picked{background:var(--ball)}
-.wq-answers .is-out{opacity:.32}
-.wq-answers button:disabled{cursor:default}
-.wq-verdict{min-height:2.9em;margin-top:18px!important;font-size:20px;line-height:1.4;font-weight:600}
+.wq-verdict{min-height:2.9em;margin-top:16px!important;font-size:20px;line-height:1.4;font-weight:600}
+.wq-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px}
+.wq-carry{margin-top:20px}
 
 .wq-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
 .wq-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:2px solid transparent;border-radius:10px;background:#fff;color:var(--blue)!important;font-weight:600!important;text-decoration:none}
 .wq-btn:hover{background:var(--ball);color:#26262a!important}
 .wq-btn.wq-line{background:transparent;border-color:#fff;color:#fff!important}
 .wq-btn.wq-line:hover{background:#fff;color:var(--blue)!important}
+.wq-stage .wq-go{background:var(--ball);color:#1b2440!important}
+.wq-stage .wq-go:hover{background:#fff}
+.wq-btn:disabled{opacity:.45;cursor:not-allowed}
+.wq-stage .wq-go:disabled:hover{background:var(--ball)}
 .wq-text{min-height:54px;padding:0 8px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
 
-.wq-sec{max-width:1120px;margin:0 auto;padding:88px 40px 0}
+.wq-sec{scroll-margin-top:24px;max-width:1120px;margin:0 auto;padding:88px 40px 0}
 .wq-details h2{font-size:clamp(32px,4cqw,50px);line-height:1.06;font-weight:700;letter-spacing:-.02em;color:var(--blue)}
 .wq-why{font-size:21px;line-height:1.45;margin-top:14px!important;max-width:54ch}
 .wq-paths{margin-top:36px}
@@ -643,7 +729,7 @@ const css = `
 .wq-stage{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding:16px 20px 32px;min-height:calc(var(--vh) - 64px)}
 .wq-loop svg{min-height:0;width:auto;max-width:100%;margin:0 auto;height:min(38svh,340px)}
 .wq-start .wq-loop svg{height:min(30svh,250px)}
-.wq-question .wq-loop svg{height:min(29svh,240px)}
+.wq-question .wq-loop svg{height:min(18.5svh,190px)}
 .wq-stage h1{font-size:34px}
 .wq-start .wq-lead{font-size:18px;line-height:1.4}
 .wq-ask{font-size:17px}
@@ -656,9 +742,12 @@ const css = `
 .wq-lead{font-size:19px;margin-top:12px!important}
 .wq-ask{margin-top:20px!important}
 .wq-stage .wq-q{font-size:27px;margin-top:4px}
-.wq-answers{margin-top:16px;gap:8px}
+.wq-answers{margin-top:14px;gap:8px}
+.wq-nav{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:10px 20px 12px;background:var(--blue)}
+.wq-question .wq-stage{padding-bottom:0}
 .wq-answers button{min-height:60px;padding:10px 16px;font-size:18px}
-.wq-verdict{margin-top:12px!important;font-size:18px}
+.wq-verdict{margin-top:10px!important;font-size:17px;line-height:1.35}
+.wq{scroll-margin-top:64px}
 .wq-sec{padding:64px 20px 0}
 .wq-path{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 20px}
 .wq-sum{padding:22px 0 0;font-size:21px}
@@ -681,6 +770,8 @@ WhizQuiz.defaultProps = {
     signupUrl: "https://script.google.com/macros/s/AKfycbzH0tOC-m5jJmc1zWk7s2zopGD5drxgHaLRNd2rZVjPu2Zq9EhpnYoIjiJy5FMc8Jjx2Q/exec",
     blue: "#2B57A6",
     ball: "#FFC629",
+    logo: "",
+    resume: false,
 }
 
 addPropertyControls(WhizQuiz, {
@@ -692,4 +783,6 @@ addPropertyControls(WhizQuiz, {
     signupUrl: { type: ControlType.String, title: "Sign-up link" },
     blue: { type: ControlType.Color, title: "Blue" },
     ball: { type: ControlType.Color, title: "Ball" },
+    logo: { type: ControlType.Image, title: "Logo" },
+    resume: { type: ControlType.Boolean, title: "Remember", description: "Keeps answers during a visit and lets the browser’s Back button step through the quiz." },
 })
