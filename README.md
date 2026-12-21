@@ -5,7 +5,7 @@ Personal website of Ameya Paratkar.
 - `/` home
 - `/diagnostic/` founder diagnostic: where is your startup leaking?
 - `/WhizQuizFramer/` WhizQuiz: where does your programme drop the ball? (code and build steps in `WhizQuizFramer/source`)
-- `/whizquiz/` the earlier WhizQuiz
+- `/whizquiz/` the old address: forwards to `/WhizQuizFramer/`
 - `404.html` shown for any address that does not exist
 
 ## Shared parts

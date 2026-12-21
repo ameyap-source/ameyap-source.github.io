@@ -21,8 +21,7 @@ FOOT = '<footer class="sf"><div class="sf-in"><div><p class="sf-name">Ameya Para
  '<div><h2>On the home page</h2>' + lst([("/#loops", "Three loops I closed"), ("/#record", "15+ years, one trace"), ("/#building", "What I build"), ("/#notes", "Field notes"), ("/#tedxpune", "TEDxPune")]) + '</div>' \
  '<div><h2>Reach me</h2>' + lst([("mailto:ameya@iaba.org.in", "ameya@iaba.org.in"), ("https://www.linkedin.com/in/ameyaparatkar", "LinkedIn"), ("https://www.whizible.com/", "Whizible"), ("https://www.upstride.solutions", "upstride"), ("https://www.tedxpune.com", "TEDxPune")]) + '</div></div>' \
  '<div class="sf-end"><a href="#main">Back to top</a><span>Designed and built with Claude.</span></div></footer>\n<script src="/shared/site.js"></script>'
-PAGES = {"index.html": ("/", None), "diagnostic/index.html": ("/diagnostic/", ["home", "quiz", "contact"]), "whizquiz/index.html": ("/whizquiz/", ["quiz", "home", "diag"]),
-         "WhizQuizFramer/source/page.html": ("/WhizQuizFramer/", ["home", "diag", "contact"]), "404.html": ("", None)}
+PAGES = {"index.html": ("/", None), "diagnostic/index.html": ("/diagnostic/", ["home", "quiz", "contact"]), "WhizQuizFramer/source/page.html": ("/WhizQuizFramer/", ["home", "diag", "contact"]), "404.html": ("", None)}
 def put(s, tag, html): return re.sub(rf"<!--{tag}-->.*?<!--/{tag}-->", lambda m: f"<!--{tag}-->\n{html}\n<!--/{tag}-->", s, count=1, flags=re.S)
 if __name__ == "__main__":
     for f, (path, nxt) in PAGES.items():
